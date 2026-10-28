@@ -94,8 +94,23 @@ $ .venv\Scripts\python.exe scripts\verify_journeys.py
   `scripts/asset_audit.py` before launch; the delivered pages use one stylesheet and deferred JavaScript.
 * **No Lighthouse or Core Web Vitals score is claimed here** — no lab run was performed in this environment.
 
-## 6. Known open items
+## 6. Code quality and robustness checks
 
+```
+$ .venv\Scripts\python.exe -m ruff check app tests scripts
+All checks passed!
+```
+
+Ruff is configured in `pyproject.toml` (pycodestyle, pyflakes, isort, pyupgrade, bugbear, bandit rules; 120-column
+line length). Every reported finding was fixed or explicitly annotated with its justification — for example the
+three string-built SQL statements (column names come from a fixed allowlist), the MD5 duplicate detector in the
+asset audit (never used for security) and the intentional `0.0.0.0` bind used by the container image.
+
+Graceful degradation was also verified: with `public/dalc/` and `public/images/source/` temporarily removed, the
+homepage, a category listing, a detail page, the concierge desk and `/api/health` all still returned 200, and the
+suite still passed after restoring them.
+
+## 7. Known open items
 * `public/images/source/**` holds real venue photography whose reuse rights are not verified
   (see `docs/ASSET_AUDIT.md`).
 * Categories without supplier photography (cars, yachts, jets, villas, experiences, transfers, business,
