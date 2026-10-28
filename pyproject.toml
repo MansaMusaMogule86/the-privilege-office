@@ -1,0 +1,27 @@
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv", "public", "data", "node_modules"]
+
+[tool.ruff.lint]
+# pycodestyle errors/warnings, pyflakes, import sorting, pyupgrade, bugbear and bandit-style checks.
+select = ["E", "W", "F", "I", "UP", "B", "S"]
+ignore = [
+  "E501",   # long lines are tolerated in HTML-bearing strings and data tables
+  "S101",   # assertions are the point of the test suite
+  "B008",   # FastAPI depends on call-time defaults
+  "S603", "S607",  # controlled local subprocess calls in the verification script
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402", "S105", "S106"]        # sys.path setup happens before imports
+"scripts/*" = ["E402", "S310", "S314"]      # local imports and urllib use against a known source
+"app/main.py" = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+  "ignore::DeprecationWarning",
+  "ignore::UserWarning",
+]

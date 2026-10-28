@@ -80,8 +80,8 @@ def main() -> int:
             context = browser.new_context(viewport=vp, device_scale_factor=1)
             page = context.new_page()
             console_errors: list[str] = []
-            page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
-            page.on("pageerror", lambda e: console_errors.append(str(e)))
+            page.on("console", lambda m, bucket=console_errors: bucket.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda e, bucket=console_errors: bucket.append(str(e)))
             for name in wanted:
                 if name not in ROUTES:
                     print(f"[skip] unknown route name {name}")
@@ -91,7 +91,18 @@ def main() -> int:
                 response = page.goto(url, wait_until="load", timeout=45000)
                 page.wait_for_timeout(650)
                 page.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')")
-                page.wait_for_timeout(450)
+                # Walk the page so scroll-reveal and lazy content are exercised before capture.
+                page.evaluate("""
+                  async () => {
+                    const step = Math.round(window.innerHeight * 0.8);
+                    for (let y = 0; y < document.body.scrollHeight; y += step) {
+                      window.scrollTo(0, y);
+                      await new Promise(resolve => setTimeout(resolve, 90));
+                    }
+                    window.scrollTo(0, 0);
+                  }
+                """)
+                page.wait_for_timeout(600)
                 status = response.status if response else 0
                 target = out_dir / f"{name}-{vp_name}.png"
                 page.screenshot(path=str(target), full_page=args.full_page)

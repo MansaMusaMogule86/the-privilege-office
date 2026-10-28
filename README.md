@@ -1,99 +1,146 @@
 # THE PRIVILEGE OFFICE
 
-**A new premium concierge and travel platform, built from scratch.**
+A private office for travel, dining, experiences, mobility and business services — delivered as a runnable
+FastAPI + Jinja website with working service discovery, real enquiry intake, a client-facing concierge desk and
+a restricted staff dashboard.
 
-This project is a **runnable full-stack concierge enquiry website**, with a new design inspired by the supplied Privilege Office identity and a DALC-derived services directory. It is **not** a supplier-connected instant booking agency. That distinction is intentional: all bookings remain unconfirmed until a human verifies availability and terms.
+This is **not** an instant-booking agency. Every price, date and availability shown is reference information
+until a human confirms it with the supplier in writing. That distinction is enforced in the code: the catalogue
+never claims availability, the office desk tracks enquiry → review → quotation → confirmation → closed as
+separate states, and no payment is collected anywhere on the site.
 
-## Start in minutes
+## Quick start
 
-Requires Python 3.11+.
+Requires Python 3.11 or newer.
 
 ```bash
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
+# Windows: .venv\Scripts\activate
+# macOS / Linux: source .venv/bin/activate
+
 pip install -r requirements.txt
 python -m app.main
 ```
 
-Open **http://localhost:8000**. You can browse, search, submit enquiries and inspect the API without registering with a third-party service.
+Open **http://localhost:8000**. The SQLite database is created automatically at `data/privilege.sqlite3`.
 
-Windows PowerShell:
+Windows one-liner: `start-windows.bat`. macOS/Linux: `./start-unix.sh`.
 
-```powershell
-py -m venv .venv
-.venv\\Scripts\\Activate.ps1
-pip install -r requirements.txt
-python -m app.main
+### With development tooling
+
+```bash
+pip install -r requirements-dev.txt
+python -m playwright install chromium     # browser verification
+pytest -q                                 # 92 tests
+python scripts/verify_journeys.py          # 21 browser journeys
+python scripts/asset_audit.py              # media inventory -> docs/ASSET_AUDIT.md
 ```
 
-Enquiries are written to `data/privilege.sqlite3`. For first local use, the database is automatically created.
+Optional data and media imports (the site runs without them):
+
+```bash
+python scripts/import_dalc_data.py               # reference datasets -> public/dalc/
+python scripts/import_dalc_public.py --github    # source photography -> public/images/source/
+python scripts/generate_editorial_plates.py      # brand plates where no photography exists
+```
 
 ## Private office dashboard
 
-Configure these environment variables before running the server:
-
 ```text
-TPO_ADMIN_KEY=<long unique password>
+TPO_ADMIN_KEY=<long unique value>
 TPO_SESSION_SECRET=<long random value>
-TPO_SECURE_COOKIES=false
+TPO_SECURE_COOKIES=true          # only when served over HTTPS
 ```
 
-Use `TPO_SECURE_COOKIES=true` on an HTTPS production site. Then open **http://localhost:8000/office**. Without configured secrets the dashboard is intentionally disabled. No credentials are packaged in the repository.
+Open **http://localhost:8000/office**. Without both secrets the dashboard stays disabled and says so. The access
+key is compared server-side only: the browser receives an HMAC-signed, HTTP-only session cookie, and every
+mutation requires a CSRF token supplied with the request. No credentials exist in this repository.
+
+## What is inside
+
+* **285 catalogue entries across 18 categories** — venues, hotels, villas, cars, chauffeurs, yachts, private
+  aviation, flights, water, desert, sky, wellness, culture, events and business services.
+* **81 venue records** carried over from the DALC-derived source lists, with their original directory paths
+  preserved so real photography can be imported without touching the catalogue.
+* **Enriched specifications** from imported source datasets: aircraft class, capacity and range; yacht length and
+  guest capacity; vehicle class, seats and fuel with indicative day rates; activity durations and prices.
+* **Category-specific discovery**: facets computed from the catalogue itself (area, cuisine, vehicle class,
+  brand, seats, transmission, length, guests, charter length, aircraft class, range, passengers, duration, time
+  of day) plus search, sorting and pagination.
+* **Premium detail pages**: hero imagery, multi-frame galleries where photography exists, specification tables,
+  inclusions, terms, indicative pricing with an explicit note, related entries, map link, share and an enquiry panel.
+* **Concierge desk**: describe a requirement in ordinary language — "a private villa in Sri Lanka, flights from
+  Dubai for four people, transfers and a yacht for Saturday" — and a deterministic parser extracts destination,
+  dates, travellers, services, budget, preferences and requirements for you to review before submitting. No AI
+  provider is called unless one is configured.
+* **Real enquiry intake**: consent required, honeypot, server-side validation, origin checks, rate limiting,
+  SQLite persistence and an immediate `TPO-…` reference number.
+* **Restricted office desk**: statistics computed from stored rows, filters, request detail, status, priority,
+  assignment, supplier and budget fields, internal notes, activity history and CSV export.
+* **Global mobility**: guided visa enquiry, document checklists, application-status vocabulary and a
+  browser-only photo workspace. No rule engines, no approval probabilities, no identity-image editing.
+* **SEO and metadata**: canonical URLs, Open Graph, Twitter cards, JSON-LD (Organization, Service, Article,
+  BreadcrumbList), robots and a dynamic sitemap.
+* **Security**: CSRF double-submit, origin checks, a pruning rate limiter, HMAC sessions, CSP and hardened
+  headers, no card data collected, passport photographs never uploaded.
+
+## Project layout
+
+```text
+app/
+  main.py       routes, SEO context, public API
+  catalog.py    the catalogue (285 entries, enriched)
+  dalc.py       imported reference datasets
+  media.py      media resolution, galleries, menus
+  taxonomy.py   categories, worlds, filters, sorts
+  content.py    destinations, membership, trust, FAQ, journal, mobility, legal
+  concierge.py  deterministic request parsing
+  store.py      SQLite schema, notes, activity, statistics, export
+  security.py   sessions, CSRF, origin checks, rate limiting, headers
+templates/      Jinja templates (base, home, listing, detail, hubs, desks)
+static/         design system CSS, vanilla JS, brand assets and generated plates
+public/         local media library (served at /media), datasets (public/dalc), provenance manifests
+scripts/        importers, asset audit, plate generator, screenshots, journey verification
+tests/          pytest suites (units + routes)
+docs/           audit, design system, asset audit, QA report, integrations, implementation report
+```
+
+## Honest gates before going live
+
+Not connected, and not pretended to be: live flight fares (Travelpayouts or equivalent), hotel or villa
+availability, charter operator inventory, payments, licensed visa rules or government submissions, outbound
+email, analytics and maps. Each is documented with its requirements in `docs/INTEGRATIONS_PENDING.md`.
+
+Also required before commercial launch: supplier agreements and licences, verified media rights (see
+`docs/ASSET_AUDIT.md`), legal review of the privacy notice and terms templates, a managed database with
+encrypted backups, monitoring, and the `docs/GO_LIVE_CHECKLIST.md` gates.
 
 ## Docker
 
 ```bash
-cp .env.example .env
-# Edit .env to set unique administrative secrets
-# For a TLS-terminated production deployment, set secure cookie mode to true in docker-compose as well.
+cp .env.example .env      # then set unique administrative secrets
 docker compose up --build
 ```
 
-The compose file mounts a persistent volume for SQLite. Keep a secure backup; do not place the database in a publicly served directory.
-
-## What is inside
-
-- **268 curated/reference entries in 18 service collections:** restaurants, beach clubs, nightlife, dining entertainment, flights, hotels, villas, cars, yachts, jets, chauffeurs, desert, water, air, wellness, culture, events and business.
-- **Original DALC references:** 81 restaurants and nightlife/venue records with verified source image paths, plus selected DALC transport/experience names.
-- **Destination-first architecture:** Dubai, Sri Lanka and planned Morocco expansion.
-- **Functional request intake:** sitewide concierge overlay, service-specific enquiries, flight/jet charter enquiry forms, visa guidance intake, secure origin checks, throttling, consent, SQLite persistence and reference numbers.
-- **Staff view:** restricted dashboard with request status workflow (new, in review, quoted, closed).
-- **Passport photo preview:** browser-only crop and resolution check; not a government compliance certification or AI-generated image alteration.
-- **SEO basics:** metadata, semantic navigation, robots and a dynamic sitemap.
-- **Deployment and tests:** Docker, compose, Python test suite, image downloader and provenance docs.
-
-## DALC images
-
-By default venue photos load from public DALC GitHub raw URLs. The source path is original `mansa-s-projects/DALC_OFFICIAL`, with local cropped image fallbacks from the user's screenshots.
-
-To self-host *permitted* original images when you have internet access:
-
-```bash
-python scripts/download_dalc_assets.py
-# then set TPO_ASSET_MODE=local
-```
-
-A full service catalogue is *not* proof of a partner relationship. Verify supplier terms, current prices, date availability and image licensing before promoting bookings.
-
-## API
-
-The authenticated office includes a CSV export of enquiries.
-
-
-- `GET /api/catalog` supports `?category=&country=&q=&limit=50`.
-- `POST /api/enquiries` persists a human-review enquiry and returns a unique reference. It **never** claims a reservation is confirmed.
-- `GET /api/health` checks local storage.
-- `/office` accesses the private staff dashboard after configuration.
+The compose file mounts a persistent volume for SQLite. Keep secure backups and never place the database in a
+publicly served directory.
 
 ## Test
 
 ```bash
 pytest -q
+python scripts/verify_journeys.py
 ```
 
-## Production hard gates
+## Documentation
 
-This is a production-structured website but **NOT ready to issue tickets, take deposits, submit visas, or confirm inventory** without paid provider arrangements and legal/operational review. Travelpayouts access, direct hotel booking, private aviation, live passport rules, payments, automated email, multilingual UI and government submissions need independent authorized integrations.
+| Document | Contents |
+| --- | --- |
+| `docs/IMPLEMENTATION_AUDIT.md` | What was received, what was broken, what was decided |
+| `docs/DESIGN_SYSTEM.md` | Tokens, typography, components, motion, responsive and accessibility rules |
+| `docs/ASSET_AUDIT.md` | Media inventory, duplicates, resolution, rights status |
+| `docs/QA_REPORT.md` | Test evidence, defects found and fixed, open items |
+| `docs/IMPLEMENTATION_REPORT.md` | Full change log and deployment readiness |
+| `docs/INTEGRATIONS_PENDING.md` | Every integration that still needs credentials or approval |
+| `docs/BUILD_SCOPE.md`, `docs/CATALOG_PROVENANCE.md`, `docs/GO_LIVE_CHECKLIST.md` | Original scope, provenance and launch gates |
 
-Read `docs/BUILD_SCOPE.md`, `docs/CATALOG_PROVENANCE.md` and `docs/GO_LIVE_CHECKLIST.md` before launching commercially. Please do not advertise the platform as a live-booking service until these gates are met.

@@ -16,10 +16,9 @@ import argparse
 import hashlib
 import json
 import re
-import sys
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,8 +57,6 @@ def fetch(path: str) -> bytes:
 
 def _literal(source: str, start: int) -> str:
     """Return the balanced object/array literal beginning at `start`."""
-    opener = source[start]
-    closer = "]" if opener == "[" else "}"
     depth = 0
     quote = ""
     index = start
@@ -312,7 +309,7 @@ def main() -> int:
             "bytes": len(payload),
             "sha256": hashlib.sha256(payload).hexdigest()[:16],
             "top_level_entries": rows,
-            "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "fetched_at": datetime.now(UTC).isoformat(timespec="seconds"),
         }
         ok += 1
         print(f"[ok] {name}: {rows} top-level entries, {len(payload) // 1024} KB")
@@ -367,7 +364,7 @@ def import_ts(manifest: dict, force: bool, only: list[str]) -> tuple[int, list[s
             "source_path": path,
             "kind": "typescript-converted",
             "exports": sorted(values),
-            "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "fetched_at": datetime.now(UTC).isoformat(timespec="seconds"),
         }
         imported += 1
         print(f"[ok] {name} (ts): exports {', '.join(sorted(values))}")

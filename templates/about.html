@@ -1,2 +1,72 @@
-{% extends 'base.html' %}{% block content %}
-<section class="simple-hero page-wrap"><p class="eyebrow">THE IDEA BEHIND THE OFFICE</p><h1>Privilege isn't a status.<br><em>It's a standard.</em></h1><p>One accountable office between your plans and their execution.</p></section><section class="page-wrap about-manifesto"><div><img src="/static/img/privilege-logo-original.png" alt="The Privilege Office logo"></div><div><p class="eyebrow">OUR PHILOSOPHY</p><h2>Exceptional service starts with being accountable.</h2><p>We believe hospitality, travel, mobility and private business services shouldn't feel disconnected. The Privilege Office brings them into one coordinated experience.</p><p>Our ambition is international, but our promise stays grounded: careful execution, transparent approvals and human ownership of every important step.</p><a href="/request" class="underlined-link">START A CONVERSATION ↗</a></div></section>{% endblock %}
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">The idea behind the office</p>
+ <h1>Privilege isn't a status.<br><em>It's a standard.</em></h1>
+ <p>One accountable office between your plans and their execution — with clear statements about what is
+  confirmed, what is quoted and what still has to be checked.</p>
+</section>
+
+<section class="page-wrap section about">
+ <div class="about__mark"><img src="/static/img/privilege-logo-original.png" alt="{{ brand }}"></div>
+ <div class="about__copy">
+  <p class="eyebrow">Our philosophy</p>
+  <h2>Exceptional service starts with being accountable.</h2>
+  <p>Hospitality, travel, mobility and private business services shouldn't feel disconnected. We bring them into
+   one coordinated experience, with a single point of contact who remembers the context.</p>
+  <p>Our ambition is international, but our promise stays grounded: careful execution, transparent approvals and
+   human ownership of every important step.</p>
+  <a class="underlined-link" href="/request">Start a conversation <span aria-hidden="true">↗</span></a>
+ </div>
+</section>
+
+<section class="section section--panel">
+ <div class="page-wrap">
+  <div class="section-head">
+   <div><span class="eyebrow">Standards we hold</span><h2>What you can <em>rely on.</em></h2></div>
+  </div>
+  <div class="trust-grid">
+   {% for entry in trust %}
+   <article class="trust" style="--delay:{{ loop.index0 * 60 }}ms"><h3>{{ entry.title }}</h3><p>{{ entry.copy }}</p></article>
+   {% endfor %}
+  </div>
+ </div>
+</section>
+
+<section class="section page-wrap">
+ <div class="section-head">
+  <div><span class="eyebrow">Where responsibility sits</span><h2>Honest boundaries.</h2></div>
+ </div>
+ <div class="boundary-grid">
+  <article><h3>What we do</h3>
+   <ul class="tick-list">
+    <li>Research, verify and compare suppliers you ask us to approach</li>
+    <li>Prepare documentation and coordinate appointment logistics</li>
+    <li>Keep the timeline, the quotation and the paperwork in one place</li>
+   </ul></article>
+  <article><h3>What the supplier does</h3>
+   <ul class="note-list">
+    <li>Holds the licence, sets the terms and confirms availability</li>
+    <li>Delivers the service and applies their own cancellation policy</li>
+    <li>Bills according to their published tariff and agreed quotation</li>
+   </ul></article>
+  <article><h3>What only an authority can do</h3>
+   <ul class="note-list">
+    <li>Decide a visa or residency application</li>
+    <li>Alter government requirements, fees or timelines</li>
+    <li>Confirm entry at a border</li>
+   </ul></article>
+ </div>
+</section>
+
+<section class="listing-cta">
+ <p class="eyebrow">Introduction</p>
+ <h2>One office,<br><em>everything arranged.</em></h2>
+ <div class="closing__actions">
+  <button type="button" class="btn btn-gold" data-open-request>Make a private request <span aria-hidden="true">↗</span></button>
+  <a class="btn btn-outline" href="/membership">Membership</a>
+ </div>
+</section>
+{% endblock %}

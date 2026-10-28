@@ -29,7 +29,8 @@ except ImportError:  # pragma: no cover - pillow is a dev dependency
 
 
 def digest(path: Path) -> str:
-    h = hashlib.md5()
+    # MD5 is used purely as a fast duplicate detector for local asset auditing, never for security.
+    h = hashlib.md5(usedforsecurity=False)  # noqa: S324
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(65536), b""):
             h.update(chunk)
@@ -83,12 +84,12 @@ def contact_sheet(paths: list[Path], out: Path, cell: int = 240, cols: int = 6) 
                 x = (index % cols) * cell + (cell - im.width) // 2
                 y = (index // cols) * cell + (cell - im.height) // 2
                 sheet.paste(im, (x, y))
-        except Exception:
+        except OSError:
+            # Unreadable image: skip it rather than failing the whole audit.
             continue
     out.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out, optimize=True)
     print(f"contact sheet -> {out}")
-
 
 def build_report(report: dict, static_stats: dict, resolved: int, missing: list, frames: int) -> str:
     from app.catalog import ALL

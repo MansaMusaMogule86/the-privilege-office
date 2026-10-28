@@ -1,9 +1,236 @@
-{% macro item_card(item, index=0) %}
-<article class="catalog-card" style="--delay:{{(index%8)*45}}ms">
- <a class="card-photo" href="/experience/{{item.id}}" aria-label="Explore {{item.name}}"><img src="{{item.image}}" alt="{{item.name}}" loading="lazy" onerror="this.onerror=null;this.src='/static/img/fallback-nobu.jpg'"/><div class="photo-shade"></div><span class="photo-label">{{item.label|upper}}</span><span class="photo-arrow">↗</span></a>
- <div class="card-text"><div class="card-type">{{category_labels[item.category]|upper}} <span>·</span> {{item.country|upper}}</div><a href="/experience/{{item.id}}"><h3>{{item.name}}</h3></a><div class="card-location"><span class="pin">⌖</span> {{item.location}}</div><div class="card-footer"><span>PRIVATE ARRANGEMENT</span><button type="button" class="text-action" data-request-item="{{item.id}}" data-request-name="{{item.name}}" data-request-category="{{item.category}}">ENQUIRE <span>↗</span></button></div></div>
+{# ---------- Presentation macros -------------------------------------------- #}
+
+{% macro breadcrumb_trail(trail) -%}
+{% if trail %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+ <ol>
+  {% for entry in trail %}
+  <li>{% if entry.url %}<a href="{{ entry.url }}">{{ entry.label|upper }}</a>{% else %}<span aria-current="page">{{ entry.label|upper }}</span>{% endif %}</li>
+  {% endfor %}
+ </ol>
+</nav>
+{% endif %}
+{%- endmacro %}
+
+{# Illustrative-imagery badge: shown whenever an item has no photography of its own. #}
+{% macro imagery_note(item) -%}
+{% if not media.framed(item) %}
+<span class="imagery-flag" title="Illustrative category plate used because verified supplier photography is not available for this entry.">Illustrative imagery</span>
+{% endif %}
+{%- endmacro %}
+
+{# ---------- Item cards ----------------------------------------------------- #}
+{% macro item_card(item, index=0, variant='') -%}
+<article class="card card--{{ variant or categories[item.category].layout }}" style="--delay:{{ (index % 8) * 55 }}ms">
+ <a class="card__media" href="{{ item.url }}" aria-label="View {{ item.name }}">
+  <img src="{{ media.primary(item) }}" alt="{{ item.name }}{% if item.location %} in {{ item.location }}{% endif %}" loading="lazy" decoding="async">
+  <span class="card__scrim"></span>
+  {% if item.featured %}<span class="card__flag">Editor's pick</span>{% endif %}
+  {% if media.has_local_gallery(item) %}<span class="card__frames">{{ media.gallery(item)|length }} frames</span>{% endif %}
+  <span class="card__arrow" aria-hidden="true">↗</span>
+ </a>
+ <div class="card__body">
+  <p class="card__meta">
+   <span>{{ category_labels[item.category]|upper }}</span><span class="dot">·</span><span>{{ item.country|upper }}</span>
+  </p>
+  <h3 class="card__title"><a href="{{ item.url }}">{{ item.name }}</a></h3>
+  <p class="card__line">{{ item.description|truncate(116) }}</p>
+  <dl class="card__facts">
+   {% if item.location %}<div><dt>Where</dt><dd>{{ item.location }}</dd></div>{% endif %}
+   {% if item.capacity %}<div><dt>Capacity</dt><dd>{{ item.capacity }}</dd></div>{% endif %}
+   {% if item.price_from %}<div><dt>Indicative</dt><dd>{{ item.price_from }}</dd></div>{% endif %}
+  </dl>
+  <div class="card__foot">
+   <span class="card__status">{{ item.status }}</span>
+   <button type="button" class="text-action" data-request-item="{{ item.id }}" data-request-name="{{ item.name }}"
+           data-request-category="{{ item.category }}" data-request-destination="{{ item.country }}">Enquire <span aria-hidden="true">↗</span></button>
+  </div>
+  {% if item.price_from %}<p class="card__note">{{ item.price_note }}</p>{% endif %}
+ </div>
 </article>
-{% endmacro %}
-{% macro category_card(c, i=0) %}
-<a href="/collections/{{c.slug}}" class="category-card" style="--delay:{{i*65}}ms"><img src="{{c.image}}" alt="{{c.name}}" loading="lazy" onerror="this.onerror=null;this.src='/static/img/fallback-nobu.jpg'" onerror="this.onerror=null;this.src='/static/img/fallback-nobu.jpg'"><div class="cat-gradient"></div><span class="cat-index">0{{i+1}}</span><div class="cat-bottom"><div class="cat-name">{{c.name}}</div><div class="cat-description">{{c.description}}</div></div><span class="cat-link">↗</span></a>
-{% endmacro %}
+{%- endmacro %}
+
+{% macro compact_card(item, index=0) -%}
+<a class="mini-card" href="{{ item.url }}" style="--delay:{{ (index % 6) * 45 }}ms">
+ <span class="mini-card__media"><img src="{{ media.primary(item) }}" alt="" loading="lazy" decoding="async"></span>
+ <span class="mini-card__body">
+  <span class="mini-card__type">{{ category_labels[item.category]|upper }}</span>
+  <strong>{{ item.name }}</strong>
+  <span class="mini-card__meta">{{ item.location }}{% if item.capacity %} · {{ item.capacity }}{% endif %}</span>
+ </span>
+ <span class="mini-card__go" aria-hidden="true">↗</span>
+</a>
+{%- endmacro %}
+
+{% macro category_card(group, index=0) -%}
+<a class="category-card" href="/collections/{{ group.slug }}" style="--delay:{{ index * 60 }}ms">
+ <img src="{{ media.hero(group.slug) }}" alt="{{ group.name }}" loading="lazy" decoding="async">
+ <span class="category-card__scrim"></span>
+ <span class="category-card__index">{{ group.index }}</span>
+ <span class="category-card__body">
+  <span class="category-card__kicker">{{ group.kicker|upper }}</span>
+  <span class="category-card__name">{{ group.name }}</span>
+  <span class="category-card__copy">{{ group.description }}</span>
+  <span class="category-card__count">{{ group.count }} entries</span>
+ </span>
+ <span class="category-card__go" aria-hidden="true">↗</span>
+</a>
+{%- endmacro %}
+
+{% macro spec_table(item) -%}
+{% if item.specs %}
+<dl class="spec-table">
+ {% for label, value in item.specs %}
+ <div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+ {% endfor %}
+</dl>
+{% endif %}
+{%- endmacro %}
+
+{% macro option_table(item) -%}
+{% if item.options %}
+<table class="option-table">
+ <caption>{{ 'Reference route options' if item.category == 'jets' else 'Reference durations and indicative prices' }}</caption>
+ <thead><tr><th scope="col">{{ 'Route' if item.category == 'jets' else 'Duration' }}</th><th scope="col">{{ 'Notes' if item.category == 'jets' else 'Indicative price' }}</th></tr></thead>
+ <tbody>
+ {% for option in item.options %}
+  <tr><td>{{ option.duration or option.label or '—' }}</td><td>{{ option.price or option.duration or 'On request' }}</td></tr>
+ {% endfor %}
+ </tbody>
+</table>
+<p class="table-note">Reference values from the source catalogue. Final pricing is confirmed by the operator.</p>
+{% endif %}
+{%- endmacro %}
+
+{% macro list_block(title, entries, modifier='') -%}
+{% if entries %}
+<div class="detail-block {{ modifier }}">
+ <h3>{{ title }}</h3>
+ <ul class="tick-list">{% for entry in entries %}<li>{{ entry }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro note_block(title, entries) -%}
+{% if entries %}
+<div class="detail-block detail-block--notes">
+ <h3>{{ title }}</h3>
+ <ul class="note-list">{% for entry in entries %}<li>{{ entry }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro gallery_block(item, frames) -%}
+<div class="gallery" data-gallery>
+ <div class="gallery__stage">
+  {% for frame in frames %}
+  <button type="button" class="gallery__frame{{ ' is-active' if loop.first }}" aria-hidden="{{ 'false' if loop.first else 'true' }}"
+          aria-label="View image {{ loop.index }} of {{ frames|length }}">
+   <img src="{{ frame }}" alt="{{ item.name }} — image {{ loop.index }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
+  </button>
+  {% endfor %}
+  {% if frames|length > 1 %}
+  <div class="gallery__controls">
+   <button type="button" data-gallery-step="-1" aria-label="Previous image">←</button>
+   <button type="button" data-gallery-step="1" aria-label="Next image">→</button>
+  </div>
+  <div class="gallery__counter"><span data-gallery-index>1</span> / {{ frames|length }}</div>
+  {% endif %}
+ </div>
+ {% if frames|length > 1 %}
+ <div class="gallery__strip" role="tablist" aria-label="Gallery thumbnails">
+  {% for frame in frames %}
+  <button type="button" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}"
+          class="gallery__thumb{{ ' is-active' if loop.first }}" data-gallery-thumb="{{ loop.index0 }}"
+          aria-label="Show image {{ loop.index }}">
+   <img src="{{ frame }}" alt="" loading="lazy" decoding="async">
+  </button>
+  {% endfor %}
+ </div>
+ {% endif %}
+</div>
+{%- endmacro %}
+
+{% macro enquiry_panel(item) -%}
+<aside class="enquiry-panel" id="enquire">
+ <p class="eyebrow">Private arrangement</p>
+ <h2 class="enquiry-panel__title">Request {{ item.name }}</h2>
+ <p class="enquiry-panel__copy">Send the details and our office reviews availability, terms and timing before
+  anything is confirmed. No payment is taken here.</p>
+ <ul class="tick-list">
+  <li>Human review during office hours</li>
+  <li>Written quotation before any commitment</li>
+  <li>Supplier terms shared in full</li>
+ </ul>
+ <button class="btn btn-gold btn-block" data-request-item="{{ item.id }}" data-request-name="{{ item.name }}"
+         data-request-category="{{ item.category }}" data-request-destination="{{ item.country }}">
+  Start the request <span aria-hidden="true">↗</span>
+ </button>
+ <a class="btn btn-outline btn-block" href="/request?item={{ item.id }}">Use the full request form</a>
+ <div class="enquiry-panel__row"><strong>Status</strong><span>{{ item.status }}</span></div>
+ {% if item.price_from %}
+ <div class="enquiry-panel__row"><strong>Indicative price</strong><span>{{ item.price_from }}</span></div>
+ <p class="card__note">{{ item.price_note }}</p>
+ {% endif %}
+ <div class="enquiry-panel__share">
+  <button type="button" class="text-action" data-share="{{ item.name }}" data-share-url="{{ item.url }}">Share this page <span aria-hidden="true">↗</span></button>
+ </div>
+</aside>
+{%- endmacro %}
+
+{% macro empty_state(title, copy, cta_label='', cta_url='') -%}
+<div class="empty-state">
+ <span class="eyebrow">Nothing matched</span>
+ <h2>{{ title }}</h2>
+ <p>{{ copy }}</p>
+ {% if cta_label %}<a class="btn btn-gold" href="{{ cta_url }}">{{ cta_label }} <span aria-hidden="true">↗</span></a>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro filter_form(category, facets, active_filters, destination, query, sort, sorts, destinations) -%}
+<form class="filters" method="get" action="/collections/{{ category }}" data-filters>
+ <div class="filters__search">
+  <label class="sr-only" for="filter-q">Search {{ category_labels[category] }}</label>
+  <input id="filter-q" type="search" name="q" value="{{ query }}" placeholder="Search by name, area or feature"
+         autocomplete="off">
+ </div>
+ <div class="filters__row">
+  <label class="filters__select">
+   <span>Destination</span>
+   <select name="destination">
+    <option value="All"{{ ' selected' if not destination or destination == 'All' }}>All destinations</option>
+    {% for country in destinations %}
+    <option value="{{ country.name }}"{{ ' selected' if destination == country.name }}>{{ country.name }}</option>
+    {% endfor %}
+   </select>
+  </label>
+  {% for facet in facets %}
+  <label class="filters__select">
+   <span>{{ facet.label }}</span>
+   <select name="{{ facet.field }}">
+    <option value="">All</option>
+    {% for option in facet.options %}
+    <option value="{{ option.value }}"{{ ' selected' if active_filters.get(facet.field) == option.value }}>
+     {{ option.value }} ({{ option.count }})
+    </option>
+    {% endfor %}
+   </select>
+  </label>
+  {% endfor %}
+  <label class="filters__select">
+   <span>Sort</span>
+   <select name="sort">
+    {% for value, label in sorts.items() %}
+    <option value="{{ value }}"{{ ' selected' if sort == value }}>{{ label }}</option>
+    {% endfor %}
+   </select>
+  </label>
+ </div>
+ <div class="filters__actions">
+  <button class="btn btn-gold" type="submit">Apply <span aria-hidden="true">→</span></button>
+  {% if active_filters or query or (destination and destination != 'All') %}
+  <a class="text-action" href="/collections/{{ category }}">Clear all filters</a>
+  {% endif %}
+ </div>
+</form>
+{%- endmacro %}

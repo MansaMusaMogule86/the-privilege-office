@@ -1,1 +1,18 @@
-{% extends 'base.html' %}{% block content %}<section class="simple-hero page-wrap"><p class="eyebrow">NOT FOUND / 404</p><h1>Beyond the <em>itinerary.</em></h1><p>This page could not be found. Continue exploring our world.</p><a href="/" class="btn btn-gold">RETURN HOME ↗</a></section>{% endblock %}
+{% extends 'base.html' %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ <p class="eyebrow">Not found · 404</p>
+ <h1>Beyond the <em>itinerary.</em></h1>
+ <p>This page could not be found. Continue exploring the directory, or tell us what you were looking for and our
+  office will source it.</p>
+ <div class="hero__actions">
+  <a class="btn btn-gold" href="/">Return home <span aria-hidden="true">↗</span></a>
+  <button type="button" class="btn btn-outline" data-open-request>Ask our office</button>
+ </div>
+</section>
+<section class="page-wrap section">
+ <div class="chip-row chip-row--large">
+  {% for group in groups[:12] %}<a class="chip" href="/collections/{{ group.slug }}">{{ group.name }}</a>{% endfor %}
+ </div>
+</section>
+{% endblock %}

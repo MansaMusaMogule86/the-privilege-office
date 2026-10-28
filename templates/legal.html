@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">{{ document.status }}</p>
+ <h1>{{ document.title }}</h1>
+ <p>This document is published as a working template. It must be reviewed by qualified legal counsel before it
+  governs a commercial service.</p>
+</section>
+
+<section class="page-wrap section legal">
+ <div class="legal__body">
+  {% for paragraph in document.body %}<p>{{ paragraph }}</p>{% endfor %}
+ </div>
+ <aside class="legal__aside">
+  <p class="eyebrow">Related</p>
+  <ul class="tick-list">
+   <li><a href="/privacy">Privacy notice</a></li>
+   <li><a href="/terms">Terms of service</a></li>
+   <li><a href="/about">How we work</a></li>
+   <li><a href="/request">Contact the office</a></li>
+  </ul>
+  <p class="fine-print">Data protection is operational, not decorative: enquiries are held in our own database,
+   passport photographs never leave your browser, and payment card details are never collected on this site.</p>
+ </aside>
+</section>
+{% endblock %}

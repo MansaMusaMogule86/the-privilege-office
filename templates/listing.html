@@ -1,6 +1,97 @@
-{% extends 'base.html' %}{% from '_macros.html' import item_card with context %}{% block content %}
-<section class="listing-header page-wrap"><div class="crumb"><a href="/">HOME</a> <span>/</span> <a href="/explore?destination=All">DISCOVER</a> {% if current_category %}<span>/</span> {{page_title|upper}}{% endif %}</div><div class="listing-title"><div><p class="eyebrow">THE PRIVILEGE COLLECTION</p><h1>{{page_title}}<em>.</em></h1><p>{{page_intro}}</p></div><div class="listing-ornament">P / O</div></div></section>
-<section class="filters-wrap"><div class="page-wrap"><form class="filter-form" action="/explore" method="get"><div class="filter-search"><span>⌕</span><input aria-label="Search catalogue" name="q" placeholder="Search places, services, experiences" value="{{query}}"></div><select name="category" aria-label="Filter category"><option value="">ALL CATEGORIES</option>{% for c in groups %}<option value="{{c.slug}}" {% if current_category==c.slug %}selected{% endif %}>{{c.name|upper}}</option>{% endfor %}</select><select name="destination" aria-label="Filter destination"><option value="All" {% if current_destination=='All' %}selected{% endif %}>ALL DESTINATIONS</option>{% for c in countries %}<option value="{{c.name}}" {% if current_destination==c.name %}selected{% endif %}>{{c.name|upper}}</option>{% endfor %}</select><button type="submit" class="filter-go">FIND →</button></form><div class="result-count">{{total}} CONSIDERED OPTIONS <span>·</span> AVAILABILITY CONFIRMED BY OUR TEAM</div></div></section>
-<section class="page-wrap catalog-section">{% if items %}<div class="catalog-grid">{% for item in items %}{{item_card(item,loop.index0)}}{% endfor %}</div>{% if total_pages>1 %}<div class="pagination">{% if page>1 %}<a href="?category={{current_category}}&destination={{current_destination}}&q={{query|urlencode}}&page={{page-1}}">← PREVIOUS</a>{% endif %}<span>PAGE {{page}} OF {{total_pages}}</span>{% if page<total_pages %}<a href="?category={{current_category}}&destination={{current_destination}}&q={{query|urlencode}}&page={{page+1}}">NEXT →</a>{% endif %}</div>{% endif %}{% else %}<div class="empty-state"><span class="eyebrow">NOTHING MATCHED</span><h2>Let's find it together.</h2><p>Try a different search or ask your private concierge to source it for you.</p><a href="/request" class="btn btn-gold">ASK OUR OFFICE ↗</a></div>{% endif %}</section>
-<section class="listing-cta"><p class="eyebrow">SOMETHING ELSE IN MIND?</p><h2>The best request might be<br><em>the one we haven't listed.</em></h2><button class="btn btn-gold" data-open-request>REQUEST ANYTHING <span>↗</span></button></section>
+{% extends 'base.html' %}
+{% from '_macros.html' import item_card, breadcrumb_trail, filter_form, empty_state with context %}
+{% block content %}
+
+<section class="listing-hero">
+ <div class="listing-hero__media"><img src="{{ hero_image }}" alt="" loading="eager" decoding="async"></div>
+ <div class="listing-hero__scrim"></div>
+ <div class="page-wrap listing-hero__inner">
+  {{ breadcrumb_trail(breadcrumbs) }}
+  <p class="eyebrow">{{ 'The Privilege Collection' if current_category else 'The full directory' }}</p>
+  <h1>{{ page_title }}<em>.</em></h1>
+  <p class="listing-hero__copy">{{ page_intro }}</p>
+  <dl class="listing-hero__stats">
+   <div><dt>Entries</dt><dd>{{ total }}</dd></div>
+   <div><dt>Filters applied</dt><dd>{{ active_filters|length + (1 if query else 0) }}</dd></div>
+   <div><dt>Availability</dt><dd>Confirmed by our office</dd></div>
+  </dl>
+ </div>
+</section>
+
+<section class="section section--filters">
+ <div class="page-wrap">
+  {% if current_category %}
+   {{ filter_form(current_category, facets, active_filters, current_destination, query, sort, sorts, countries) }}
+  {% else %}
+  <form class="filters" method="get" action="/explore">
+   <div class="filters__search">
+    <label class="sr-only" for="filter-q">Search the directory</label>
+    <input id="filter-q" type="search" name="q" value="{{ query }}" placeholder="Search the whole directory"
+           autocomplete="off">
+   </div>
+   <div class="filters__row">
+    <label class="filters__select"><span>Category</span>
+     <select name="category">
+      <option value="">All categories</option>
+      {% for group in groups %}<option value="{{ group.slug }}"{{ ' selected' if current_category == group.slug }}>{{ group.name }}</option>{% endfor %}
+     </select></label>
+    <label class="filters__select"><span>Destination</span>
+     <select name="destination">
+      <option value="All">All destinations</option>
+      {% for country in countries %}<option value="{{ country.name }}"{{ ' selected' if current_destination == country.name }}>{{ country.name }}</option>{% endfor %}
+     </select></label>
+    <label class="filters__select"><span>Sort</span>
+     <select name="sort">
+      {% for value, label in sorts.items() %}<option value="{{ value }}"{{ ' selected' if sort == value }}>{{ label }}</option>{% endfor %}
+     </select></label>
+   </div>
+   <div class="filters__actions">
+    <button class="btn btn-gold" type="submit">Apply <span aria-hidden="true">→</span></button>
+    {% if query %}<a class="text-action" href="/explore">Clear</a>{% endif %}
+   </div>
+  </form>
+  {% endif %}
+
+  {% if facets and current_category %}
+  <div class="active-filters">
+   {% for field, value in active_filters.items() %}
+   <span class="chip chip--static">{{ filter_fields.get(field, field) }}: {{ value }}</span>
+   {% endfor %}
+   {% if query %}<span class="chip chip--static">Search: {{ query }}</span>{% endif %}
+  </div>
+  {% endif %}
+ </div>
+</section>
+
+<section class="page-wrap section listing-body">
+ {% if items %}
+  <p class="result-count">{{ total }} considered option{{ '' if total == 1 else 's' }}
+   <span class="dot">·</span> availability confirmed by our team, never assumed</p>
+  <div class="card-grid card-grid--{{ '3' if layout in ['vehicles','tables','generic','activity'] else '3' }}">
+   {% for item in items %}{{ item_card(item, loop.index0) }}{% endfor %}
+  </div>
+
+  {% if total_pages > 1 %}
+  <nav class="pagination" aria-label="Pagination">
+   {% if page > 1 %}
+   <a href="?{{ query_base }}{{ '&' if query_base }}page={{ page - 1 }}">← Previous</a>
+   {% endif %}
+   <span>Page {{ page }} of {{ total_pages }}</span>
+   {% if page < total_pages %}
+   <a href="?{{ query_base }}{{ '&' if query_base }}page={{ page + 1 }}">Next →</a>
+   {% endif %}
+  </nav>
+  {% endif %}
+ {% else %}
+  {{ empty_state("Let's find it together.", "Nothing matched that combination of filters. Try a broader search, or ask
+   your private concierge to source it directly — plenty of what we arrange is not listed publicly.", "Ask our office",
+   "/request") }}
+ {% endif %}
+</section>
+
+<section class="listing-cta">
+ <p class="eyebrow">Something else in mind?</p>
+ <h2>The best request might be<br><em>the one we haven't listed.</em></h2>
+ <button type="button" class="btn btn-gold" data-open-request>Request anything <span aria-hidden="true">↗</span></button>
+</section>
 {% endblock %}

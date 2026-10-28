@@ -1,5 +1,56 @@
-{% extends 'base.html' %}{% block content %}
-<section class="simple-hero page-wrap"><p class="eyebrow">THE PASSPORT ATLAS</p><h1>One passport.<br><em>A world of questions.</em></h1><p>Explore the factors that shape international travel access. The atlas is a planning interface, not a live government rules database.</p></section>
-<section class="page-wrap atlas-shell"><div class="atlas-graphic"><span class="atlas-mark">P/O</span><div class="atlas-rings"><span>01</span><span>02</span><span>03</span></div><h2>YOUR WORLD.<br>YOUR JOURNEY.</h2></div><div class="atlas-panel"><p class="eyebrow">PLAN A BORDER CROSSING</p><h2>Entry requirements are personal.</h2><p>The correct visa answer depends on your passport, residence status, destination, transit, dates and the purpose of travel. Static passport rankings alone do not establish eligibility.</p><div class="atlas-point"><span>01</span><div><strong>PASSPORT</strong><p>Nationality and passport type</p></div></div><div class="atlas-point"><span>02</span><div><strong>RESIDENCY</strong><p>Where you legally reside and hold visas</p></div></div><div class="atlas-point"><span>03</span><div><strong>ITINERARY</strong><p>Countries visited and connections</p></div></div><a href="/visas" class="btn btn-gold">REQUEST REQUIREMENTS REVIEW ↗</a></div></section>
-<div class="page-wrap atlas-source"><p class="eyebrow">REFERENCE SOURCES</p><p>For live requirements, refer to your destination's official immigration authority or a licensed travel-requirements database. External independent passport rankings are informative but not a substitute for official entry rules.</p><a href="https://www.passportindex.org" target="_blank" rel="noopener noreferrer" class="underlined-link">EXPLORE PASSPORT INDEX ↗</a></div>
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">The Passport Atlas</p>
+ <h1>One passport.<br><em>A world of questions.</em></h1>
+ <p>Explore the factors that shape international travel access. The atlas is a planning interface, not a live
+  government rules database — and a ranking table is never an answer on its own.</p>
+</section>
+
+<section class="page-wrap section atlas">
+ <div class="atlas__graphic">
+  <span class="atlas__mark">P / O</span>
+  <div class="atlas__rings"><span>01</span><span>02</span><span>03</span></div>
+  <h2>Your world.<br>Your journey.</h2>
+  <img src="/static/img/editorial-mobility.jpg" alt="" loading="lazy" decoding="async">
+ </div>
+ <div class="atlas__panel">
+  <p class="eyebrow">Plan a border crossing</p>
+  <h2>Entry requirements are personal.</h2>
+  <p>The answer depends on your passport, your residence status, your itinerary, your transit points, your dates
+   and the purpose of travel. Static rankings do not establish eligibility.</p>
+  <div class="atlas__point"><span>01</span><div><strong>Passport</strong><p>Nationality and passport type</p></div></div>
+  <div class="atlas__point"><span>02</span><div><strong>Residency</strong><p>Where you legally reside and which visas you hold</p></div></div>
+  <div class="atlas__point"><span>03</span><div><strong>Itinerary</strong><p>Countries visited, connections and entry points</p></div></div>
+  <div class="atlas__point"><span>04</span><div><strong>Purpose</strong><p>Tourism, business, family, transit or relocation — each has its own route</p></div></div>
+  <a class="btn btn-gold" href="/visas#eligibility">Request a requirements review <span aria-hidden="true">↗</span></a>
+ </div>
+</section>
+
+<section class="page-wrap section">
+ <div class="section-head">
+  <div><span class="eyebrow">Reference sources</span><h2>Check the <em>authority.</em></h2></div>
+ </div>
+ <div class="source-grid">
+  <article><h3>Official immigration authority</h3><p>Always the primary source for your destination's entry
+   requirements, fees and processing times.</p></article>
+  <article><h3>Licensed requirement databases</h3><p>Useful summarises of published rules, but still secondary to
+   the authority that decides.</p></article>
+  <article><h3>Our mobility desk</h3><p>We assemble the checklist, review the file and coordinate with authorised
+   providers. We never predict outcomes.</p></article>
+ </div>
+ <p class="fine-print">External passport rankings are informative but not a substitute for official entry rules.
+  Always confirm with the destination's authority before booking travel.</p>
+</section>
+
+<section class="listing-cta">
+ <p class="eyebrow">Documents and itineraries</p>
+ <h2>Bring both together.<br><em>Then travel.</em></h2>
+ <div class="closing__actions">
+  <a class="btn btn-gold" href="/visas">Open the mobility desk <span aria-hidden="true">↗</span></a>
+  <a class="btn btn-outline" href="/request?category=visas">Ask a specialist</a>
+ </div>
+</section>
 {% endblock %}

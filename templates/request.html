@@ -1,1 +1,89 @@
-{% extends 'base.html' %}{% block content %}<section class="simple-hero page-wrap request-hero"><p class="eyebrow">PRIVATE REQUEST DESK</p><h1>Tell us what<br><em>you have in mind.</em></h1><p>Consider this the beginning of a conversation with your private office. Describe your request and our team can review the options.</p></section><section class="page-wrap full-request"><div class="request-info"><p class="eyebrow">CONTACT OUR OFFICE</p><h2>One request.<br>Every detail.</h2><p>Private travel, dining, villas, hotels, visas, or an experience you haven't found anywhere else. Share the essentials and we'll take it from there.</p><a href="mailto:bookings@theprivilegeoffice.com">bookings@theprivilegeoffice.com ↗</a><div class="request-line"></div><span>NO RESERVATION OR PAYMENT IS MADE THROUGH THIS FORM.</span></div><form id="page-enquiry" class="enquiry-form full-enquiry"><div class="field-grid"><label>Full name *<input name="name" placeholder="Your name" required minlength="2"></label><label>Email *<input name="email" type="email" placeholder="you@example.com" required></label></div><div class="field-grid"><label>Phone / WhatsApp<input name="phone" placeholder="+971 ..."></label><label>Destination<select name="destination"><option {% if destination=='Dubai' %}selected{% endif %}>Dubai</option><option {% if destination=='Sri Lanka' %}selected{% endif %}>Sri Lanka</option><option {% if destination=='Morocco' %}selected{% endif %}>Morocco</option><option>Other destination</option></select></label></div><div class="field-grid"><label>Type of request<select name="category"><option value="concierge">Private concierge</option>{% for c in groups %}<option value="{{c.slug}}" {% if category==c.slug %}selected{% endif %}>{{c.name}}</option>{% endfor %}<option value="visas" {% if category=='visas' %}selected{% endif %}>Visa or immigration assistance</option></select></label><label>Desired date<input name="date" type="date"></label></div><div class="field-grid"><label>Number of guests<input name="guests" type="number" min="1" max="100" placeholder="Optional"></label><label>Experience or venue<input name="item" placeholder="Optional" value="{{item.name if item else ''}}"></label></div><label>Describe your request *<textarea name="message" required minlength="5" rows="5" placeholder="Dates, timings, preferences, budget range and special requests…"></textarea></label><label class="consent"><input type="checkbox" name="consent" required><span>I consent to being contacted regarding my request. I understand all bookings and prices are subject to supplier confirmation.</span></label><label class="hp-field" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button type="submit" class="btn btn-gold form-submit">SUBMIT PRIVATE REQUEST ↗</button><p class="form-status" role="status" aria-live="polite"></p></form></section>{% endblock %}
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">Private request desk</p>
+ <h1>Tell us what<br><em>you have in mind.</em></h1>
+ <p>One form for everything: dining, stays, charters, mobility, business services or something we have not
+  listed. An advisor reviews every request personally.</p>
+</section>
+
+<section class="page-wrap section request-page">
+ <aside class="request-page__aside">
+  <p class="eyebrow">Contact our office</p>
+  <h2>One request.<br>Every detail.</h2>
+  <p>Share the essentials and we will take it from there. You receive a reference number immediately, and a
+   written quotation before anything is committed.</p>
+  <a class="underlined-link" href="mailto:{{ contact_email }}">{{ contact_email }} <span aria-hidden="true">↗</span></a>
+  <dl class="request-page__facts">
+   <div><dt>Response</dt><dd>During office hours, urgent travel first</dd></div>
+   <div><dt>Payment</dt><dd>Never collected on this site</dd></div>
+   <div><dt>Status</dt><dd>Enquiry only until supplier confirmation</dd></div>
+  </dl>
+  {% if item %}
+  <div class="request-page__context">
+   <p class="eyebrow">Context carried from the directory</p>
+   <strong>{{ item.name }}</strong>
+   <span>{{ category_labels[item.category] }} · {{ item.country }}</span>
+   <a class="underlined-link" href="{{ item.url }}">View entry <span aria-hidden="true">↗</span></a>
+  </div>
+  {% endif %}
+ </aside>
+
+ <form id="page-enquiry" class="enquiry-form enquiry-form--page" data-enquiry-form novalidate>
+  <div class="field-row">
+   <label class="field"><span>Full name *</span><input name="name" required minlength="2" maxlength="140" autocomplete="name"></label>
+   <label class="field"><span>Email *</span><input type="email" name="email" required autocomplete="email"></label>
+  </div>
+  <div class="field-row">
+   <label class="field"><span>Phone / WhatsApp</span><input name="phone" autocomplete="tel" placeholder="+971 50 000 0000"></label>
+   <label class="field"><span>Destination</span>
+    <select name="destination">
+     {% for country in countries %}<option{{ ' selected' if destination == country.name }}>{{ country.name }}</option>{% endfor %}
+     <option{{ ' selected' if destination == 'Other destination' }}>Other destination</option>
+    </select></label>
+  </div>
+  <div class="field-row">
+   <label class="field"><span>Request type</span>
+    <select name="category">
+     <option value="concierge">Private concierge</option>
+     {% for slug_name, meta in categories.items() %}
+     <option value="{{ slug_name }}"{{ ' selected' if category == slug_name }}>{{ meta.name }}</option>
+     {% endfor %}
+     <option value="visas"{{ ' selected' if category == 'visas' }}>Visa or mobility support</option>
+     <option value="membership"{{ ' selected' if category == 'membership' }}>Membership enquiry</option>
+    </select></label>
+   <label class="field"><span>Desired date</span><input name="date" type="date"></label>
+  </div>
+  <div class="field-row">
+   <label class="field"><span>Number of guests</span><input name="guests" type="number" min="1" max="300" placeholder="2"></label>
+   <label class="field"><span>Indicative budget</span><input name="budget" maxlength="60" placeholder="AED 25,000"></label>
+  </div>
+  {% if item %}
+  <input type="hidden" name="item" value="{{ item.name }}">
+  {% else %}
+  <label class="field"><span>Specific entry or venue (optional)</span><input name="item" maxlength="180"></label>
+  {% endif %}
+  <label class="field"><span>Describe your request *</span>
+   <textarea name="message" required minlength="5" maxlength="4000" rows="6"
+    placeholder="Dates, timings, party size, preferences, budget range and anything that matters.">{{ preset_message }}</textarea></label>
+  <label class="consent"><input type="checkbox" name="consent" required>
+   <span>I consent to being contacted about this request and understand that bookings, prices and availability are
+    subject to supplier confirmation.</span></label>
+  <label class="hp-field" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+  <button class="btn btn-gold btn-block" type="submit">Submit private request <span aria-hidden="true">↗</span></button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+  <div class="form-success" data-form-success hidden>
+   <h3>Received. Your reference is <span data-reference>—</span></h3>
+   <p>Nothing is confirmed yet: an advisor reviews your request, approaches the relevant suppliers and returns with
+    a written quotation. Keep the reference for your records.</p>
+   <ol class="tick-list">
+    <li>We confirm receipt and clarify anything missing</li>
+    <li>We source availability and terms</li>
+    <li>You decide with the full picture in front of you</li>
+   </ol>
+  </div>
+ </form>
+</section>
+{% endblock %}

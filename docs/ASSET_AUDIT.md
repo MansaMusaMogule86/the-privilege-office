@@ -22,6 +22,7 @@ Generated 2026-10-28 by `scripts/asset_audit.py`.
 | `images/business-services` | 6 | 6 | 0 | 33 | 34 | 6 |
 | `images/car-rentals` | 41 | 41 | 0 | 31 | 37 | 41 |
 | `images/desert-adventures` | 6 | 6 | 0 | 79 | 84 | 6 |
+| `images/destinations` | 3 | 3 | 0 | 36 | 36 | 3 |
 | `images/dining_entertainment` | 20 | 20 | 0 | 32 | 36 | 13 |
 | `images/events` | 8 | 8 | 0 | 34 | 37 | 8 |
 | `images/flights` | 6 | 6 | 0 | 34 | 36 | 6 |
@@ -31,66 +32,40 @@ Generated 2026-10-28 by `scripts/asset_audit.py`.
 | `images/nightclubs` | 54 | 54 | 0 | 36 | 39 | 36 |
 | `images/private-jets` | 10 | 10 | 0 | 34 | 36 | 10 |
 | `images/restaurants` | 100 | 100 | 0 | 31 | 35 | 68 |
+| `images/source` | 269 | 262 | 14 | 456 | 11535 | 86 |
 | `images/transfers` | 10 | 10 | 0 | 33 | 36 | 10 |
 | `images/villas` | 12 | 12 | 0 | 34 | 37 | 12 |
 | `images/water-activities` | 4 | 4 | 0 | 36 | 36 | 4 |
 | `images/water-sports` | 11 | 11 | 0 | 36 | 41 | 11 |
 | `images/yachts` | 28 | 28 | 0 | 35 | 39 | 28 |
-| `static/**` | 9 | 9 | 0 | 75 | 275 | 8 |
+| `static/**` | 31 | 31 | 0 | 55 | 275 | 8 |
 
 ## Duplicate artwork groups (largest fan-out)
 
-No duplicate image bytes detected.
+| Copies | Folder | Example path |
+| --- | --- | --- |
+| 2 | `source` | `public/images/source/water-activities/yamaha-gp-ho.jpg` |
+| 2 | `restaurants` | `public/images/source/restaurants/Nobu/menu.jpg` |
+| 2 | `restaurants` | `public/images/source/restaurants/Shanghai_Me/menu.jpg` |
+| 2 | `nightclubs` | `public/images/source/nightclubs/Babylon/menu.jpg` |
+| 2 | `nightclubs` | `public/images/source/nightclubs/Code/image2.jpg` |
+| 2 | `nightclubs` | `public/images/source/nightclubs/Code/menu.jpg` |
+| 2 | `beach_clubs` | `public/images/source/beach_clubs/Maison_Revka/image1.jpg` |
 
 ## Catalogue resolution
 
-- Catalogue entries: **268**
-- Entries resolving to a local media file: **176**
-- Additional gallery frames available: **0**
-- Entries without a local file (remote reference or branded fallback in use): **92**
+- Catalogue entries: **285**
+- Entries resolving to a local media file: **280**
+- Additional gallery frames available: **79**
+- Entries without a local file (remote reference or branded fallback in use): **5**
 
 | Entry | Category | Reference |
 | --- | --- | --- |
-| 1920 | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Amazonico | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Amelia | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Bagatelle | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Bar de Pres | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| CÉ LA VI | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Clap | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| CouCou | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Coya | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Gal | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Hakkasan | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Il Gattopardo | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Jumeirah | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Krasota | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| La Mar | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| La Niña | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Ling Ling | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Mambaella | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Nahate | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Nammos | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Nazcaa | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Nobu | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Opa | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Ram & Roll | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Salvaje | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Sexy Fish | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Shanghai Me | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Sushi Samba | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Tang | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Tattu | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Urla | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Verde | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Villa Coconut | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Woohoo | `restaurants` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/re` |
-| Avenue | `nightclubs` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/ni` |
-| Babylon | `nightclubs` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/ni` |
-| Blume Lounge | `nightclubs` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/ni` |
-| Code | `nightclubs` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/ni` |
-| Epik | `nightclubs` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/ni` |
-| Iris | `nightclubs` | `https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images/ni` |
+| One&Only The Palm | `hotels` | `/media/hotels/burj-al-arab.jpg` |
+| Gulfstream G450 | `jets` | `/media/private-jets/jets-cessna-citation-m2/image1.jpg` |
+| Dassault Falcon 7X | `jets` | `/media/private-jets/jets-cessna-citation-m2/image1.jpg` |
+| Gulfstream G550 | `jets` | `/media/private-jets/jets-cessna-citation-m2/image1.jpg` |
+| Boeing Business Jet | `jets` | `/media/private-jets/jets-cessna-citation-m2/image1.jpg` |
 
 ## Low resolution files (< 700px on the shortest edge)
 

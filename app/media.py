@@ -1,4 +1,4 @@
-"""Local media resolution for the catalogue and editorial pages.
+﻿"""Local media resolution for the catalogue and editorial pages.
 
 `public/images/**` holds the local preview library that ships with the project, so the
 site renders completely offline. Venue records keep a reference to the original DALC
@@ -29,13 +29,13 @@ FALLBACKS = {
     "nightclubs": "/static/img/fallback-editorial-night.jpg",
     "beach_clubs": "/static/img/fallback-editorial-coast.jpg",
     "dining_entertainment": "/static/img/fallback-editorial-dining.jpg",
-    "hotels": "/media/hotels/burj-al-arab.jpg",
-    "villas": "/media/villas/villas-palm-jumeirah-signature-villa/image1.jpg",
+    "hotels": "/static/img/fallback-editorial.jpg",
+    "villas": "/static/img/fallback-editorial.jpg",
     "cars": "/media/car-rentals/cars-rolls-royce-ghost/image1.jpg",
     "yachts": "/media/yachts/yachts-azimut-63/image1.jpg",
-    "jets": "/media/private-jets/image1.jpg",
+    "jets": "/media/private-jets/jets-cessna-citation-m2/image1.jpg",
     "desert": "/media/desert-adventures/Aristodesert/image1.png",
-    "water": "/media/water-sports/image1.jpg",
+    "water": "/media/water-sports/water-yamaha-vx-deluxe-jet-ski/image1.jpg",
     "air": "/media/activities/air/air-dubai-skyline-helicopter-tour/image1.jpg",
     "culture": "/media/activities/culture/culture-museum-of-the-future/image1.jpg",
     "wellness": "/media/activities/wellness/wellness-royal-hammam-ritual/image1.jpg",
@@ -46,32 +46,36 @@ FALLBACKS = {
 }
 
 # Category landing imagery used by hubs, mega menus and hub heroes.
+# Venue categories use real source photography; categories with no verified supplier photography
+# use a generated brand plate (static/img/plate-*.jpg) rather than another supplier's picture.
 CATEGORY_HERO = {
-    "restaurants": "/media/restaurants/Nobu/image1.jpg",
-    "nightclubs": "/media/nightclubs/Ora/image1.jpg",
-    "beach_clubs": "/media/beach_clubs/Nikki_Beach/image1.jpg",
-    "dining_entertainment": "/media/dining_entertainment/Billionaire/image1.jpg",
-    "hotels": "/media/hotels/burj-al-arab.jpg",
-    "villas": "/media/villas/villas-oceanfront-galle-residence/image1.jpg",
-    "cars": "/media/car-rentals/cars-lamborghini-huracan/image1.jpg",
-    "yachts": "/media/yachts/yachts-sunseeker-116/image1.jpg",
-    "jets": "/media/private-jets/image1.jpg",
-    "desert": "/media/activities/desert/desert-hot-air-balloon-sunrise/image1.jpg",
-    "water": "/media/water-sports/image1.jpg",
-    "air": "/media/activities/air/air-palm-skydiving-experience/image1.jpg",
-    "wellness": "/media/activities/wellness/wellness-luxury-spa-retreat/image1.jpg",
-    "culture": "/media/activities/culture/culture-old-dubai-private-tour/image1.jpg",
-    "events": "/media/events/events-wedding-planning/image1.jpg",
-    "business": "/media/business-services/business-free-zone-setup/image1.jpg",
-    "flights": "/media/flights/flights-first-class-travel/image1.jpg",
-    "chauffeurs": "/media/transfers/chauffeurs-vip-airport-meet-greet/image1.jpg",
+    "restaurants": "/media/source/restaurants/Nobu/image1.jpg",
+    "nightclubs": "/media/source/nightclubs/Ora/image1.jpg",
+    "beach_clubs": "/media/source/beach_clubs/Nikki_Beach/image1.jpg",
+    "dining_entertainment": "/media/source/dining_entertainment/Billionaire/image1.jpg",
+    "hotels": "/static/img/plate-villas.jpg",
+    "villas": "/static/img/plate-villas.jpg",
+    "cars": "/static/img/plate-cars.jpg",
+    "yachts": "/static/img/plate-yachts.jpg",
+    "jets": "/static/img/plate-jets.jpg",
+    "desert": "/static/img/plate-desert.jpg",
+    "water": "/static/img/plate-water.jpg",
+    "air": "/static/img/plate-air.jpg",
+    "wellness": "/static/img/plate-wellness.jpg",
+    "culture": "/static/img/plate-culture.jpg",
+    "events": "/static/img/plate-events.jpg",
+    "business": "/static/img/plate-business.jpg",
+    "flights": "/static/img/plate-flights.jpg",
+    "chauffeurs": "/static/img/plate-transfers.jpg",
 }
 
 DESTINATION_IMAGE = {
-    "dubai": "/media/herodubai/hero-dubai-skyline.jpg",
+    "dubai": "/media/source/beach_clubs/Nikki_Beach/image1.jpg",
     "sri-lanka": "/media/destinations/sri-lanka.jpg",
     "morocco": "/media/destinations/morocco.jpg",
 }
+
+HERO_IMAGE = "/media/source/beach_clubs/Nikki_Beach/image1.jpg"
 
 
 def asset_mode() -> str:
@@ -113,21 +117,33 @@ class MediaResolver:
     def exists(self, relative: str) -> bool:
         return bool(relative) and (self.root / str(relative).strip("/")).exists()
 
+    def best(self, relative: str) -> str:
+        """Prefer imported source photography, fall back to the designed preview plate."""
+        if not relative:
+            return ""
+        if self.exists(f"source/{relative}"):
+            return f"source/{relative}"
+        return relative if self.exists(relative) else ""
+
     def relative_for(self, item) -> str:
         """Best relative path under public/images for a catalogue item, or ''."""
-        candidate = self.index.get(getattr(item, "id", ""), "")
-        if candidate and self.exists(candidate):
-            return candidate
         category = getattr(item, "category", "")
         source_dir = getattr(item, "source_dir", "") or ""
         if source_dir:
             for frame in ("image1.jpg", "image1.png", "image2.jpg"):
-                rel = f"{category}/{source_dir}/{frame}"
-                if self.exists(rel):
-                    return rel
+                found = self.best(f"{category}/{source_dir}/{frame}")
+                if found:
+                    return found
         hotel_file = getattr(item, "hotel_file", "") or ""
-        if hotel_file and self.exists(f"hotels/{hotel_file}"):
-            return f"hotels/{hotel_file}"
+        if hotel_file:
+            found = self.best(f"hotels/{hotel_file}")
+            if found:
+                return found
+        candidate = self.index.get(getattr(item, "id", ""), "")
+        if candidate:
+            found = self.best(candidate)
+            if found:
+                return found
         return ""
 
     def frames_for(self, item) -> list[str]:
@@ -179,18 +195,33 @@ class MediaResolver:
         if parent == Path("."):
             return ""
         for name in ("menu.jpg", "menu.png", "menu.webp"):
-            if self.exists(f"{parent.as_posix()}/{name}"):
-                return self.url_for_relative(f"{parent.as_posix()}/{name}")
+            found = self.best(f"{parent.as_posix()}/{name}")
+            if found:
+                return self.url_for_relative(found)
         return ""
+
+    def framed(self, item) -> bool:
+        """True when the item has real photography of its own (not a designed plate)."""
+        return self.relative_for(item).startswith("source/")
 
     def fallback(self, category: str) -> str:
         return FALLBACKS.get(category, FALLBACKS["default"])
 
     def hero(self, category: str) -> str:
-        return CATEGORY_HERO.get(category) or self.fallback(category)
+        candidate = CATEGORY_HERO.get(category) or FALLBACKS["default"]
+        if candidate.startswith(MEDIA_URL):
+            found = self.best(candidate[len(MEDIA_URL):].lstrip("/"))
+            if found:
+                return self.url_for_relative(found)
+        return candidate
 
     def destination(self, slug: str) -> str:
-        return DESTINATION_IMAGE.get(slug, FALLBACKS["default"])
+        candidate = DESTINATION_IMAGE.get(slug, FALLBACKS["default"])
+        if candidate.startswith(MEDIA_URL):
+            found = self.best(candidate[len(MEDIA_URL):].lstrip("/"))
+            if found:
+                return self.url_for_relative(found)
+        return candidate
 
     def editorial(self, name: str) -> str:
         """Named editorial image under public/images/editorial when generated."""

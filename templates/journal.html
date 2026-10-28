@@ -1,1 +1,32 @@
-{% extends 'base.html' %}{% block content %}<section class="simple-hero page-wrap"><p class="eyebrow">THE PRIVILEGE JOURNAL</p><h1>Notes from<br><em>our world.</em></h1><p>Destination stories and editorial guides will be published once fact-checking, permissions and supplier agreements are complete.</p><a class="btn btn-outline" href="/destinations">EXPLORE DESTINATIONS ↗</a></section>{% endblock %}
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">The Privilege Journal</p>
+ <h1>Notes from<br><em>our world.</em></h1>
+ <p>No listicles and no invented deals: how private arrangements actually work, written by the desk that
+  handles them.</p>
+</section>
+
+<section class="page-wrap section">
+ <div class="journal-grid journal-grid--full">
+  {% for entry in entries %}
+  <a class="journal-card" href="/journal/{{ entry.slug }}" style="--delay:{{ loop.index0 * 70 }}ms">
+   <span class="journal-card__kicker">{{ entry.kicker|upper }}</span>
+   <h3>{{ entry.title }}</h3>
+   <p>{{ entry.summary }}</p>
+   <span class="journal-card__go">Read <span aria-hidden="true">↗</span></span>
+  </a>
+  {% endfor %}
+ </div>
+</section>
+
+<section class="listing-cta">
+ <p class="eyebrow">Editorial policy</p>
+ <h2>We publish what we can <em>stand behind.</em></h2>
+ <p class="closing__copy">Guides are fact-checked against official sources and supplier terms before publication.
+  Where something is illustrative or pending, we say so in the text.</p>
+ <a class="btn btn-gold" href="/destinations">Explore destinations <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import item_card, breadcrumb_trail, empty_state with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">Search</p>
+ <h1>{% if query %}Results for “{{ query }}”{% else %}Search <em>everything.</em>{% endif %}</h1>
+ {% if items %}<p>{{ items|length }} matching entr{{ 'y' if items|length == 1 else 'ies' }} in the directory.</p>
+ {% elif query %}<p>Nothing matched that search. Try a broader term, or ask our office to source it.</p>{% endif %}
+ <form class="filters filters--inline" method="get" action="/search">
+  <div class="filters__search">
+   <label class="sr-only" for="search-page-input">Search the directory</label>
+   <input id="search-page-input" type="search" name="q" value="{{ query }}" placeholder="Restaurants, yachts, villas, jets…">
+  </div>
+  <button class="btn btn-gold" type="submit">Search <span aria-hidden="true">→</span></button>
+ </form>
+</section>
+
+<section class="page-wrap section">
+ {% if items %}
+ <div class="card-grid card-grid--3">
+  {% for item in items %}{{ item_card(item, loop.index0) }}{% endfor %}
+ </div>
+ {% elif query %}
+ {{ empty_state("Nothing matched that search.", "Try a different term — or ask your private concierge. Much of what
+  we arrange is not published in the directory at all.", "Ask our office", "/request") }}
+ {% else %}
+ <div class="chip-row chip-row--large">
+  <a class="chip" href="/collections/restaurants">Restaurants</a>
+  <a class="chip" href="/collections/nightclubs">Nightlife</a>
+  <a class="chip" href="/collections/beach_clubs">Beach clubs</a>
+  <a class="chip" href="/collections/hotels">Hotels</a>
+  <a class="chip" href="/collections/villas">Villas</a>
+  <a class="chip" href="/collections/cars">Cars</a>
+  <a class="chip" href="/collections/yachts">Yachts</a>
+  <a class="chip" href="/collections/jets">Private jets</a>
+  <a class="chip" href="/collections/desert">Desert</a>
+  <a class="chip" href="/collections/water">Water sports</a>
+  <a class="chip" href="/collections/business">Business</a>
+  <a class="chip" href="/visas">Visas</a>
+ </div>
+ {% endif %}
+</section>
+{% endblock %}

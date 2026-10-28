@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import item_card, breadcrumb_trail with context %}
+{% block content %}
+<section class="hub-hero">
+ <div class="hub-hero__media"><img src="{{ hero_image }}" alt="" fetchpriority="high" decoding="async"></div>
+ <div class="hub-hero__scrim"></div>
+ <div class="page-wrap hub-hero__inner">
+  {{ breadcrumb_trail(breadcrumbs) }}
+  <p class="eyebrow">{{ 'The Privilege aviation desk' if mode == 'jets' else 'The Privilege travel desk' }}</p>
+  <h1>{% if mode == 'jets' %}Private aviation.<br><em>Without compromise.</em>{% else %}Your next journey.<br><em>Thoughtfully planned.</em>{% endif %}</h1>
+  <p class="hub-hero__copy">{% if mode == 'jets' %}Charter enquiries managed by our aviation desk: aircraft
+   categories compared on real specifications, operators verified, one clear quotation.{% else %}Route and cabin
+   research across cabin classes, with fares only from authorised sources and full itinerary coordination.{% endif %}</p>
+ </div>
+</section>
+
+<section class="section page-wrap aviation">
+ <div class="aviation__form-wrap">
+  <p class="eyebrow">{{ 'Charter enquiry' if mode == 'jets' else 'Route enquiry' }}</p>
+  <h2>Tell us <em>where.</em></h2>
+  <p class="aviation__note">
+   {% if mode == 'jets' %}This is a charter enquiry, not live aircraft availability. An operator confirms the
+    aircraft, crew and price in writing.{% else %}No live airfares are shown in this build. Our desk researches
+    routes and returns options from authorised sources.{% endif %}
+  </p>
+  <form class="aviation__form" id="air-request" data-air-mode="{{ mode }}" data-enquiry-form novalidate>
+   <div class="field-row">
+    <label class="field"><span>From / departure *</span>
+     <input name="from" required placeholder="Dubai (DXB)" list="airport-list"></label>
+    <label class="field"><span>To / destination *</span>
+     <input name="to" required placeholder="Colombo (CMB)" list="airport-list"></label>
+   </div>
+   <datalist id="airport-list">
+    {% if airports %}{% for airport in airports %}<option value="{{ airport.city }} ({{ airport.code }})">{{ airport.country }}</option>{% endfor %}
+    {% else %}<option value="Dubai (DXB)">United Arab Emirates</option><option value="Colombo (CMB)">Sri Lanka</option>
+    <option value="Marrakech (RAK)">Morocco</option>{% endif %}
+   </datalist>
+   <div class="field-row">
+    <label class="field"><span>{{ 'Preferred date *' if mode == 'jets' else 'Departure date *' }}</span>
+     <input name="depart" type="date" required></label>
+    <label class="field"><span>{{ 'Return leg (if any)' if mode == 'jets' else 'Return date' }}</span>
+     <input name="return" type="date"></label>
+   </div>
+   <div class="field-row">
+    <label class="field"><span>Passengers *</span>
+     <input name="passengers" type="number" min="1" max="300" value="4" required></label>
+    <label class="field"><span>{{ 'Aircraft category' if mode == 'jets' else 'Cabin class' }}</span>
+     <select name="class">
+      {% if mode == 'jets' %}
+      <option>Flexible aircraft category</option><option>Light jet</option><option>Midsize jet</option>
+      <option>Super-midsize jet</option><option>Heavy jet</option><option>VIP airliner</option>
+      {% else %}
+      <option>Economy</option><option>Premium economy</option><option>Business class</option><option>First class</option>
+      {% endif %}
+     </select></label>
+   </div>
+   <label class="field"><span>Luggage, catering or special requirements</span>
+    <textarea name="notes" rows="3" placeholder="Oversized luggage, pets, medical equipment, catering, ground transfers…"></textarea></label>
+   <button class="btn btn-gold" type="submit">{{ 'Request a charter quote' if mode == 'jets' else 'Request flight options' }} <span aria-hidden="true">↗</span></button>
+   <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+
+ <aside class="aviation__side">
+  <p class="eyebrow">What happens next</p>
+  <ol class="step-list">
+   <li><span>01</span><div><strong>Route review</strong><p>Sector, timing, passengers and luggage assessed.</p></div></li>
+   <li><span>02</span><div><strong>Operator options</strong><p>Licensed operators compared with certification and insurance checks.</p></div></li>
+   <li><span>03</span><div><strong>Written quotation</strong><p>One clear figure including positioning, handling and extras.</p></div></li>
+  </ol>
+  <div class="aviation__disclaimer">
+   <h3>Safety and licensing</h3>
+   <p>All charter operations are subject to licensed aviation providers, safety checks and contractual terms.
+    Aircraft shown in the directory are planning categories, never confirmed inventory.</p>
+  </div>
+ </aside>
+</section>
+
+{% if mode == 'jets' and aircraft %}
+<section class="section section--panel">
+ <div class="page-wrap">
+  <div class="section-head">
+   <div><span class="eyebrow">Aircraft categories</span><h2>Compare <em>the fleet.</em></h2></div>
+   <a class="underlined-link" href="/collections/jets">All aircraft entries <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="compare-table">
+   <table>
+    <caption class="sr-only">Aircraft categories with capacity, range and indicative hourly rate</caption>
+    <thead><tr><th scope="col">Aircraft</th><th scope="col">Class</th><th scope="col">Capacity</th><th scope="col">Range</th><th scope="col">Indicative</th><th scope="col"></th></tr></thead>
+    <tbody>
+     {% for item in aircraft %}
+     <tr>
+      <th scope="row">{{ item.name }}</th>
+      <td>{{ item.spec('Aircraft class') }}</td>
+      <td>{{ item.spec('Passenger capacity') }}</td>
+      <td>{{ item.spec('Range') or 'On request' }}</td>
+      <td>{{ item.price_from or 'On request' }}</td>
+      <td><a class="text-action" href="{{ item.url }}">Detail <span aria-hidden="true">↗</span></a></td>
+     </tr>
+     {% endfor %}
+    </tbody>
+   </table>
+   <p class="table-note">Specifications are reference values. Operators confirm the exact aircraft, configuration and price.</p>
+  </div>
+ </div>
+</section>
+{% endif %}
+
+<section class="section page-wrap">
+ <div class="card-grid card-grid--3">
+  {% for item in query_items(category='jets' if mode == 'jets' else 'flights')[:3] %}{{ item_card(item, loop.index0) }}{% endfor %}
+ </div>
+</section>
+
+<section class="listing-cta">
+ <p class="eyebrow">{{ 'Aviation desk' if mode == 'jets' else 'Travel desk' }}</p>
+ <h2>{% if mode == 'jets' %}Give us the route.<br><em>We'll find the aircraft.</em>{% else %}Give us the dates.<br><em>We'll plan the journey.</em>{% endif %}</h2>
+ <button type="button" class="btn btn-gold" data-open-request>Speak with the desk <span aria-hidden="true">↗</span></button>
+</section>
+{% endblock %}

@@ -25,7 +25,7 @@ import shutil
 import sys
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,7 +68,7 @@ def refresh_manifest(write: bool = True) -> list[str]:
     if write:
         data = read_manifest()
         data.update({"repository": REPO, "branch": BRANCH, "paths": paths,
-                     "refreshed_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+                     "refreshed_at": datetime.now(UTC).isoformat(timespec="seconds")})
         MANIFEST.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     return paths
 
@@ -196,7 +196,7 @@ def main() -> int:
         REPORT.parent.mkdir(parents=True, exist_ok=True)
         REPORT.write_text(json.dumps({
             "repository": REPO, "branch": BRANCH,
-            "imported_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "imported_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "rights": "Unverified: confirm reuse permission with each venue or photographer before publication.",
             "files": sorted(merged.values(), key=lambda r: r["path"]),
         }, indent=2) + "\n", encoding="utf-8")

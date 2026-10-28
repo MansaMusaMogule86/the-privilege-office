@@ -1,4 +1,43 @@
-{% extends 'base.html' %}{% block content %}
-<section class="simple-hero page-wrap"><p class="eyebrow">THE PRIVILEGE WORLD</p><h1>Places with <em>perspective.</em></h1><p>Our private arrangements begin with Dubai and Sri Lanka, with Morocco in our expansion plans. One office, an ever-expanding world.</p></section>
-<section class="page-wrap destination-collection">{% for c in countries %}<a href="/destinations/{{c.slug}}" class="destination-wide"><div class="dest-image"><img loading="lazy" src="{{c.image}}" alt="{{c.name}}"></div><div class="dest-info"><span class="eyebrow">0{{loop.index}} / {{c.region|upper}}</span><h2>{{c.name}}</h2><p>{{c.caption}}</p><span class="underlined-link">EXPLORE DESTINATION ↗</span></div></a>{% endfor %}</section>
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">The Privilege world</p>
+ <h1>Places with <em>perspective.</em></h1>
+ <p>Our arrangements begin with Dubai and Sri Lanka, with Morocco as our next market. One office, an
+  expanding world, and honest labelling about which destination services are live and which are still
+  concepts.</p>
+</section>
+
+<section class="page-wrap section">
+ <div class="destination-list">
+  {% for country in countries %}
+  <a class="destination-row" href="/destinations/{{ country.slug }}" style="--delay:{{ loop.index0 * 80 }}ms">
+   <span class="destination-row__media"><img src="{{ country.image }}" alt="{{ country.name }}" loading="lazy" decoding="async"></span>
+   <span class="destination-row__body">
+    <span class="eyebrow">0{{ loop.index }} / {{ country.region|upper }}</span>
+    <strong class="destination-row__name">{{ country.name }}</strong>
+    <span class="destination-row__copy">{{ country.caption }}</span>
+    <span class="destination-row__meta">{{ country.status }}</span>
+    <span class="underlined-link">Explore {{ country.name }} <span aria-hidden="true">↗</span></span>
+   </span>
+  </a>
+  {% endfor %}
+ </div>
+</section>
+
+<section class="section section--panel">
+ <div class="page-wrap">
+  <div class="section-head">
+   <div>
+    <span class="eyebrow">Beyond our core markets</span>
+    <h2>If you can name it, <em>we can research it.</em></h2>
+    <p>Global hotel and city references are held in our wider collection. Availability, rates and terms are
+     confirmed individually before anything is promised.</p>
+   </div>
+   <a class="underlined-link" href="/collections/hotels">Global reference collection <span aria-hidden="true">↗</span></a>
+  </div>
+ </div>
+</section>
 {% endblock %}

@@ -1,0 +1,201 @@
+"""Route, enquiry-flow and access-control tests for the whole application."""
+from __future__ import annotations
+
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+os.environ["TPO_DB_PATH"] = str(Path(tempfile.gettempdir()) / "tpo_route_tests.sqlite3")
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app import catalog, security, store  # noqa: E402
+from app.main import app  # noqa: E402
+
+client = TestClient(app)
+
+PUBLIC_ROUTES = [
+    "/", "/travel", "/experiences", "/nightlife", "/business", "/destinations",
+    "/destinations/dubai", "/destinations/sri-lanka", "/destinations/morocco",
+    "/explore", "/flights", "/private-jets", "/car-rentals", "/hotels", "/yachts", "/jet-skis",
+    "/restaurants", "/lounges", "/visa-services", "/contact",
+    "/visas", "/passport-atlas", "/concierge", "/membership", "/about", "/journal",
+    "/journal/reading-charter-terms", "/request", "/privacy", "/terms", "/search",
+    "/collections/restaurants", "/collections/nightlife", "/collections/beach_clubs",
+    "/collections/dining_entertainment", "/collections/hotels", "/collections/villas",
+    "/collections/cars", "/collections/chauffeurs", "/collections/flights", "/collections/jets",
+    "/collections/yachts", "/collections/water", "/collections/desert", "/collections/air",
+    "/collections/wellness", "/collections/culture", "/collections/events", "/collections/business",
+    "/experience/restaurants-nobu", "/experience/cars-rolls-royce-ghost", "/experience/yachts-azimut-63",
+    "/experience/jets-cessna-citation-m2", "/office", "/robots.txt", "/sitemap.xml",
+    "/api/health", "/api/catalog", "/api/search?q=yacht", "/api/facets/cars",
+]
+
+
+@pytest.mark.parametrize("path", PUBLIC_ROUTES)
+def test_public_routes_respond(path):
+    response = client.get(path, follow_redirects=True)
+    assert response.status_code == 200, f"{path} -> {response.status_code}"
+
+
+def test_every_catalogue_entry_has_a_page():
+    for item in catalog.ALL:
+        response = client.get(f"/experience/{item.id}")
+        assert response.status_code == 200, f"{item.id} -> {response.status_code}"
+
+
+def test_filtered_listing_and_search_results():
+    listing = client.get("/collections/cars?vehicle_class=Sport")
+    assert listing.status_code == 200
+    assert "Lamborghini" in listing.text or "Ferrari" in listing.text
+    search = client.get("/search?q=jet")
+    assert search.status_code == 200
+    assert "jet" in search.text.lower()
+
+
+def test_unknown_paths_return_the_branded_404():
+    response = client.get("/experience/not-a-real-entry")
+    assert response.status_code == 404
+    page = response.text.lower()
+    assert "beyond the" in page and "itinerary" in page
+
+
+def test_listings_never_present_instant_booking():
+    page = client.get("/collections/yachts").text.lower()
+    assert "confirmed by our team" in page or "arranged by request" in page
+
+
+def test_enquiry_persists_with_reference_and_honest_status():
+    response = client.post("/api/enquiries", json={
+        "name": "Route Test", "email": "route@example.com", "phone": "+971500000000",
+        "category": "yachts", "item": "Azimut 63", "destination": "Dubai",
+        "date": "2026-12-24", "guests": "6", "message": "Please arrange a sunset charter.",
+        "consent": True,
+    })
+    assert response.status_code == 200, response.text
+    payload = response.json()
+    assert payload["reference"].startswith("TPO-")
+    assert payload["status"] == "received"
+    assert "No booking" in payload["message"]
+    assert store.get_enquiry(payload["reference"])["name"] == "Route Test"
+
+
+def test_consent_and_honeypot_behaviour():
+    missing = client.post("/api/enquiries", json={
+        "name": "No Consent", "email": "no@example.com", "message": "Enquiry without consent"})
+    assert missing.status_code == 422
+    trapped = client.post("/api/enquiries", json={
+        "name": "Bot", "email": "bot@example.com", "message": "Honeypot hit", "consent": True,
+        "website": "http://spam.example"})
+    assert trapped.status_code == 202
+    assert store.list_enquiries(search="bot@example.com") == []
+
+
+def test_validation_rejects_invalid_input():
+    response = client.post("/api/enquiries", json={
+        "name": "A", "email": "not-an-email", "message": "hi", "consent": True})
+    assert response.status_code == 422
+
+
+def test_office_is_disabled_without_configuration():
+    os.environ.pop("TPO_ADMIN_KEY", None)
+    os.environ.pop("TPO_SESSION_SECRET", None)
+    page = client.get("/office")
+    assert page.status_code == 200
+    assert "Office access not configured" in page.text
+    assert client.post("/api/office/login", json={"password": "admin"}).status_code == 503
+
+
+def test_staff_login_workflow(monkeypatch):
+    monkeypatch.setenv("TPO_ADMIN_KEY", "route-test-only-key-not-deployed")
+    monkeypatch.setenv("TPO_SESSION_SECRET", "route-test-only-session-secret-value")
+    security.reset_rate_limits()
+
+    assert client.post("/api/office/login", json={"password": "wrong"}).status_code == 401
+    login = client.post("/api/office/login", json={"password": "route-test-only-key-not-deployed"})
+    assert login.status_code == 200
+    csrf = login.json()["csrf"]
+
+    assert "Office desk" in client.get("/office").text
+
+    reference = store.create_enquiry({"name": "Staff Flow", "email": "staff@example.com",
+                                      "message": "Please arrange transfers."}, source_route="/test")
+
+    # A state-changing call without the CSRF token must be refused.
+    refused = client.patch(f"/api/office/enquiries/{reference}", json={"status": "in_review"})
+    assert refused.status_code == 403
+
+    updated = client.patch(f"/api/office/enquiries/{reference}",
+                           json={"status": "in_review", "assigned_to": "Advisor B", "csrf": csrf})
+    assert updated.status_code == 200, updated.text
+    assert store.get_enquiry(reference)["status"] == "in_review"
+
+    rejected = client.patch(f"/api/office/enquiries/{reference}",
+                            json={"status": "teleported", "csrf": csrf})
+    assert rejected.status_code == 422
+
+    note = client.post(f"/api/office/enquiries/{reference}/notes",
+                       json={"body": "Supplier contacted.", "csrf": csrf})
+    assert note.status_code == 200 and note.json()["notes"]
+
+    stats = client.get("/api/office/stats")
+    assert stats.status_code == 200 and stats.json()["total"] >= 1
+
+    export = client.get("/api/office/export.csv")
+    assert export.status_code == 200 and "text/csv" in export.headers["content-type"]
+
+    assert client.post("/api/office/logout").status_code == 200
+    assert client.get("/api/office/stats").status_code == 401
+
+
+def test_concierge_parse_endpoint():
+    response = client.post("/api/concierge/parse", json={
+        "text": "private villa in Sri Lanka and flights from Dubai for four people in March"})
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["structure"]["destination"] == "Sri Lanka"
+    assert payload["provider"]["llm_active"] is False
+    assert payload["message"]
+
+
+def test_origin_protection_blocks_foreign_posts():
+    response = client.post("/api/enquiries", headers={"Origin": "https://evil.example"}, json={
+        "name": "Foreign", "email": "foreign@example.com", "message": "Cross origin attempt",
+        "consent": True})
+    assert response.status_code == 403
+
+
+def test_security_headers_are_present():
+    headers = client.get("/").headers
+    assert headers["X-Content-Type-Options"] == "nosniff"
+    assert headers["X-Frame-Options"] == "DENY"
+    assert "default-src 'self'" in headers["Content-Security-Policy"]
+
+
+def test_sitemap_and_robots_are_consistent():
+    sitemap = client.get("/sitemap.xml").text
+    assert "/experience/restaurants-nobu" in sitemap
+    assert "/destinations/sri-lanka" in sitemap
+    robots = client.get("/robots.txt").text
+    assert "Disallow: /office" in robots and "Sitemap:" in robots
+
+
+def test_structured_data_and_metadata():
+    page = client.get("/experience/restaurants-nobu").text
+    assert "application/ld+json" in page
+    assert "BreadcrumbList" in page
+    assert '<link rel="canonical"' in page
+    assert 'property="og:image"' in page
+
+
+def test_media_and_static_assets_are_served():
+    image = client.get("/media/restaurants/Nobu/image1.jpg")
+    assert image.status_code == 200
+    assert image.headers["content-type"].startswith("image/")
+    assert client.get("/static/css/style.css").status_code == 200
+    assert client.get("/static/js/app.js").status_code == 200
+

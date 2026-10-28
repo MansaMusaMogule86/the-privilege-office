@@ -1,1 +1,200 @@
-{% extends 'base.html' %}{% block content %}<section class="simple-hero page-wrap admin-hero"><p class="eyebrow">THE PRIVILEGE OFFICE / OPERATIONS</p><h1>Office <em>control.</em></h1><p>Internal request desk for reviewing inbound enquiries. Booking confirmations remain separate from enquiries.</p></section><section class="page-wrap admin-area">{% if admin_disabled %}<div class="admin-panel"><h2>Office access not configured.</h2><p>Set TPO_ADMIN_KEY and TPO_SESSION_SECRET in your server environment to enable the private request dashboard.</p></div>{% elif not logged_in %}<div class="admin-panel"><p class="eyebrow">PRIVATE ACCESS</p><h2>Authorized personnel only.</h2><form id="office-login"><label>Office access key<input type="password" name="password" required autocomplete="current-password"></label><button class="btn btn-gold" type="submit">SIGN IN ↗</button><p id="login-status" role="status"></p></form></div>{% else %}<div class="office-toolbar"><span>{{enquiries|length}} RECENT REQUESTS</span><div><a class="office-export" href="/api/office/export.csv">EXPORT CSV ↗</a> <button id="office-logout">SIGN OUT ↗</button></div></div>{% if enquiries %}<div class="admin-list">{% for e in enquiries %}<article class="admin-request"><div class="admin-request-top"><span>{{e.id}} / {{e.created_at[:16]|replace('T',' ')}} UTC</span><select data-enquiry-status="{{e.id}}"><option {% if e.status=='new' %}selected{% endif %}>new</option><option value="in_review" {% if e.status=='in_review' %}selected{% endif %}>in_review</option><option {% if e.status=='quoted' %}selected{% endif %}>quoted</option><option {% if e.status=='closed' %}selected{% endif %}>closed</option></select></div><h3>{{e.name}}</h3><p><a href="mailto:{{e.email}}">{{e.email}}</a> · {{e.phone}}</p><p><b>{{e.category}}</b> / {{e.item}} / {{e.destination}} / {{e.requested_date}}</p><div class="admin-message">{{e.message}}</div></article>{% endfor %}</div>{% else %}<p class="empty-state">No requests yet.</p>{% endif %}{% endif %}</section>{% endblock %}
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap admin-hero">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">The Privilege Office / operations</p>
+ <h1>Office <em>desk.</em></h1>
+ <p>Inbound requests, internal notes and status workflow. An enquiry is not a booking, and the interface never
+  implies otherwise.</p>
+</section>
+
+{% if admin_disabled %}
+<section class="page-wrap section">
+ <div class="admin-panel">
+  <h2>Office access not configured</h2>
+  <p>Set <code>TPO_ADMIN_KEY</code> and <code>TPO_SESSION_SECRET</code> in the server environment to enable the
+   private request desk. No credentials ship with this repository.</p>
+  <pre class="admin-panel__code"># .env
+TPO_ADMIN_KEY=a long unique value
+TPO_SESSION_SECRET=another long random value
+TPO_SECURE_COOKIES=true    # only when serving over HTTPS</pre>
+  <p class="fine-print">The staff key is never compared in the browser: the server verifies it and returns an
+   HMAC-signed, HTTP-only session cookie.</p>
+ </div>
+</section>
+{% elif not logged_in %}
+<section class="page-wrap section">
+ <div class="admin-panel admin-panel--narrow">
+  <p class="eyebrow">Private access</p>
+  <h2>Authorised personnel only</h2>
+  <form id="office-login" class="enquiry-form" novalidate>
+   <label class="field"><span>Office access key</span>
+    <input type="password" name="password" required autocomplete="current-password"></label>
+   <button class="btn btn-gold btn-block" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+   <p class="form-status" role="status" aria-live="polite" id="login-status"></p>
+  </form>
+ </div>
+</section>
+{% else %}
+<section class="page-wrap section admin">
+ <dl class="admin__stats">
+  <div><dt>Total requests</dt><dd>{{ stats.total }}</dd></div>
+  <div><dt>Last 7 days</dt><dd>{{ stats.last_seven_days }}</dd></div>
+  <div><dt>Open queue</dt><dd>{{ stats.by_status.get('new', 0) + stats.by_status.get('in_review', 0) }}</dd></div>
+  <div><dt>Quoted</dt><dd>{{ stats.by_status.get('quoted', 0) }}</dd></div>
+  <div><dt>Unassigned</dt><dd>{{ stats.unassigned_open }}</dd></div>
+  <div><dt>Internal notes</dt><dd>{{ stats.notes }}</dd></div>
+ </dl>
+
+ <div class="admin__bar">
+  <form class="admin__filters" method="get" action="/office">
+   <label class="field"><span>Status</span>
+    <select name="status">
+     <option value="">All statuses</option>
+     {% for status in statuses %}<option value="{{ status }}"{{ ' selected' if filters.status == status }}>{{ status_labels[status] }}</option>{% endfor %}
+    </select></label>
+   <label class="field"><span>Category</span>
+    <select name="category">
+     <option value="">All categories</option>
+     {% for group in groups %}<option value="{{ group.slug }}"{{ ' selected' if filters.category == group.slug }}>{{ group.name }}</option>{% endfor %}
+    </select></label>
+   <label class="field"><span>Destination</span>
+    <select name="destination">
+     <option value="">All destinations</option>
+     {% for country in countries %}<option value="{{ country.name }}"{{ ' selected' if filters.destination == country.name }}>{{ country.name }}</option>{% endfor %}
+    </select></label>
+   <label class="field"><span>Search</span>
+    <input name="q" value="{{ filters.search }}" placeholder="Reference, name, email, message"></label>
+   <button class="btn btn-gold" type="submit">Filter <span aria-hidden="true">→</span></button>
+  </form>
+  <div class="admin__tools">
+   <a class="text-action" href="/api/office/export.csv">Export CSV <span aria-hidden="true">↗</span></a>
+   <button type="button" class="text-action" id="office-logout">Sign out <span aria-hidden="true">↗</span></button>
+  </div>
+ </div>
+
+ <div class="admin__layout">
+  <div class="admin__list">
+   <h2>{{ enquiries|length }} request{{ '' if enquiries|length == 1 else 's' }}</h2>
+   {% if enquiries %}
+   <table class="admin-table">
+    <caption class="sr-only">Inbound requests</caption>
+    <thead><tr><th scope="col">Reference</th><th scope="col">Received</th><th scope="col">Guest</th>
+     <th scope="col">Category</th><th scope="col">Destination</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+     {% for entry in enquiries %}
+     <tr class="{{ 'is-active' if detail and detail.id == entry.id }}">
+      <th scope="row"><a href="/office?ref={{ entry.id }}">{{ entry.id }}</a></th>
+      <td>{{ entry.created_at[:16]|replace('T', ' ') }}</td>
+      <td>{{ entry.name }}<span class="admin-table__sub">{{ entry.email }}</span></td>
+      <td>{{ entry.category }}{% if entry.item %}<span class="admin-table__sub">{{ entry.item }}</span>{% endif %}</td>
+      <td>{{ entry.destination }}{% if entry.requested_date %}<span class="admin-table__sub">{{ entry.requested_date }}</span>{% endif %}</td>
+      <td><span class="status-pill status-pill--{{ entry.status }}">{{ status_labels.get(entry.status, entry.status) }}</span></td>
+     </tr>
+     {% endfor %}
+    </tbody>
+   </table>
+   {% else %}
+   <p class="fine-print">No requests match these filters yet.</p>
+   {% endif %}
+  </div>
+  <aside class="admin__detail">
+   {% if detail %}
+   <div class="admin-detail" data-enquiry="{{ detail.id }}" data-csrf="{{ csrf_token }}">
+    <div class="admin-detail__head">
+     <p class="eyebrow">Request {{ detail.id }}</p>
+     <h2>{{ detail.name }}</h2>
+     <p class="admin-detail__contact">
+      <a href="mailto:{{ detail.email }}">{{ detail.email }}</a>{% if detail.phone %} · {{ detail.phone }}{% endif %}</p>
+     <div class="admin-detail__meta">
+      <span class="status-pill status-pill--{{ detail.status }}">{{ status_labels.get(detail.status, detail.status) }}</span>
+      <span>{{ detail.category }}</span><span>{{ detail.destination }}</span>
+      <span>{{ detail.created_at[:16]|replace('T', ' ') }} UTC</span>
+     </div>
+    </div>
+
+    <div class="admin-detail__grid">
+     <label class="field"><span>Status</span>
+      <select data-office-field="status">
+       {% for status in statuses %}<option value="{{ status }}"{{ ' selected' if detail.status == status }}>{{ status_labels[status] }}</option>{% endfor %}
+      </select></label>
+     <label class="field"><span>Priority</span>
+      <select data-office-field="priority">
+       {% for priority in priorities %}<option value="{{ priority }}"{{ ' selected' if detail.priority == priority }}>{{ priority }}</option>{% endfor %}
+      </select></label>
+     <label class="field"><span>Assigned to</span>
+      <input data-office-field="assigned_to" value="{{ detail.assigned_to }}" placeholder="Advisor"></label>
+     <label class="field"><span>Supplier in progress</span>
+      <input data-office-field="supplier" value="{{ detail.supplier }}" placeholder="Operator or venue"></label>
+     <label class="field"><span>Budget</span>
+      <input data-office-field="budget" value="{{ detail.budget }}" placeholder="Client budget"></label>
+     <div class="field field--action"><span>&nbsp;</span>
+      <button type="button" class="btn btn-gold" data-office-save>Save changes <span aria-hidden="true">→</span></button></div>
+    </div>
+
+    <div class="admin-detail__message">
+     <h3>Request</h3>
+     <p>{{ detail.message }}</p>
+     {% if detail.structured and detail.structured not in ['{}', 'null'] %}
+     <details class="admin-detail__structured">
+      <summary>Structured fields captured by the concierge desk</summary>
+      <pre>{{ detail.structured }}</pre>
+     </details>
+     {% endif %}
+    </div>
+
+    <div class="admin-detail__notes">
+     <h3>Internal notes</h3>
+     <form data-office-note>
+      <label class="field"><span>Add a note</span>
+       <textarea name="body" rows="3" required maxlength="4000" placeholder="Supplier contacted, terms expected…"></textarea></label>
+      <button class="btn btn-outline" type="submit">Add note <span aria-hidden="true">→</span></button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+     </form>
+     {% if detail.notes %}
+     <ul class="note-thread">
+      {% for note in detail.notes %}
+      <li><span>{{ note.created_at[:16]|replace('T', ' ') }} · {{ note.author }}</span><p>{{ note.body }}</p></li>
+      {% endfor %}
+     </ul>
+     {% else %}
+     <p class="fine-print">No notes yet on this request.</p>
+     {% endif %}
+    </div>
+
+    {% if detail.timeline %}
+    <div class="admin-detail__timeline">
+     <h3>Activity history</h3>
+     <ol>
+      {% for event in detail.timeline %}
+      <li><span>{{ event.created_at[:16]|replace('T', ' ') }}</span>
+       <strong>{{ event.action|replace('_', ' ') }}</strong>
+       {% if event.detail %}<em>{{ event.detail }}</em>{% endif %}</li>
+      {% endfor %}
+     </ol>
+    </div>
+    {% endif %}
+   </div>
+   {% else %}
+   <div class="admin-detail admin-detail--empty">
+    <p class="eyebrow">Nothing selected</p>
+    <h2>Choose a request</h2>
+    <p>Select a reference from the queue to review contact details, supplier progress, internal notes and activity
+     history. Every statistic on this page is calculated from stored records — nothing is simulated.</p>
+    {% if stats.by_category %}
+    <h3>Requests by category</h3>
+    <ul class="bar-list">
+     {% for row in stats.by_category %}
+     <li><span>{{ row.category }}</span><b style="--value:{{ (row.n / (stats.total or 1) * 100)|round(1) }}%">{{ row.n }}</b></li>
+     {% endfor %}
+    </ul>
+    {% endif %}
+   </div>
+   {% endif %}
+  </aside>
+ </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if logged_in %}<script src="/static/js/office.js?v=8" defer></script>{% endif %}{% endblock %}

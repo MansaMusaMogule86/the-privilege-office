@@ -1,6 +1,145 @@
-{% extends 'base.html' %}{% block content %}
-<section class="visas-hero page-wrap"><div class="visa-copy"><p class="eyebrow">THE PRIVILEGE MOBILITY DESK</p><h1>The world begins<br>with <em>possibility.</em></h1><p>Travel documentation, visa support and informed planning, with specialist review when it matters. Begin with a simple request. We'll help make the requirements clearer.</p><div class="hero-buttons"><a class="btn btn-gold" href="/request?category=visas">START VISA ENQUIRY ↗</a><a class="btn btn-outline" href="/passport-atlas">PASSPORT ATLAS ↗</a></div></div><div class="visa-art"><div class="visa-art-inner"><div class="visa-lines">GLOBAL<br>ACCESS</div><span>DOCUMENT INTELLIGENCE</span><span class="visa-art-number">01 / 03</span></div></div></section>
-<section class="page-wrap mobility-section"><div class="section-heading"><div><span class="eyebrow">A MORE INTELLIGENT START</span><h2>Know what to <em>prepare.</em></h2></div></div><div class="mobility-steps"><article><span>01</span><h3>Tell us your journey</h3><p>Share nationality, country of residence, destination, travel dates and purpose. Requirements can depend on all of these.</p></article><article><span>02</span><h3>Prepare your documents</h3><p>Gather the documents required by the relevant authority. Our photo workspace helps check framing without altering your identity.</p></article><article><span>03</span><h3>Speak to a specialist</h3><p>Request human review of available routes and next steps. Government decisions are never guaranteed.</p></article></div></section>
-<section class="page-wrap visa-form-section"><div class="visa-intake"><div><p class="eyebrow">GLOBAL VISA ENQUIRY</p><h2>Where are you <em>going?</em></h2><p>This request goes directly to our office. It is not an immigration decision or a live eligibility check.</p></div><form id="visa-enquiry" class="visa-enquiry-form"><div class="field-grid"><label>Passport nationality<select name="nationality" required><option value="">Select nationality</option>{% for n in ['United Arab Emirates','Sri Lanka','Morocco','India','Pakistan','United Kingdom','United States','France','Germany','Saudi Arabia','China','Philippines','Other'] %}<option>{{n}}</option>{% endfor %}</select></label><label>Country of residence<select name="residence" required><option value="">Select residence</option>{% for n in ['United Arab Emirates','Sri Lanka','Morocco','India','United Kingdom','United States','Saudi Arabia','Other'] %}<option>{{n}}</option>{% endfor %}</select></label></div><div class="field-grid"><label>Destination country<input name="destination" placeholder="Where would you like to travel?" required></label><label>Travel date<input type="date" name="traveldate"></label></div><label>What do you need help with?<select name="purpose"><option>Tourist visa</option><option>Business travel</option><option>Family visit</option><option>Transit</option><option>Long-term residency</option></select></label><button class="btn btn-gold" type="submit">REQUEST VISA GUIDANCE ↗</button><p class="visa-form-status" role="status"></p></form></div></section>
-<section class="photo-workshop page-wrap" id="photo-studio"><div><p class="eyebrow">PHOTO PREPARATION WORKSPACE</p><h2>Better photographs.<br><em>Fewer avoidable errors.</em></h2><p>Choose a photograph to preview its crop and basic resolution. Images are processed locally in your browser. The tool does not edit facial features or certify document acceptance.</p><p class="tiny-note">Important: some authorities prohibit digitally altered or AI-generated passport photos. Always check the official rules before submitting an image.</p></div><div class="photo-panel"><div class="photo-drop" id="photo-drop"><span>✦</span><strong>Check your photograph</strong><p>Choose a clear, front-facing, unedited photograph</p><input type="file" accept="image/jpeg,image/png,image/webp" id="photo-input" aria-label="Choose photograph"></div><canvas id="photo-canvas" width="400" height="400" hidden></canvas><div id="photo-readout" class="photo-readout" aria-live="polite"></div></div></section>
+﻿{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero simple-hero--mobility page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">The Privilege mobility desk</p>
+ <h1>The world begins<br>with <em>possibility.</em></h1>
+ <p>Travel documentation, visa coordination and informed planning, with specialist review when it matters.
+  Begin with a simple enquiry; we will make the requirements clearer â€” and be explicit about what we can and
+  cannot do.</p>
+ <div class="hero__actions">
+  <a class="btn btn-gold" href="#eligibility">Start a visa enquiry <span aria-hidden="true">â†—</span></a>
+  <a class="btn btn-outline" href="/passport-atlas">Passport atlas</a>
+ </div>
+ <div class="scope-note">
+  <strong>Scope of this desk</strong>
+  <p>{{ guidance.disclaimer }}</p>
+ </div>
+</section>
+
+<section class="section page-wrap">
+ <div class="section-head">
+  <div><span class="eyebrow">A more intelligent start</span><h2>Know what to <em>prepare.</em></h2></div>
+ </div>
+ <div class="mobility-steps">
+  <article><span>01</span><h3>Tell us your journey</h3><p>Nationality, residence, destination, dates and purpose.
+   Requirements depend on all of these together.</p></article>
+  <article><span>02</span><h3>Receive your checklist</h3><p>Documents, photographs and supporting evidence
+   assembled into one reviewed list.</p></article>
+  <article><span>03</span><h3>Speak to a specialist</h3><p>Human review of the route and next steps. Decisions
+   are made by the authority, never by us.</p></article>
+ </div>
+</section>
+
+<section class="section section--panel" id="eligibility">
+ <div class="page-wrap visa-intake">
+  <div class="visa-intake__intro">
+   <p class="eyebrow">Guided visa enquiry</p>
+   <h2>Where are you <em>going?</em></h2>
+   <p>This is a planning enquiry sent to our office. It is not an immigration decision, a live eligibility
+    engine or an automated approval probability.</p>
+   <ul class="tick-list">
+    <li>We confirm what applies to your passport and residence</li>
+    <li>We prepare the document list and review it with you</li>
+    <li>You decide whether to proceed with an authorised provider</li>
+   </ul>
+  </div>
+  <form id="visa-enquiry" class="enquiry-form" novalidate>
+   <div class="field-row">
+    <label class="field"><span>Passport nationality *</span>
+     <select name="nationality" required>
+      <option value="">Select nationality</option>
+      {% for option in guidance.nationality_options %}<option>{{ option }}</option>{% endfor %}
+     </select></label>
+    <label class="field"><span>Country of residence *</span>
+     <select name="residence" required>
+      <option value="">Select residence</option>
+      {% for option in guidance.residence_options %}<option>{{ option }}</option>{% endfor %}
+     </select></label>
+   </div>
+   <div class="field-row">
+    <label class="field"><span>Destination country *</span>
+     <input name="destination" required placeholder="Where are you travelling?"></label>
+    <label class="field"><span>Travel date</span><input type="date" name="traveldate"></label>
+   </div>
+   <div class="field-row">
+    <label class="field"><span>Purpose of visit</span>
+     <select name="purpose">{% for option in guidance.purpose_options %}<option>{{ option }}</option>{% endfor %}</select></label>
+    <label class="field"><span>Travellers</span>
+     <input name="travellers" type="number" min="1" max="40" value="1"></label>
+   </div>
+   <label class="field"><span>Anything we should know?</span>
+    <textarea name="notes" rows="3" placeholder="Previous refusals, tight timelines, transfer requirements, accompanying familyâ€¦"></textarea></label>
+   <button class="btn btn-gold" type="submit">Send to the mobility desk <span aria-hidden="true">â†—</span></button>
+   <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+
+<section class="section page-wrap" id="checklists">
+ <div class="section-head">
+  <div><span class="eyebrow">Document checklists</span><h2>Prepare it <em>properly, once.</em></h2>
+   <p>Starting points for the documents most authorities ask for. Your destination's official list always
+    takes precedence.</p></div>
+ </div>
+ <div class="checklist-grid">
+  {% for block in guidance.document_checklists %}
+  <article class="checklist" style="--delay:{{ loop.index0 * 60 }}ms">
+   <span class="checklist__index">0{{ loop.index }}</span>
+   <h3>{{ block.title }}</h3>
+   <ul class="tick-list">{% for entry in block['items'] %}<li>{{ entry }}</li>{% endfor %}</ul>
+  </article>
+  {% endfor %}
+ </div>
+</section>
+
+<section class="section section--panel" id="photo-studio">
+ <div class="page-wrap photo-studio">
+  <div class="photo-studio__intro">
+   <p class="eyebrow">Photo preparation workspace</p>
+   <h2>Better photographs.<br><em>Fewer avoidable errors.</em></h2>
+   <p>Choose a photograph to preview its square crop and resolution. The image is processed entirely in your
+    browser: nothing is uploaded, and no facial features, backgrounds or generative changes are applied.</p>
+   <ul class="note-list">{% for rule in guidance.photo_rules %}<li>{{ rule }}</li>{% endfor %}</ul>
+  </div>
+  <div class="photo-studio__panel">
+   <div class="photo-drop" id="photo-drop">
+    <span aria-hidden="true">âœ¦</span>
+    <strong>Check your photograph</strong>
+    <p>JPEG, PNG or WebP under 8 MB Â· clear, front-facing, unedited</p>
+    <label class="btn btn-outline" for="photo-input">Choose a photograph</label>
+    <input type="file" accept="image/jpeg,image/png,image/webp" id="photo-input" class="sr-only">
+   </div>
+   <canvas id="photo-canvas" width="420" height="420" hidden aria-label="Photograph crop preview"></canvas>
+   <div id="photo-readout" class="photo-readout" aria-live="polite"></div>
+   <dl class="photo-checks" id="photo-checks" hidden>
+    <div><dt>Resolution</dt><dd data-check="resolution">â€”</dd></div>
+    <div><dt>Shortest edge</dt><dd data-check="edge">â€”</dd></div>
+    <div><dt>Aspect</dt><dd data-check="aspect">â€”</dd></div>
+    <div><dt>Guidance</dt><dd data-check="guidance">â€”</dd></div>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="section page-wrap">
+ <div class="section-head">
+  <div><span class="eyebrow">Application status</span><h2>Plain language, <em>always.</em></h2></div>
+ </div>
+ <div class="status-grid">
+  <article><strong>Received</strong><p>Your enquiry is logged with a reference number and queued for review.</p></article>
+  <article><strong>In review</strong><p>An advisor is checking your documents and the applicable requirements.</p></article>
+  <article><strong>Quoted</strong><p>You have a written scope and fee for coordination, with nothing agreed yet.</p></article>
+  <article><strong>Submitted</strong><p>An authorised provider or the authority has your file â€” only after you instruct us.</p></article>
+  <article><strong>Awaiting decision</strong><p>The authority is assessing the application. Timelines are theirs, not ours.</p></article>
+  <article><strong>Closed</strong><p>Decided or withdrawn, with the outcome recorded against your reference.</p></article>
+ </div>
+</section>
+
+<section class="listing-cta">
+ <p class="eyebrow">Prefer to speak to a person?</p>
+ <h2>Requirements change.<br><em>Ask before you file.</em></h2>
+ <a class="btn btn-gold" href="/request?category=visas">Contact the mobility desk <span aria-hidden="true">â†—</span></a>
+</section>
 {% endblock %}

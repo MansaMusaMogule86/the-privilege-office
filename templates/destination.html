@@ -1,4 +1,63 @@
-{% extends 'base.html' %}{% from '_macros.html' import item_card with context %}{% block content %}
-<section class="hub-hero"><img class="hub-image" src="{{country.image}}" alt="{{country.name}}"><div class="hub-shade"></div><div class="page-wrap hub-copy"><div class="crumb"><a href="/">HOME</a> <span>/</span><a href="/destinations">DESTINATIONS</a></div><p class="eyebrow">{{country.region|upper}} / THE PRIVILEGE OFFICE</p><h1>{{country.name}}<em>.</em></h1><p>{{country.caption}}</p><button data-open-request class="btn btn-outline">ENQUIRE ABOUT {{country.name|upper}} ↗</button></div></section>
-<section class="page-wrap editorial-section"><div class="section-heading"><div><span class="eyebrow">THE DESTINATION EDIT</span><h2>Arrangements that <em>matter.</em></h2></div></div>{% if items %}<div class="catalog-grid">{% for item in items %}{{item_card(item,loop.index0)}}{% endfor %}</div>{% else %}<div class="empty-state"><p>Our local collection for {{country.name}} is being curated. Our private concierge can still review bespoke requests.</p><button data-open-request class="btn btn-gold">ASK OUR OFFICE ↗</button></div>{% endif %}</section>
+{% extends 'base.html' %}
+{% from '_macros.html' import item_card, breadcrumb_trail with context %}
+{% block content %}
+<section class="hub-hero hub-hero--destination">
+ <div class="hub-hero__media"><img src="{{ country.image }}" alt="{{ country.name }}" fetchpriority="high" decoding="async"></div>
+ <div class="hub-hero__scrim"></div>
+ <div class="page-wrap hub-hero__inner">
+  {{ breadcrumb_trail(breadcrumbs) }}
+  <p class="eyebrow">{{ country.region|upper }} · {{ country.status|upper }}</p>
+  <h1>{{ country.name }}<em>.</em></h1>
+  <p class="hub-hero__copy">{{ country.intro }}</p>
+  <div class="hub-hero__actions">
+   <button type="button" class="btn btn-gold" data-open-request>Enquire about {{ country.name }} <span aria-hidden="true">↗</span></button>
+   <a class="btn btn-outline" href="/collections/{{ 'hotels' }}?destination={{ country.name|urlencode }}">See stays</a>
+  </div>
+ </div>
+</section>
+
+<section class="section page-wrap">
+ <div class="story-columns">
+  {% for block in country.sections %}
+  <article class="story-column" style="--delay:{{ loop.index0 * 70 }}ms">
+   <span class="story-column__index">0{{ loop.index }}</span>
+   <h3>{{ block.title }}</h3>
+   <p>{{ block.copy }}</p>
+   <a class="underlined-link" href="{{ block.route }}">View options <span aria-hidden="true">↗</span></a>
+  </article>
+  {% endfor %}
+ </div>
+ <p class="fine-print">{{ country.notes }}</p>
+</section>
+
+<section class="section section--panel">
+ <div class="page-wrap">
+  <div class="section-head">
+   <div>
+    <span class="eyebrow">The destination edit</span>
+    <h2>Arrangements that <em>matter.</em></h2>
+    <p>{{ items|length }} entries recorded for {{ country.name }}.</p>
+   </div>
+   <a class="underlined-link" href="/explore?destination={{ country.name|urlencode }}">All {{ country.name }} entries <span aria-hidden="true">↗</span></a>
+  </div>
+  {% if items %}
+  <div class="card-grid card-grid--3">
+   {% for item in items %}{{ item_card(item, loop.index0) }}{% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+   <span class="eyebrow">Still being curated</span>
+   <h2>Our {{ country.name }} collection is being built.</h2>
+   <p>Our private concierge can still review bespoke requests while the local collection is completed.</p>
+   <button type="button" class="btn btn-gold" data-open-request>Ask our office <span aria-hidden="true">↗</span></button>
+  </div>
+  {% endif %}
+ </div>
+</section>
+
+<section class="listing-cta">
+ <p class="eyebrow">{{ country.name|upper }}</p>
+ <h2>One office.<br><em>Every detail in {{ country.name }}.</em></h2>
+ <a class="btn btn-gold" href="/request?destination={{ country.name|urlencode }}">Start a request <span aria-hidden="true">↗</span></a>
+</section>
 {% endblock %}

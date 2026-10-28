@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<article class="article page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <header class="article__head">
+  <p class="eyebrow">{{ entry.kicker|upper }} · The Journal</p>
+  <h1>{{ entry.title }}</h1>
+  <p class="article__summary">{{ entry.summary }}</p>
+ </header>
+ <div class="article__body">
+  {% for paragraph in entry.body %}<p>{{ paragraph }}</p>{% endfor %}
+ </div>
+ <footer class="article__foot">
+  <div class="article__share">
+   <button type="button" class="text-action" data-share="{{ entry.title }}" data-share-url="/journal/{{ entry.slug }}">
+    Share this note <span aria-hidden="true">↗</span>
+   </button>
+  </div>
+  <div class="article__cta">
+   <p class="eyebrow">Something in mind?</p>
+   <h2>Turn the note into <em>a plan.</em></h2>
+   <button type="button" class="btn btn-gold" data-open-request>Make a private request <span aria-hidden="true">↗</span></button>
+  </div>
+ </footer>
+</article>
+
+<section class="section page-wrap">
+ <div class="section-head">
+  <div><span class="eyebrow">Keep reading</span><h2>More from <em>the desk.</em></h2></div>
+  <a class="underlined-link" href="/journal">All notes <span aria-hidden="true">↗</span></a>
+ </div>
+ <div class="journal-grid">
+  {% for other in entries if other.slug != entry.slug %}
+  <a class="journal-card" href="/journal/{{ other.slug }}">
+   <span class="journal-card__kicker">{{ other.kicker|upper }}</span>
+   <h3>{{ other.title }}</h3>
+   <p>{{ other.summary }}</p>
+   <span class="journal-card__go">Read <span aria-hidden="true">↗</span></span>
+  </a>
+  {% endfor %}
+ </div>
+</section>
+{% endblock %}

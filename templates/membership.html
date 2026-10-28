@@ -1,4 +1,53 @@
-{% extends 'base.html' %}{% block content %}
-<section class="simple-hero page-wrap"><p class="eyebrow">THE PRIVILEGE MEMBERSHIP</p><h1>Belong to something<br><em>more considered.</em></h1><p>A private relationship for guests who value continuity, discretion and quality. Membership terms are being developed, with no premature promises of unverified benefits.</p></section>
-<section class="page-wrap membership-grid"><div class="membership-feature"><span class="eyebrow">THE IDEA</span><h2>One person who remembers.</h2><p>A thoughtfully managed relationship across bookings, journeys and everyday life.</p></div><div class="membership-feature"><span class="eyebrow">THE SERVICE</span><h2>Consistency matters.</h2><p>Requests handled with context, documented approvals and clear service expectations.</p></div><div class="membership-feature"><span class="eyebrow">THE ACCESS</span><h2>Built on real partnerships.</h2><p>Genuine offers and arrangements, never imaginary privileges.</p></div></section>
-<section class="listing-cta"><p class="eyebrow">REGISTER YOUR INTEREST</p><h2>A private invitation<br><em>starts a conversation.</em></h2><button class="btn btn-gold" data-open-request>ENQUIRE ABOUT MEMBERSHIP ↗</button></section>{% endblock %}
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">The Privilege membership</p>
+ <h1>Belong to something<br><em>more considered.</em></h1>
+ <p>{{ membership.intro }}</p>
+ <div class="hero__actions">
+  <a class="btn btn-gold" href="{{ membership.register_route }}">Register your interest <span aria-hidden="true">↗</span></a>
+  <a class="btn btn-outline" href="/about">How we work</a>
+ </div>
+ <div class="scope-note"><strong>Status</strong><p>{{ membership.status }}</p></div>
+</section>
+
+<section class="page-wrap section">
+ <div class="pillar-grid pillar-grid--two">
+  {% for pillar in membership.pillars %}
+  <article class="pillar" style="--delay:{{ loop.index0 * 70 }}ms">
+   <span class="pillar__index">0{{ loop.index }}</span>
+   <h3>{{ pillar.title }}</h3>
+   <p>{{ pillar.copy }}</p>
+  </article>
+  {% endfor %}
+ </div>
+</section>
+
+<section class="section section--panel">
+ <div class="page-wrap split">
+  <div class="split__body">
+   <span class="eyebrow">What membership will not be</span>
+   <h2>No imaginary <em>privileges.</em></h2>
+   <p>We will not publish invented benefits, guaranteed upgrades or unverifiable access. Every benefit listed at
+    launch will be tied to a written agreement with a named partner, and every exclusion stated plainly.</p>
+   <ul class="note-list">
+    <li>No "always available" claims where supply is finite</li>
+    <li>No rating scores we have not verified</li>
+    <li>No automatic renewals without explicit consent</li>
+   </ul>
+  </div>
+  <div class="split__media reveal">
+   <img src="/static/img/editorial-membership.jpg" alt="Membership" loading="lazy" decoding="async">
+   <span class="split__tag">Membership</span>
+  </div>
+ </div>
+</section>
+
+<section class="listing-cta">
+ <p class="eyebrow">Registration of interest</p>
+ <h2>A private invitation<br><em>starts a conversation.</em></h2>
+ <a class="btn btn-gold" href="/request?category=membership">Enquire about membership <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}

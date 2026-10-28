@@ -1,44 +1,295 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0b0a"><meta name="color-scheme" content="dark">
-<title>{{ title }}</title><meta name="description" content="{{ description }}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c0b">
+<meta name="color-scheme" content="dark">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:site_name" content="{{ brand }}">
+<meta property="og:type" content="{{ og_type|default('website') }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site_url }}{{ og_image|default('/static/img/privilege-logo-original.png') }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" type="image/png" href="/static/img/privilege-mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/css/style.css?v=4">
-<meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ description }}"><meta property="og:type" content="website"><meta property="og:image" content="/static/img/privilege-logo-original.png">
+<link rel="apple-touch-icon" href="/static/img/privilege-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="/static/css/style.css?v=8">
+{% for block in structured_data %}
+<script type="application/ld+json">{{ block|tojson }}</script>
+{% endfor %}
 </head>
-<body class="page-{{ active|default('') }}">
-<div class="announcement">THE PRIVILEGE OFFICE <span class="announcement-sep">/</span> PRIVATE ARRANGEMENTS IN DUBAI &amp; SRI LANKA <a href="/request">YOUR PRIVATE OFFICE <span aria-hidden="true">↗</span></a></div>
-<header class="site-header" id="top">
- <a class="brand" href="/" aria-label="The Privilege Office home"><img src="/static/img/privilege-mark.png" alt="" width="40" height="49"><span>THE PRIVILEGE<br><strong>OFFICE</strong></span></a>
- <nav class="desktop-nav" aria-label="Primary navigation">
- {% for label,url in nav %}<a href="{{url}}" {% if active=='travel' and label=='Travel' %}class="current"{% elif active=='visas' and label=='Visas & Passports' %}class="current"{% endif %}>{{label}}</a>{% endfor %}
- </nav>
- <div class="header-actions"><button class="icon-btn" aria-label="Search services" data-search-open><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m16 16 5 5"/></svg></button><a href="/concierge" class="header-action-link">PRIVATE CONCIERGE <span>↗</span></a><button class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" data-mobile-toggle><span></span><span></span><span></span></button></div>
+<body class="page-{{ active|default('') }}" data-page="{{ active|default('') }}">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="announcement">
+ <p><span class="announcement__mark">The Privilege Office</span><span class="announcement__sep">/</span>
+  Private arrangements in Dubai, Sri Lanka and beyond</p>
+ <a href="/request">Your private office <span aria-hidden="true">↗</span></a>
+</div>
+
+<header class="site-header" id="site-header">
+ <div class="site-header__inner">
+  <a class="brand" href="/" aria-label="{{ brand }} home">
+   <img src="/static/img/privilege-mark.png" alt="" width="38" height="46">
+   <span class="brand__text">The Privilege<br><strong>Office</strong></span>
+  </a>
+
+  <nav class="main-nav" aria-label="Primary">
+   <ul>
+    {% for entry in nav %}
+    <li class="main-nav__item{{ ' has-mega' if entry.mega }}">
+     <a href="{{ entry.url }}" data-nav="{{ entry.key }}"
+        {% if active == entry.key %}class="is-current" aria-current="page"{% endif %}>{{ entry.label }}</a>
+     {% if entry.mega %}<span class="main-nav__caret" aria-hidden="true"></span>{% endif %}
+    </li>
+    {% endfor %}
+   </ul>
+  </nav>
+
+  <div class="header-actions">
+   <button type="button" class="icon-btn" data-search-open aria-label="Search the directory">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m16 16 5 5"/></svg>
+   </button>
+   <div class="destination-picker" data-picker>
+    <button type="button" class="icon-btn destination-picker__trigger" aria-expanded="false" aria-haspopup="true">
+     <span class="destination-picker__label">Destinations</span>
+     <span class="destination-picker__caret" aria-hidden="true"></span>
+    </button>
+    <div class="destination-picker__menu" role="menu" hidden>
+     {% for country in countries %}
+     <a role="menuitem" href="/destinations/{{ country.slug }}">
+      <strong>{{ country.name }}</strong><span>{{ country.status }}</span></a>
+     {% endfor %}
+     <a role="menuitem" href="/destinations"><strong>All destinations</strong><span>Overview</span></a>
+    </div>
+   </div>
+   <a class="header-cta" href="/concierge">Private concierge <span aria-hidden="true">↗</span></a>
+   <button type="button" class="nav-toggle" data-mobile-toggle aria-expanded="false" aria-controls="mobile-nav"
+           aria-label="Open navigation"><span></span><span></span><span></span></button>
+  </div>
+ </div>
+
+ {% for entry in nav if entry.mega %}
+ <div class="mega" data-mega="{{ entry.key }}" hidden>
+  <div class="mega__inner">
+   {% if entry.mega == 'destinations' %}
+   <div class="mega__lead">
+    <p class="eyebrow">Our world</p>
+    <h2>Three destinations,<br><em>one office.</em></h2>
+    <p>Local knowledge, verified suppliers and a single point of accountability.</p>
+    <a class="underlined-link" href="/destinations">All destinations <span aria-hidden="true">↗</span></a>
+   </div>
+   <div class="mega__cards">
+    {% for country in countries %}
+    <a class="mega-card" href="/destinations/{{ country.slug }}">
+     <img src="{{ country.image }}" alt="{{ country.name }}" loading="lazy" decoding="async">
+     <span class="mega-card__body"><strong>{{ country.name }}</strong><span>{{ country.region }}</span></span>
+    </a>
+    {% endfor %}
+   </div>
+   {% else %}
+   <div class="mega__grid">
+    {% for group in mega_groups.get(entry.mega, []) %}
+    <a class="mega-link" href="/collections/{{ group.slug }}">
+     <img src="{{ media.hero(group.slug) }}" alt="" loading="lazy" decoding="async">
+     <span class="mega-link__body">
+      <span class="mega-link__kicker">{{ group.kicker|upper }}</span>
+      <strong>{{ group.name }}</strong>
+      <span class="mega-link__meta">{{ group.count }} entries</span>
+     </span>
+    </a>
+    {% endfor %}
+   </div>
+   <div class="mega__aside">
+    <p class="eyebrow">Direct routes</p>
+    <ul class="mega__links">
+     {% for link in mega_links.get(entry.mega, []) %}
+     <li><a href="{{ link.url }}">{{ link.label }} <span aria-hidden="true">↗</span></a></li>
+     {% endfor %}
+    </ul>
+    <button type="button" class="btn btn-gold btn-block" data-open-request>Start a private request <span aria-hidden="true">↗</span></button>
+   </div>
+   {% endif %}
+  </div>
+ </div>
+ {% endfor %}
 </header>
+
 <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
- {% for label,url in nav %}<a href="{{url}}">{{label}} <span>↗</span></a>{% endfor %}
- <a href="/concierge">Private Concierge <span>↗</span></a><a href="/request">Make a request <span>↗</span></a>
+ <div class="mobile-nav__head">
+  <img src="/static/img/privilege-mark.png" alt="" width="34" height="41">
+  <button type="button" data-mobile-close aria-label="Close navigation">✕</button>
+ </div>
+ <ul class="mobile-nav__primary">
+  {% for entry in nav %}<li><a href="{{ entry.url }}">{{ entry.label }} <span aria-hidden="true">↗</span></a></li>{% endfor %}
+ </ul>
+ <div class="mobile-nav__section">
+  <p class="eyebrow">Destinations</p>
+  <ul>{% for country in countries %}<li><a href="/destinations/{{ country.slug }}">{{ country.name }}</a></li>{% endfor %}</ul>
+ </div>
+ <div class="mobile-nav__section">
+  <p class="eyebrow">Popular collections</p>
+  <ul>{% for group in groups[:8] %}<li><a href="/collections/{{ group.slug }}">{{ group.name }}</a></li>{% endfor %}</ul>
+ </div>
+ <div class="mobile-nav__actions">
+  <button type="button" class="btn btn-gold btn-block" data-open-request>Private request <span aria-hidden="true">↗</span></button>
+  <a class="btn btn-outline btn-block" href="/concierge">Private concierge</a>
+ </div>
 </nav>
-<main id="main">{% block content %}{% endblock %}</main>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
 <footer class="site-footer">
- <div class="footer-head"><div><p class="eyebrow">THE PRIVILEGE OFFICE</p><h2>Everything considered.<br><em>Nothing ordinary.</em></h2></div><a class="btn btn-gold" href="/request">SPEAK WITH OUR OFFICE <span>↗</span></a></div>
- <div class="footer-grid"><div class="footer-brand"><img src="/static/img/privilege-mark.png" alt="The Privilege Office symbol"><p>One private office. A world of possibilities.<br>Dubai. Sri Lanka. Morocco next.</p></div>
- <div><h3>DISCOVER</h3><a href="/travel">Travel & stays</a><a href="/experiences">Experiences</a><a href="/nightlife">Dining & nightlife</a><a href="/visas">Global mobility</a></div>
- <div><h3>THE OFFICE</h3><a href="/concierge">Private concierge</a><a href="/membership">Membership</a><a href="/destinations">Destinations</a><a href="/about">Our philosophy</a></div>
- <div><h3>CONTACT</h3><a href="mailto:bookings@theprivilegeoffice.com">bookings@theprivilegeoffice.com</a><a href="mailto:partnerships@theprivilegeoffice.com">Partnership enquiries</a><span>Dubai · United Arab Emirates</span><span>Colombo · Sri Lanka (planned office)</span></div></div>
- <div class="footer-bottom"><span>© {{year}} THE PRIVILEGE OFFICE</span><span>PRIVATE ARRANGEMENTS · REQUESTS SUBJECT TO AVAILABILITY</span><a href="/office">OFFICE ACCESS</a></div>
+ <div class="site-footer__lead">
+  <div>
+   <p class="eyebrow">The Privilege Office</p>
+   <h2>Everything considered.<br><em>Nothing left to chance.</em></h2>
+  </div>
+  <div class="site-footer__lead-actions">
+   <button type="button" class="btn btn-gold" data-open-request>Speak with our office <span aria-hidden="true">↗</span></button>
+   <a class="btn btn-outline" href="/concierge">Describe it in your own words</a>
+  </div>
+ </div>
+ <div class="site-footer__grid">
+  <div class="site-footer__brand">
+   <img src="/static/img/privilege-mark.png" alt="{{ brand }}" width="46" height="56">
+   <p>One private office. A world of possibilities.<br>Dubai. Sri Lanka. Morocco next.</p>
+   <p class="site-footer__status">Enquiry-led service · quotations before commitments</p>
+  </div>
+  {% for column in footer_links %}
+  <div class="site-footer__col">
+   <h3>{{ column.title|upper }}</h3>
+   {% for link in column.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
+  </div>
+  {% endfor %}
+  <div class="site-footer__col">
+   <h3>CONTACT</h3>
+   <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>
+   <a href="/request">Partnership enquiries</a>
+   <span>Dubai · United Arab Emirates</span>
+   <span>Colombo · Sri Lanka (planned office)</span>
+  </div>
+ </div>
+ <div class="site-footer__bottom">
+  <span>© {{ year }} {{ brand|upper }}</span>
+  <span>Requests are subject to availability and supplier confirmation</span>
+  <span class="site-footer__legal">
+   <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/office">Office access</a>
+  </span>
+ </div>
 </footer>
-<div class="search-overlay" id="global-search" aria-hidden="true"><div class="search-sheet"><div class="search-top"><p class="eyebrow">FIND YOUR EXPERIENCE</p><button data-search-close aria-label="Close search" class="icon-btn">✕</button></div><form action="/explore" method="get"><label for="global-search-input">What are you looking for?</label><div class="search-box"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input id="global-search-input" name="q" placeholder="A restaurant, yacht, villa, experience…" autocomplete="off" required><button type="submit">SEARCH ↗</button></div></form><div class="quick-search"><p>POPULAR SEARCHES</p><a href="/collections/restaurants">Restaurants</a><a href="/collections/yachts">Yachts</a><a href="/collections/cars">Luxury cars</a><a href="/collections/jets">Private jets</a><a href="/visas">Visas</a></div></div></div>
-<button class="floating-concierge" id="float-concierge" aria-label="Request a concierge"><span>✳</span><small>PRIVATE REQUEST</small></button>
-<div class="request-overlay" id="request-dialog" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Private booking request"><div class="dialog-backdrop" data-dialog-close></div><div class="request-sheet"><button class="dialog-close" data-dialog-close aria-label="Close">✕</button><div class="sheet-mark"><img src="/static/img/privilege-mark.png" alt="" width="46"></div><p class="eyebrow">YOUR PRIVATE OFFICE</p><h2>Consider it <em>handled.</em></h2><p class="sheet-copy">Tell us what you have in mind. An advisor will review your request and return with the next steps.</p><form id="quick-enquiry" class="enquiry-form">
-<div class="field-grid"><label>Your name *<input name="name" required minlength="2" maxlength="140" autocomplete="name" placeholder="Full name"></label><label>Email address *<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label></div>
-<div class="field-grid"><label>Phone / WhatsApp<input name="phone" autocomplete="tel" placeholder="+971 ..."></label><label>Destination<select name="destination"><option>Dubai</option><option>Sri Lanka</option><option>Morocco</option><option>Other destination</option></select></label></div>
-<input name="item" type="hidden"><input name="category" type="hidden" value="concierge">
-<label>Your request *<textarea required name="message" minlength="5" rows="4" placeholder="Tell us about the service, date, guests and any preferences."></textarea></label><label class="consent"><input name="consent" type="checkbox" required><span>I agree to be contacted about this request and understand no reservation is confirmed until a supplier confirms availability.</span></label><label class="hp-field" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn btn-gold form-submit" type="submit">SEND PRIVATE REQUEST <span>↗</span></button><p class="form-status" role="status" aria-live="polite"></p></form></div></div>
-<script src="/static/js/app.js?v=4" defer></script>
+
+<div class="overlay" id="search-overlay" aria-hidden="true">
+ <div class="overlay__backdrop" data-search-close></div>
+ <div class="search-sheet" role="dialog" aria-modal="true" aria-label="Search the directory">
+  <div class="search-sheet__head">
+   <p class="eyebrow">Find anything we arrange</p>
+   <button type="button" class="icon-btn" data-search-close aria-label="Close search">✕</button>
+  </div>
+  <form class="search-sheet__form" action="/search" method="get" role="search">
+   <label class="sr-only" for="search-input">Search the directory</label>
+   <input id="search-input" name="q" type="search" placeholder="A restaurant, yacht, villa, helicopter, visa…"
+          autocomplete="off" required>
+   <button class="btn btn-gold" type="submit">Search <span aria-hidden="true">↗</span></button>
+  </form>
+  <div class="search-sheet__results" data-search-results aria-live="polite"></div>
+  <div class="search-sheet__quick">
+   <p class="eyebrow">Popular right now</p>
+   <div class="chip-row">
+    <a class="chip" href="/collections/restaurants">Restaurants</a>
+    <a class="chip" href="/collections/yachts">Yacht charters</a>
+    <a class="chip" href="/collections/cars">Luxury cars</a>
+    <a class="chip" href="/private-jets">Private jets</a>
+    <a class="chip" href="/visas">Visas & passports</a>
+    <a class="chip" href="/collections/hotels">Hotels & resorts</a>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="overlay" id="request-overlay" aria-hidden="true">
+ <div class="overlay__backdrop" data-request-close></div>
+ <div class="request-sheet" role="dialog" aria-modal="true" aria-labelledby="request-title">
+  <button type="button" class="request-sheet__close" data-request-close aria-label="Close request form">✕</button>
+  <div class="request-sheet__aside">
+   <img src="/static/img/privilege-mark.png" alt="" width="42" height="51">
+   <p class="eyebrow">Your private office</p>
+   <h2 id="request-title">Consider it <em>handled.</em></h2>
+   <p>Tell us what you have in mind. An advisor reviews every request personally and returns with the next
+    steps, the terms and a clear quotation.</p>
+   <ul class="tick-list">
+    <li>No payment is taken here</li>
+    <li>Written quotation before commitment</li>
+    <li>A reference number immediately</li>
+   </ul>
+  </div>
+  <form class="enquiry-form" id="quick-enquiry" data-enquiry-form novalidate>
+   <div class="field-row">
+    <label class="field"><span>Your name *</span>
+     <input name="name" required minlength="2" maxlength="140" autocomplete="name" placeholder="Full name"></label>
+    <label class="field"><span>Email *</span>
+     <input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+   </div>
+   <div class="field-row">
+    <label class="field"><span>Phone / WhatsApp</span>
+     <input name="phone" autocomplete="tel" placeholder="+971 50 000 0000"></label>
+    <label class="field"><span>Destination</span>
+     <select name="destination">
+      <option>Dubai</option><option>Sri Lanka</option><option>Morocco</option><option>Other destination</option>
+     </select></label>
+   </div>
+   <div class="field-row">
+    <label class="field"><span>Request type</span>
+     <select name="category">
+      <option value="concierge">Private concierge</option>
+      {% for slug_name, meta in categories.items() %}
+      <option value="{{ slug_name }}">{{ meta.name }}</option>
+      {% endfor %}
+      <option value="visas">Visa or mobility support</option>
+     </select></label>
+    <label class="field"><span>Preferred date</span>
+     <input type="date" name="date"></label>
+   </div>
+   <div class="field-row">
+    <label class="field"><span>Guests</span>
+     <input type="number" name="guests" min="1" max="300" placeholder="2"></label>
+    <label class="field"><span>Indicative budget</span>
+     <input name="budget" maxlength="60" placeholder="AED 20,000"></label>
+   </div>
+   <label class="field"><span>Your request *</span>
+    <textarea name="message" required minlength="5" maxlength="4000" rows="4"
+              placeholder="Dates, timings, preferences and anything that matters to you."></textarea></label>
+   <input type="hidden" name="item">
+   <input type="hidden" name="route" value="/concierge">
+   <label class="consent"><input type="checkbox" name="consent" required>
+    <span>I agree to be contacted about this request and understand no reservation is confirmed until the
+     supplier confirms availability and terms.</span></label>
+   <label class="hp-field" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+   <button class="btn btn-gold btn-block" type="submit">Send private request <span aria-hidden="true">↗</span></button>
+   <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</div>
+
+<button type="button" class="concierge-fab" id="concierge-fab" data-open-request>
+ <span aria-hidden="true">✳</span><small>Private request</small>
+</button>
+
+<script src="/static/js/app.js?v=8" defer></script>
 {% block scripts %}{% endblock %}
-</body></html>
+</body>
+</html>
+
+

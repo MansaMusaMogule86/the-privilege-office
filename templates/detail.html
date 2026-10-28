@@ -1,5 +1,120 @@
-{% extends 'base.html' %}{% from '_macros.html' import item_card with context %}{% block content %}
-<section class="detail-hero"><div class="detail-hero-image"><img src="{{item.image}}" alt="{{item.name}}" fetchpriority="high" onerror="this.onerror=null;this.src='/static/img/fallback-nobu.jpg'"></div><div class="detail-hero-gradient"></div><div class="page-wrap detail-hero-content"><div class="crumb"><a href="/">HOME</a> <span>/</span> <a href="/collections/{{item.category}}">{{category_labels[item.category]|upper}}</a></div><p class="eyebrow">THE PRIVILEGE COLLECTION / {{item.country|upper}}</p><h1>{{item.name}}</h1><p>{{item.label}} <span>·</span> {{item.location}}</p></div></section>
-<section class="detail-content page-wrap"><div class="detail-main"><p class="eyebrow">THE EXPERIENCE</p><h2>Consider every detail <em>taken care of.</em></h2><p>{{item.description}}</p><p>Our office can help coordinate a reservation, plan the details around your visit, and bring related experiences together into one itinerary. Availability and final pricing are subject to supplier confirmation.</p><div class="detail-facts"><div><span>DESTINATION</span><strong>{{item.country}}</strong></div><div><span>TYPE</span><strong>{{category_labels[item.category]}}</strong></div><div><span>RESERVATION</span><strong>By private request</strong></div></div></div><aside class="detail-aside"><p class="eyebrow">A PRIVATE ARRANGEMENT</p><h3>How can we help?</h3><p>Let our team look into availability and build a considered proposal around your plans.</p><button class="btn btn-gold" data-request-item="{{item.id}}" data-request-name="{{item.name}}" data-request-category="{{item.category}}">REQUEST THIS EXPERIENCE ↗</button><div class="booking-note">✦ This is an enquiry, not an instant booking. No payment will be taken.</div></aside></section>
-{% if related %}<section class="editorial-section page-wrap"><div class="section-heading"><div><span class="eyebrow">DISCOVER MORE</span><h2>You may also <em>enjoy.</em></h2></div></div><div class="editorial-grid">{% for item in related %}{{item_card(item,loop.index0)}}{% endfor %}</div></section>{% endif %}
+{% extends 'base.html' %}
+{% from '_macros.html' import item_card, breadcrumb_trail, spec_table, option_table with context %}
+{% from '_macros.html' import list_block, note_block, gallery_block, enquiry_panel, imagery_note with context %}
+{% block content %}
+
+<section class="detail-hero">
+ <div class="detail-hero__media">
+  <img src="{{ gallery[0] if gallery else media.primary(item) }}" alt="{{ item.name }}" fetchpriority="high" decoding="async">
+ </div>
+ <div class="detail-hero__scrim"></div>
+ <div class="page-wrap detail-hero__inner">
+  {{ breadcrumb_trail(breadcrumbs) }}
+  <div class="detail-hero__tags">
+   <span class="tag">{{ category_labels[item.category]|upper }}</span>
+   <span class="tag tag--muted">{{ item.country|upper }}</span>
+   {% if item.tier %}<span class="tag tag--muted">{{ item.tier|upper }}</span>{% endif %}
+   {{ imagery_note(item) }}
+  </div>
+  <h1>{{ item.name }}</h1>
+  <p class="detail-hero__line">{{ item.label }}{% if item.location %} · {{ item.location }}{% endif %}
+   {% if item.capacity %} · {{ item.capacity }}{% endif %}</p>
+  <div class="detail-hero__actions">
+   <button type="button" class="btn btn-gold" data-request-item="{{ item.id }}" data-request-name="{{ item.name }}"
+           data-request-category="{{ item.category }}" data-request-destination="{{ item.country }}">
+    Request availability <span aria-hidden="true">↗</span>
+   </button>
+   {% if item.coordinates %}
+   <a class="btn btn-outline" target="_blank" rel="noopener noreferrer"
+      href="https://www.openstreetmap.org/?mlat={{ item.coordinates.lat }}&mlon={{ item.coordinates.lng }}#map=16/{{ item.coordinates.lat }}/{{ item.coordinates.lng }}">View on map</a>
+   {% endif %}
+   <button type="button" class="btn btn-ghost" data-share="{{ item.name }}" data-share-url="{{ item.url }}">Share</button>
+  </div>
+ </div>
+</section>
+
+<section class="page-wrap detail-body">
+ <div class="detail-main">
+  <div class="detail-intro">
+   <p class="eyebrow">The arrangement</p>
+   <h2>{{ item.description|truncate(74) }}</h2>
+   <p>{{ item.description }}</p>
+   <p>Our office reviews availability, terms and timing with the supplier, and brings anything you want
+    alongside — transport, a table before or after, a photographer, a car at the door — into one plan.</p>
+  </div>
+
+  {% if gallery|length > 1 %}
+  <div class="detail-gallery">
+   <p class="eyebrow">Gallery · {{ gallery|length }} frames</p>
+   {{ gallery_block(item, gallery) }}
+  </div>
+  {% else %}
+  <p class="fine-print">Verified photography for this entry is limited to a single image. We show an illustrative
+   plate rather than borrowing another supplier's photograph.</p>
+  {% endif %}
+
+  <div class="detail-columns">
+   <div>
+    {{ spec_table(item) }}
+    {{ option_table(item) }}
+   </div>
+   <div>
+    {{ list_block('What we coordinate', item.inclusions) }}
+    {{ note_block('Terms & restrictions', item.notes) }}
+   </div>
+  </div>
+
+  {% if menu_image %}
+  <div class="detail-menu">
+   <p class="eyebrow">Menu on file</p>
+   <img src="{{ menu_image }}" alt="Menu for {{ item.name }}" loading="lazy" decoding="async">
+   <p class="fine-print">Source menu image. Dishes, prices and service times change; the venue confirms the
+    current menu before your visit.</p>
+  </div>
+  {% endif %}
+
+  <div class="detail-status">
+   <div>
+    <strong>Status</strong>
+    <p>{{ item.status }}</p>
+   </div>
+   <div>
+    <strong>Reference</strong>
+    <p>{{ item.source }}</p>
+   </div>
+   <div>
+    <strong>Supplier verification</strong>
+    <p>{{ 'Verified record' if item.verified else 'Not yet verified for this build' }}</p>
+   </div>
+  </div>
+ </div>
+
+ {{ enquiry_panel(item) }}
+</section>
+
+{% if related %}
+<section class="section page-wrap">
+ <div class="section-head">
+  <div>
+   <span class="eyebrow">Discover more</span>
+   <h2>You may also <em>enjoy.</em></h2>
+  </div>
+  <a class="underlined-link" href="/collections/{{ item.category }}">All {{ category_labels[item.category] }} <span aria-hidden="true">↗</span></a>
+ </div>
+ <div class="card-grid card-grid--3">
+  {% for entry in related %}{{ item_card(entry, loop.index0) }}{% endfor %}
+ </div>
+</section>
+{% endif %}
+
+<div class="mobile-bar">
+ <div>
+  <strong>{{ item.name }}</strong>
+  <span>{{ item.status }}</span>
+ </div>
+ <button type="button" class="btn btn-gold" data-request-item="{{ item.id }}" data-request-name="{{ item.name }}"
+         data-request-category="{{ item.category }}" data-request-destination="{{ item.country }}">
+  Request <span aria-hidden="true">↗</span>
+ </button>
+</div>
 {% endblock %}

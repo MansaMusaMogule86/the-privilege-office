@@ -1,5 +1,58 @@
-{% extends 'base.html' %}{% from '_macros.html' import category_card with context %}{% block content %}
-<section class="hub-hero"><img class="hub-image" src="{{hero_image}}" alt=""><div class="hub-shade"></div><div class="page-wrap hub-copy"><div class="crumb"><a href="/">HOME</a> <span>/</span> THE COLLECTION</div><p class="eyebrow">AN INVITATION TO DISCOVER</p><h1>{{page_title}}</h1><p>{{page_intro}}</p><button class="btn btn-outline" data-open-request>PLAN SOMETHING EXTRAORDINARY ↗</button></div></section>
-<div class="page-wrap"><div class="section-heading hub-section-title"><div><span class="eyebrow">EXPLORE THE COLLECTION</span><h2>Find your <em>own way.</em></h2></div><span class="section-index">{{cards|length}} WORLDS TO DISCOVER</span></div><div class="category-grid hub-category-grid">{% for c in cards %}{{category_card(c,loop.index0)}}{% endfor %}</div></div>
-<section class="listing-cta"><p class="eyebrow">YOUR PRIVATE OFFICE IS HERE</p><h2>No ordinary request.<br><em>No ordinary response.</em></h2><a href="/request" class="btn btn-gold">LET'S ARRANGE IT ↗</a></section>
+{% extends 'base.html' %}
+{% from '_macros.html' import category_card, breadcrumb_trail with context %}
+{% block content %}
+<section class="hub-hero">
+ <div class="hub-hero__media"><img src="{{ hero_image }}" alt="" fetchpriority="high" decoding="async"></div>
+ <div class="hub-hero__scrim"></div>
+ <div class="page-wrap hub-hero__inner">
+  {{ breadcrumb_trail(breadcrumbs) }}
+  <p class="eyebrow">{{ worlds[categories[cards[0].slug].world].tagline if cards else 'The collection' }}</p>
+  <h1>{{ page_title }}<em>.</em></h1>
+  <p class="hub-hero__copy">{{ page_intro }}</p>
+  <div class="hub-hero__actions">
+   <button type="button" class="btn btn-gold" data-open-request>Plan something extraordinary <span aria-hidden="true">↗</span></button>
+   <a class="btn btn-outline" href="/explore">Search the directory</a>
+  </div>
+ </div>
+</section>
+
+<section class="section page-wrap">
+ <div class="section-head">
+  <div>
+   <span class="eyebrow">Explore the collection</span>
+   <h2>Find your <em>own way.</em></h2>
+  </div>
+  <span class="section-index">{{ cards|length }} worlds to discover</span>
+ </div>
+ <div class="category-grid">
+  {% for group in cards %}{{ category_card(group, loop.index0) }}{% endfor %}
+ </div>
+</section>
+
+<section class="section section--panel">
+ <div class="page-wrap split">
+  <div class="split__body">
+   <span class="eyebrow">How requests work here</span>
+   <h2>Enquiry first. <em>Confirmation later.</em></h2>
+   <p>Choose anything you see, tell us your dates and party, and our office approaches the supplier. You receive
+    a written quotation with the terms attached before anything is committed.</p>
+   <ol class="step-list">
+    <li><span>01</span><div><strong>Request</strong><p>Availability, dates and requirements captured in one place.</p></div></li>
+    <li><span>02</span><div><strong>Review</strong><p>An advisor verifies the supplier, terms and total cost.</p></div></li>
+    <li><span>03</span><div><strong>Confirm</strong><p>Only when you accept the written quotation does a booking exist.</p></div></li>
+   </ol>
+   <a class="underlined-link" href="/about">Read how we work <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="split__media reveal">
+   <img src="/static/img/editorial-trust.jpg" alt="The Privilege Office working process" loading="lazy" decoding="async">
+   <span class="split__tag">Accountability</span>
+  </div>
+ </div>
+</section>
+
+<section class="listing-cta">
+ <p class="eyebrow">Your private office is here</p>
+ <h2>No ordinary request.<br><em>No ordinary response.</em></h2>
+ <button type="button" class="btn btn-gold" data-open-request>Let's arrange it <span aria-hidden="true">↗</span></button>
+</section>
 {% endblock %}

@@ -1,5 +1,139 @@
-{% extends 'base.html' %}{% block content %}
-<section class="concierge-hero page-wrap"><div class="concierge-hero-copy"><p class="eyebrow">ONE ACCOUNTABLE OFFICE</p><h1>For everything<br>that <em>matters.</em></h1><p>From everyday considerations to exceptional plans, a personal relationship makes the difference. Tell us what you need. We coordinate the details with the right people.</p><a class="btn btn-gold" href="/request">MAKE YOUR REQUEST ↗</a></div><div class="concierge-logo-panel"><img src="/static/img/privilege-logo-original.png" alt="The Privilege Office"></div></section>
-<section class="page-wrap concierge-intro"><p class="eyebrow">HOW WE WORK</p><div class="concierge-steps"><article><span>01 / LISTEN</span><h3>We understand.</h3><p>Your needs, your timing, and the details that make it personal.</p></article><article><span>02 / ARRANGE</span><h3>We coordinate.</h3><p>Our office works with relevant suppliers and keeps you informed.</p></article><article><span>03 / FOLLOW THROUGH</span><h3>We stay accountable.</h3><p>From the first enquiry through confirmation and delivery.</p></article></div></section>
-<section class="listing-cta"><p class="eyebrow">A PRIVATE REQUEST</p><h2>You describe the outcome.<br><em>We manage the details.</em></h2><button class="btn btn-gold" data-open-request>START YOUR REQUEST ↗</button></section>
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="concierge-hero page-wrap">
+ <div class="concierge-hero__copy">
+  {{ breadcrumb_trail(breadcrumbs) }}
+  <p class="eyebrow">One accountable office</p>
+  <h1>Say it however<br>you like. <em>We'll structure it.</em></h1>
+  <p>Write your requirement the way you would say it to a person. Our desk extracts the destination, dates,
+   travellers, services and budget — then shows you exactly what it understood before anything is submitted.</p>
+  <ul class="tick-list">
+   <li>Deterministic parsing, no invented details</li>
+   <li>You review and correct every field</li>
+   <li>Nothing is submitted until you confirm</li>
+  </ul>
+ </div>
+ <div class="concierge-hero__panel">
+  <img src="/static/img/privilege-logo-original.png" alt="{{ brand }}">
+  <dl class="concierge-hero__facts">
+   <div><dt>Mode</dt><dd>{{ concierge_status.mode }}</dd></div>
+   <div><dt>AI provider</dt><dd>{{ concierge_status.provider }}</dd></div>
+   <div><dt>Human review</dt><dd>Always</dd></div>
+  </dl>
+  <p class="fine-print">{{ concierge_status.note }}</p>
+ </div>
+</section>
+
+<section class="section section--panel" id="desk">
+ <div class="page-wrap concierge-desk">
+  <form id="concierge-form" data-concierge-form class="concierge-form" novalidate>
+   <div class="concierge-form__input">
+    <label class="field"><span>Describe what you need *</span>
+     <textarea name="brief" rows="5" required minlength="8" maxlength="4000"
+      placeholder="I need a private villa in Sri Lanka, flights from Dubai for four people, airport transfers and a yacht for Saturday."></textarea></label>
+    <div class="concierge-form__actions">
+     <button type="button" class="btn btn-gold" data-concierge-parse>Structure my request <span aria-hidden="true">→</span></button>
+     <button type="button" class="btn btn-ghost" data-concierge-example>Try an example</button>
+    </div>
+    <p class="form-status" role="status" aria-live="polite" data-concierge-status></p>
+   </div>
+
+   <div class="concierge-review" data-concierge-review hidden>
+    <div class="concierge-review__head">
+     <p class="eyebrow">Review what we understood</p>
+     <h2>Correct anything <em>before we send it.</em></h2>
+     <p class="fine-print">Every field below is editable. If something was not recognised, add it in the brief or
+      in the notes field.</p>
+    </div>
+    <div class="concierge-review__grid">
+     <label class="field"><span>Destination</span>
+      <select name="destination">
+       <option value="">Not specified</option>
+       <option>Dubai</option><option>Sri Lanka</option><option>Morocco</option><option>Other destination</option>
+      </select></label>
+     <label class="field"><span>Departure date</span><input type="date" name="departure"></label>
+     <label class="field"><span>Return date</span><input type="date" name="return"></label>
+     <label class="field"><span>Travellers</span><input type="number" name="travellers" min="1" max="300"></label>
+     <label class="field"><span>Indicative budget</span><input name="budget" maxlength="60" placeholder="AED 25,000"></label>
+     <label class="field"><span>Primary request type</span>
+      <select name="category">
+       <option value="concierge">Private concierge</option>
+       {% for slug_name, meta in categories.items() %}<option value="{{ slug_name }}">{{ meta.name }}</option>{% endfor %}
+      </select></label>
+    </div>
+    <fieldset class="field-group">
+     <legend>Services we identified</legend>
+     <div class="check-grid" data-concierge-services>
+      {% for slug_name, meta in categories.items() %}
+      <label class="check"><input type="checkbox" name="services" value="{{ slug_name }}"><span>{{ meta.name }}</span></label>
+      {% endfor %}
+     </div>
+    </fieldset>
+    <div class="concierge-review__notes">
+     <div data-concierge-preferences></div>
+     <div data-concierge-requirements></div>
+     <div data-concierge-followups></div>
+     <div data-concierge-unmatched></div>
+    </div>
+    <div class="concierge-contact" data-concierge-contact>
+     <p class="eyebrow">Where should we reply?</p>
+     <div class="field-row">
+      <label class="field"><span>Your name *</span><input name="name" required minlength="2" maxlength="140" autocomplete="name"></label>
+      <label class="field"><span>Email *</span><input type="email" name="email" required autocomplete="email"></label>
+     </div>
+     <div class="field-row">
+      <label class="field"><span>Phone / WhatsApp</span><input name="phone" autocomplete="tel"></label>
+      <label class="field"><span>Preferred date (optional)</span><input type="date" name="preferred_date"></label>
+     </div>
+     <label class="consent"><input type="checkbox" name="consent" required>
+      <span>I agree to be contacted about this request and understand no reservation is confirmed until the
+       supplier confirms availability and terms.</span></label>
+     <label class="hp-field" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+     <button class="btn btn-gold btn-block" type="submit">Submit for human review <span aria-hidden="true">↗</span></button>
+     <p class="form-status" role="status" aria-live="polite" data-concierge-submit-status></p>
+    </div>
+   </div>
+  </form>
+
+  <aside class="concierge-aside">
+   <p class="eyebrow">How the desk works</p>
+   <ol class="step-list">
+    <li><span>01</span><div><strong>You write</strong><p>Ordinary language, as much or as little as you like.</p></div></li>
+    <li><span>02</span><div><strong>We structure</strong><p>Destination, dates, travellers, services, budget and preferences.</p></div></li>
+    <li><span>03</span><div><strong>You correct</strong><p>Everything is editable, including services you did not mention.</p></div></li>
+    <li><span>04</span><div><strong>We review</strong><p>A person reads it, then returns with options and terms.</p></div></li>
+   </ol>
+   <div class="concierge-aside__card">
+    <h3>What the parser extracts</h3>
+    <ul class="tick-list">
+     <li>Destination and secondary destinations</li>
+     <li>Dates, nights and flexibility</li>
+     <li>Traveller counts and party references</li>
+     <li>Service categories with the exact phrase matched</li>
+     <li>Preferences, celebration notes and accessibility needs</li>
+     <li>Indicative budget when stated</li>
+    </ul>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<section class="section page-wrap">
+ <div class="section-head">
+  <div><span class="eyebrow">How we work</span><h2>Calm, precise, <em>accountable.</em></h2></div>
+ </div>
+ <div class="trust-grid">
+  {% for entry in trust %}
+  <article class="trust" style="--delay:{{ loop.index0 * 60 }}ms"><h3>{{ entry.title }}</h3><p>{{ entry.copy }}</p></article>
+  {% endfor %}
+ </div>
+ <div class="faq" data-accordion>
+  <p class="eyebrow">Questions we are asked</p>
+  {% for question, answer in faq %}
+  <details{{ ' open' if loop.first }}><summary>{{ question }}<span aria-hidden="true">+</span></summary><p>{{ answer }}</p></details>
+  {% endfor %}
+ </div>
+</section>
 {% endblock %}
+{% block scripts %}<script src="/static/js/concierge.js?v=8" defer></script>{% endblock %}

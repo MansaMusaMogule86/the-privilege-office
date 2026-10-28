@@ -1,12 +1,365 @@
-{% extends 'base.html' %}{% from '_macros.html' import item_card, category_card with context %}
+{% extends 'base.html' %}
+{% from '_macros.html' import item_card, compact_card, category_card, breadcrumb_trail with context %}
 {% block content %}
-<section class="home-hero"><div class="hero-media"><img src="{{hero_image}}" alt="Dubai skyline at dusk" fetchpriority="high" onerror="this.style.display='none'"><div class="hero-vignette"></div></div><div class="hero-content page-wrap"><div class="hero-upper"><span>THE PRIVILEGE OFFICE</span><span class="small-rule"></span><span>DUBAI · SRI LANKA · BEYOND</span></div><h1>A world of access.<br><em>One private office.</em></h1><p>Extraordinary places. Thoughtful arrangements. Every detail expertly coordinated, from the first idea to the final experience.</p><div class="hero-buttons"><a href="/experiences" class="btn btn-gold">DISCOVER OUR WORLD <span>↗</span></a><a href="/concierge" class="btn btn-outline">YOUR PRIVATE CONCIERGE <span>→</span></a></div><div class="hero-lower"><span><b>01</b> PERSONAL TRAVEL</span><span><b>02</b> PRIVILEGED EXPERIENCES</span><span><b>03</b> GLOBAL MOBILITY</span><span><b>04</b> PRIVATE CONCIERGE</span></div></div><div class="hero-side-word">PRIVATE BY DESIGN</div></section>
-<section class="intro-section page-wrap"><div class="intro-left"><span class="eyebrow">THE PHILOSOPHY</span><div class="thin-gold-line"></div></div><div class="intro-main"><h2>Not everything exceptional<br>can be <em>found online.</em></h2><p>Some things require the right introduction. Others need a thousand details handled precisely. We bring people, places and possibilities together through one accountable private office.</p><a class="underlined-link" href="/about">THE WAY WE WORK <span>↗</span></a></div></section>
-<section class="section-dark"><div class="page-wrap"><div class="section-heading"><div><span class="eyebrow">A WORLD TO DISCOVER</span><h2>Curated for <em>the curious.</em></h2></div><a href="/explore?destination=All" class="underlined-link">EXPLORE ALL SERVICES <span>↗</span></a></div><div class="category-grid">
-{% for c in groups if c.slug in ['restaurants','hotels','cars','jets','yachts','desert'] %}{{category_card(c, loop.index0)}}{% endfor %}
-</div></div></section>
-<section class="editorial-section page-wrap"><div class="section-heading"><div><span class="eyebrow">THE OFFICE EDIT</span><h2>Worth making <em>time for.</em></h2><p>Selected from Dubai's notable dining and lifestyle destinations.</p></div><a href="/nightlife" class="underlined-link">ALL DINING & NIGHTLIFE <span>↗</span></a></div><div class="editorial-grid">{% for item in featured %}{{item_card(item,loop.index0)}}{% endfor %}</div></section>
-<section class="destinations-section"><div class="page-wrap"><div class="section-heading"><div><span class="eyebrow">OUR WORLD</span><h2>Rooted locally. <em>Connected globally.</em></h2></div><a href="/destinations" class="underlined-link">ALL DESTINATIONS <span>↗</span></a></div><div class="destination-grid">{% for c in countries %}<a class="destination-tile" href="/destinations/{{c.slug}}" style="--delay:{{loop.index0*80}}ms"><img loading="lazy" src="{{c.image}}" alt="{{c.name}}"><div class="destination-overlay"></div><span class="destination-number">0{{loop.index}}</span><div class="destination-copy"><span>{{c.region|upper}}</span><h3>{{c.name}}</h3><p>{{c.caption}}</p></div><span class="destination-go">↗</span></a>{% endfor %}</div></div></section>
-<section class="concierge-feature page-wrap"><div class="concierge-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1100&q=85" alt="Architectural entrance"><span class="photo-corner">TPO / 001</span></div><div class="concierge-copy"><span class="eyebrow">ONE RELATIONSHIP. EVERY DETAIL.</span><h2>More than a booking.<br><em>A private office.</em></h2><p>Whether it is a family journey, a private table, an urgent document, or a business introduction, our team sees the whole picture, not just the individual request.</p><div class="service-lines"><a href="/concierge">PRIVATE CONCIERGE <span>↗</span></a><a href="/visas">VISAS & GLOBAL MOBILITY <span>↗</span></a><a href="/travel">TRAVEL & PRIVATE AVIATION <span>↗</span></a><a href="/collections/business">BUSINESS & RELOCATION <span>↗</span></a></div><button class="btn btn-gold" data-open-request>START A CONVERSATION <span>↗</span></button></div></section>
-<section class="closing-quote"><div class="page-wrap"><span class="eyebrow">THE PRIVILEGE OFFICE</span><h2>The most valuable luxury<br>is having <em>nothing to worry about.</em></h2><button class="btn btn-outline" data-open-request>MAKE A PRIVATE REQUEST <span>↗</span></button></div></section>
+
+{# 1. Hero #}
+<section class="hero" data-parallax-root>
+ <div class="hero__media" data-parallax="0.16">
+  <img src="{{ hero_image }}" alt="Dubai skyline at dusk" fetchpriority="high" decoding="async" width="1920" height="1080">
+ </div>
+ <div class="hero__scrim"></div>
+ <div class="hero__inner page-wrap">
+  <div class="hero__top">
+   <span class="eyebrow eyebrow--plain">{{ brand|upper }}</span>
+   <span class="hero__rule" aria-hidden="true"></span>
+   <span class="eyebrow eyebrow--plain">DUBAI · SRI LANKA · BEYOND</span>
+  </div>
+  <h1 class="hero__title">A world of access.<br><em>One private office.</em></h1>
+  <p class="hero__copy">Extraordinary places and considered arrangements, coordinated by people who answer for
+   every detail — from a private table tonight to a charter, a residence or a relocation next season.</p>
+  <div class="hero__actions">
+   <button type="button" class="btn btn-gold" data-open-request>Start a private request <span aria-hidden="true">↗</span></button>
+   <a class="btn btn-outline" href="/explore">Browse every service</a>
+  </div>
+  <div class="hero__select" data-hero-select>
+   <p class="eyebrow">Choose your destination</p>
+   <div class="chip-row">
+    {% for country in countries %}
+    <a class="chip{{ ' is-active' if loop.first }}" href="/destinations/{{ country.slug }}">{{ country.name }}</a>
+    {% endfor %}
+    <a class="chip" href="/destinations">Everywhere else</a>
+   </div>
+  </div>
+  <dl class="hero__stats">
+   <div><dt>Directory entries</dt><dd>{{ counts.total }}</dd></div>
+   <div><dt>Service categories</dt><dd>{{ counts.categories }}</dd></div>
+   <div><dt>Destinations live</dt><dd>{{ counts.destinations }}</dd></div>
+   <div><dt>Booking mode</dt><dd>Enquiry-led</dd></div>
+  </dl>
+ </div>
+ <span class="hero__side" aria-hidden="true">Private by design</span>
+</section>
+
+{# 2. Philosophy #}
+<section class="section section--split page-wrap">
+ <div class="section__aside">
+  <span class="eyebrow">The philosophy</span>
+  <span class="rule" aria-hidden="true"></span>
+  <p class="section__aside-note">One relationship covers dining, travel, mobility and business requirements.</p>
+ </div>
+ <div class="section__main">
+  <h2>Not everything exceptional<br>can be <em>found online.</em></h2>
+  <p>Some things require the right introduction. Others need a thousand small details handled precisely. We bring
+   people, places and possibilities together through one accountable private office — and we are explicit about
+   what is confirmed and what still has to be checked.</p>
+  <div class="stat-row">
+   <div><strong>{{ counts.venues }}</strong><span>Venue records with source photography paths</span></div>
+   <div><strong>{{ media.gallery(stay_picks[0])|length if stay_picks else 1 }}</strong><span>Gallery frames per venue where available</span></div>
+   <div><strong>0</strong><span>Instant bookings claimed without supplier confirmation</span></div>
+  </div>
+  <a class="underlined-link" href="/about">The way we work <span aria-hidden="true">↗</span></a>
+ </div>
+</section>
+
+{# 3. Curated discovery #}
+<section class="section section--panel">
+ <div class="page-wrap">
+  <div class="section-head">
+   <div>
+    <span class="eyebrow">A world to discover</span>
+    <h2>Curated for <em>the curious.</em></h2>
+    <p>{{ counts.total }} entries across {{ counts.categories }} categories, each one arranged by request.</p>
+   </div>
+   <a class="underlined-link" href="/explore">Explore everything <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="category-grid">
+   {% for group in groups if group.slug in ['restaurants','hotels','cars','jets','yachts','desert'] %}
+   {{ category_card(group, loop.index0) }}
+   {% endfor %}
+  </div>
+  <div class="category-grid category-grid--secondary">
+   {% for group in groups if group.slug in ['beach_clubs','nightclubs','villas','wellness','culture','business'] %}
+   {{ category_card(group, loop.index0) }}
+   {% endfor %}
+  </div>
+ </div>
+</section>
+
+{# 4. Editor's picks #}
+<section class="section page-wrap">
+ <div class="section-head">
+  <div>
+   <span class="eyebrow">The office edit</span>
+   <h2>Worth making <em>time for.</em></h2>
+   <p>Selected from the dining and lifestyle addresses our team is asked for most often.</p>
+  </div>
+  <a class="underlined-link" href="/nightlife">All dining & nightlife <span aria-hidden="true">↗</span></a>
+ </div>
+ <div class="card-grid card-grid--4">
+  {% for item in editor_picks %}{{ item_card(item, loop.index0) }}{% endfor %}
+ </div>
+</section>
+
+{# 5. Private aviation #}
+<section class="section section--panel section--aviation">
+ <div class="page-wrap split">
+  <div class="split__media reveal">
+   <img src="{{ media.hero('jets') }}" alt="Private aviation" loading="lazy" decoding="async">
+   <span class="split__tag">Aviation desk</span>
+  </div>
+  <div class="split__body">
+   <span class="eyebrow">Private aviation</span>
+   <h2>Charter, planned <em>properly.</em></h2>
+   <p>Light jets for regional hops, heavy jets for long sectors and VIP airliners for delegations. We review the
+    route with licensed operators, compare aircraft categories on real specifications and hand you one clear
+    quotation — never a claim of live inventory.</p>
+   <ul class="index-list">
+    {% for item in aviation_picks[:4] %}
+    <li>
+     <a href="{{ item.url }}">
+      <span class="index-list__name">{{ item.name }}</span>
+      <span class="index-list__meta">{{ item.spec('Aircraft class') }}{% if item.capacity %} · {{ item.capacity }}{% endif %}</span>
+      <span class="index-list__go" aria-hidden="true">↗</span>
+     </a>
+    </li>
+    {% endfor %}
+   </ul>
+   <div class="split__actions">
+    <a class="btn btn-gold" href="/private-jets">Plan a charter <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-outline" href="/collections/jets">Aircraft categories</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+{# 6. Yachts #}
+<section class="section page-wrap split split--reverse">
+ <div class="split__media reveal">
+  <img src="{{ media.hero('yachts') }}" alt="Yacht charter" loading="lazy" decoding="async">
+  <span class="split__tag">On the water</span>
+ </div>
+ <div class="split__body">
+  <span class="eyebrow">Yachts & charters</span>
+  <h2>The sea, on <em>your terms.</em></h2>
+  <p>Sunset cruises, half-day charters and full-day voyages from Dubai Marina, the Palm and Jumeirah. Crew,
+   catering, water toys and boarding requirements handled in one thread.</p>
+  <div class="card-grid card-grid--2">
+   {% for item in yacht_picks[:2] %}{{ item_card(item, loop.index0) }}{% endfor %}
+  </div>
+  <a class="underlined-link" href="/collections/yachts">All {{ groups|selectattr('slug','equalto','yachts')|map(attribute='count')|first }} charters <span aria-hidden="true">↗</span></a>
+ </div>
+</section>
+
+{# 7. Dining & nightlife highlights #}
+<section class="section section--panel">
+ <div class="page-wrap">
+  <div class="section-head">
+   <div>
+    <span class="eyebrow">Dining & nightlife</span>
+    <h2>Tables, beach clubs <em>and after dark.</em></h2>
+    <p>Restaurants, beach clubs, late rooms and dinner shows — requested, confirmed and coordinated.</p>
+   </div>
+   <a class="underlined-link" href="/nightlife">Open the world <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="mini-grid">
+   {% for item in featured_dining + editor_picks %}{{ compact_card(item, loop.index0) }}{% endfor %}
+  </div>
+ </div>
+</section>
+
+{# 8. Destination storytelling #}
+<section class="section page-wrap">
+ <div class="section-head">
+  <div>
+   <span class="eyebrow">Our world</span>
+   <h2>Rooted locally. <em>Connected globally.</em></h2>
+  </div>
+  <a class="underlined-link" href="/destinations">All destinations <span aria-hidden="true">↗</span></a>
+ </div>
+ <div class="story-grid">
+  {% for country in countries %}
+  <a class="story" href="/destinations/{{ country.slug }}" style="--delay:{{ loop.index0 * 90 }}ms">
+   <img src="{{ country.image }}" alt="{{ country.name }}" loading="lazy" decoding="async">
+   <span class="story__scrim"></span>
+   <span class="story__index">0{{ loop.index }}</span>
+   <span class="story__body">
+    <span class="story__region">{{ country.region|upper }}</span>
+    <span class="story__name">{{ country.name }}</span>
+    <span class="story__copy">{{ country.caption }}</span>
+    <span class="story__status">{{ country.status }}</span>
+   </span>
+   <span class="story__go" aria-hidden="true">↗</span>
+  </a>
+  {% endfor %}
+ </div>
+</section>
+
+{# 9. Experiences #}
+<section class="section section--panel">
+ <div class="page-wrap">
+  <div class="section-head">
+   <div>
+    <span class="eyebrow">Experiences</span>
+    <h2>Desert, sky, <em>water, wellbeing.</em></h2>
+    <p>From sunrise balloon flights to private hammam rituals, arranged around your pace.</p>
+   </div>
+   <a class="underlined-link" href="/experiences">All experiences <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="card-grid card-grid--3">
+   {% for item in experience_picks %}{{ item_card(item, loop.index0) }}{% endfor %}
+  </div>
+ </div>
+</section>
+
+{# 10. Stays #}
+<section class="section page-wrap">
+ <div class="section-head">
+  <div>
+   <span class="eyebrow">Stays & residences</span>
+   <h2>Where you <em>wake up.</em></h2>
+   <p>Suites, resorts and private residences, requested against your dates and reviewed with the property.</p>
+  </div>
+  <a class="underlined-link" href="/collections/hotels">All stays <span aria-hidden="true">↗</span></a>
+ </div>
+ <div class="mini-grid mini-grid--wide">
+  {% for item in stay_picks %}{{ compact_card(item, loop.index0) }}{% endfor %}
+ </div>
+</section>
+
+{# 11. Concierge introduction #}
+<section class="section section--concierge">
+ <div class="page-wrap split">
+  <div class="split__media reveal">
+   <img src="/static/img/editorial-concierge.jpg" alt="The Privilege Office concierge desk" loading="lazy" decoding="async">
+   <span class="split__tag">One relationship</span>
+  </div>
+  <div class="split__body">
+   <span class="eyebrow">Private concierge</span>
+   <h2>Describe the outcome.<br><em>We manage the detail.</em></h2>
+   <p>Write whatever you need in ordinary language — “a private villa in Sri Lanka, flights from Dubai for four
+    people, airport transfers and a yacht for Saturday”. Our desk turns it into a structured request you review
+    and correct before it is submitted.</p>
+   <ol class="step-list">
+    <li><span>01</span><div><strong>You describe it</strong><p>No forms to decode, no jargon required.</p></div></li>
+    <li><span>02</span><div><strong>We structure it</strong><p>Destination, dates, travellers, services and budget
+     extracted and shown back to you.</p></div></li>
+    <li><span>03</span><div><strong>You confirm it</strong><p>Edit anything, then submit for human review with a
+     reference number.</p></div></li>
+   </ol>
+   <div class="split__actions">
+    <a class="btn btn-gold" href="/concierge">Open the concierge desk <span aria-hidden="true">↗</span></a>
+    <button type="button" class="btn btn-outline" data-open-request>Send a classic request</button>
+   </div>
+   <p class="fine-print">{{ concierge_status.note }}</p>
+  </div>
+ </div>
+</section>
+
+{# 12. Mobility #}
+<section class="section section--mobility">
+ <div class="page-wrap split split--reverse">
+  <div class="split__media reveal">
+   <img src="/static/img/editorial-mobility.jpg" alt="Global mobility desk" loading="lazy" decoding="async">
+   <span class="split__tag">Mobility desk</span>
+  </div>
+  <div class="split__body">
+   <span class="eyebrow">Visas & passports</span>
+   <h2>Documents before <em>destinations.</em></h2>
+   <p>Entry requirements depend on your passport, your residence, your itinerary and the purpose of your trip.
+    We prepare the checklist, review the file with you and coordinate with authorised providers — decisions are
+    always made by the authority.</p>
+   <div class="mini-feature-grid">
+    <a class="mini-feature" href="/visas#checklists"><strong>Document checklists</strong><span>What to prepare, per stage</span></a>
+    <a class="mini-feature" href="/visas#photo-studio"><strong>Photo preparation</strong><span>Framing and resolution, in your browser</span></a>
+    <a class="mini-feature" href="/visas#eligibility"><strong>Guided eligibility enquiry</strong><span>Nationality, residence, purpose</span></a>
+    <a class="mini-feature" href="/passport-atlas"><strong>Passport atlas</strong><span>Why rankings are not answers</span></a>
+   </div>
+   <a class="btn btn-gold" href="/visas">Open the mobility desk <span aria-hidden="true">↗</span></a>
+  </div>
+ </div>
+</section>
+
+{# 13. Membership + trust #}
+<section class="section page-wrap">
+ <div class="section-head">
+  <div>
+   <span class="eyebrow">Membership</span>
+   <h2>A relationship, <em>not a login.</em></h2>
+   <p>{{ membership.status }}</p>
+  </div>
+  <a class="underlined-link" href="/membership">Membership detail <span aria-hidden="true">↗</span></a>
+ </div>
+ <div class="pillar-grid">
+  {% for pillar in membership.pillars %}
+  <article class="pillar" style="--delay:{{ loop.index0 * 70 }}ms">
+   <span class="pillar__index">0{{ loop.index }}</span>
+   <h3>{{ pillar.title }}</h3>
+   <p>{{ pillar.copy }}</p>
+  </article>
+  {% endfor %}
+ </div>
+</section>
+
+{# 14. Trust + FAQ #}
+<section class="section section--panel">
+ <div class="page-wrap">
+  <div class="section-head">
+   <div>
+    <span class="eyebrow">How we work</span>
+    <h2>Calm, precise, <em>accountable.</em></h2>
+   </div>
+  </div>
+  <div class="trust-grid">
+   {% for entry in trust %}
+   <article class="trust" style="--delay:{{ loop.index0 * 60 }}ms">
+    <h3>{{ entry.title }}</h3>
+    <p>{{ entry.copy }}</p>
+   </article>
+   {% endfor %}
+  </div>
+  <div class="faq" data-accordion>
+   <p class="eyebrow">Questions we are asked</p>
+   {% for question, answer in faq %}
+   <details{{ ' open' if loop.first }}>
+    <summary>{{ question }}<span aria-hidden="true">+</span></summary>
+    <p>{{ answer }}</p>
+   </details>
+   {% endfor %}
+  </div>
+ </div>
+</section>
+
+{# 15. Journal + closing #}
+<section class="section page-wrap">
+ <div class="section-head">
+  <div>
+   <span class="eyebrow">The Journal</span>
+   <h2>Notes from <em>our world.</em></h2>
+  </div>
+  <a class="underlined-link" href="/journal">Read the Journal <span aria-hidden="true">↗</span></a>
+ </div>
+ <div class="journal-grid">
+  {% for entry in editorials %}
+  <a class="journal-card" href="/journal/{{ entry.slug }}" style="--delay:{{ loop.index0 * 70 }}ms">
+   <span class="journal-card__kicker">{{ entry.kicker|upper }}</span>
+   <h3>{{ entry.title }}</h3>
+   <p>{{ entry.summary }}</p>
+   <span class="journal-card__go">Read <span aria-hidden="true">↗</span></span>
+  </a>
+  {% endfor %}
+ </div>
+</section>
+
+<section class="closing">
+ <div class="page-wrap closing__inner">
+  <p class="eyebrow">{{ brand|upper }}</p>
+  <h2>The most valuable luxury<br>is having <em>nothing to worry about.</em></h2>
+  <div class="closing__actions">
+   <button type="button" class="btn btn-gold" data-open-request>Make a private request <span aria-hidden="true">↗</span></button>
+   <a class="btn btn-outline" href="mailto:{{ contact_email }}">{{ contact_email }}</a>
+  </div>
+ </div>
+</section>
 {% endblock %}
+
+
