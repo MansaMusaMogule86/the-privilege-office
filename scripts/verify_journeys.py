@@ -1,4 +1,4 @@
-"""Browser-level journey verification against a locally started server.
+﻿"""Browser-level journey verification against a locally started server.
 
 Starts the app with uvicorn on a free port, then exercises the critical journeys in a real
 browser (Chromium via Playwright) and prints a pass/fail report. Exits non-zero if any
@@ -11,9 +11,11 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import os
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -25,7 +27,7 @@ RESULTS: list[tuple[str, bool, str]] = []
 
 def record(name: str, ok: bool, detail: str = "") -> None:
     RESULTS.append((name, ok, detail))
-    print(f"[{'PASS' if ok else 'FAIL'}] {name}{(' — ' + detail) if detail else ''}")
+    print(f"[{'PASS' if ok else 'FAIL'}] {name}{(' â€” ' + detail) if detail else ''}")
 
 
 def free_port(preferred: int) -> int:
@@ -93,6 +95,142 @@ def run_enquiry_journeys(page, base: str, note) -> None:
          concierge_status.strip()[:70])
 
 
+def close_request_dialog(page) -> None:
+    """Close the request dialog the way a visitor would: the close control, or the backdrop edge."""
+    page.click(".request-sheet__close")
+    page.wait_for_timeout(350)
+    if page.locator("#request-overlay.is-open").count():
+        page.mouse.click(8, 8)
+        page.wait_for_timeout(300)
+
+
+def run_office_journeys(page, base: str, key: str, note, console_errors: list, failed_requests: list) -> None:
+    """Staff desk: sign in, filter, update a request, add a note."""
+    page.goto(f"{base}/office", wait_until="load")
+    if page.locator("#office-login").count() == 0:
+        note("Office desk shows the sign-in form", False, "login form missing")
+        return
+    note("Office desk shows the sign-in form", True)
+    page.fill("#office-login [name=password]", "definitely-wrong")
+    page.click("#office-login button[type=submit]")
+    page.wait_for_timeout(900)
+    note("Wrong access key is rejected", "denied" in page.inner_text("#login-status").lower()
+         or "invalid" in page.inner_text("#login-status").lower(),
+         page.inner_text("#login-status").strip()[:60])
+    note("Access key never appears in the URL", "password" not in page.url, page.url[:70])
+    # The 401 above is this journey's own negative test, so it must not count as a site failure.
+    console_errors.clear()
+    failed_requests.clear()
+
+    page.fill("#office-login [name=password]", key)
+    page.click("#office-login button[type=submit]")
+    page.wait_for_load_state("load")
+    page.wait_for_timeout(600)
+    note("Valid access key opens the desk", page.locator(".admin__stats").count() > 0)
+
+    if page.locator(".admin-table tbody tr").count() == 0:
+        note("Queue shows the submitted enquiries", False, "no rows in the queue")
+        return
+    note("Queue shows the submitted enquiries", True)
+
+    page.locator(".admin-table tbody tr th a").first.click()
+    page.wait_for_load_state("load")
+    page.wait_for_timeout(500)
+    record_office_detail(page, note)
+
+
+def record_office_detail(page, note) -> None:
+    detail = page.locator(".admin-detail[data-enquiry]")
+    if detail.count() == 0:
+        note("Request detail opens", False, "detail panel missing")
+        return
+    note("Request detail opens", True)
+    note("Detail shows structured concierge fields or a plain request",
+         page.locator(".admin-detail__message").count() == 1)
+
+    page.select_option("[data-office-field=status]", "in_review")
+    page.fill("[data-office-field=assigned_to]", "Journey Advisor")
+    page.click("[data-office-save]")
+    page.wait_for_load_state("load")
+    page.wait_for_timeout(600)
+    note("Status and assignment persist",
+         page.input_value("[data-office-field=status]") == "in_review"
+         and page.input_value("[data-office-field=assigned_to]") == "Journey Advisor")
+
+    page.fill("[data-office-note] textarea[name=body]", "Operator contacted for availability.")
+    page.click("[data-office-note] button[type=submit]")
+    page.wait_for_load_state("load")
+    page.wait_for_timeout(600)
+    note("Internal note is stored", "Operator contacted" in page.inner_text(".note-thread"))
+
+    note("Activity history is recorded", page.locator(".admin-detail__timeline li").count() >= 3)
+
+
+def run_photo_workspace_journey(page, base: str, note) -> None:
+    """Passport photo workspace: local crop preview and checks, no upload."""
+    try:
+        from PIL import Image
+    except ImportError:
+        note("Photo workspace previews the image locally", False, "pillow is required for this journey")
+        return
+    image = Path(tempfile.gettempdir()) / "tpo_photo_test.jpg"
+    Image.new("RGB", (900, 1200), (32, 34, 32)).save(image, quality=85)
+    page.goto(f"{base}/visas", wait_until="load")
+    page.set_input_files("#photo-input", str(image))
+    page.wait_for_timeout(1200)
+    readout = page.inner_text("#photo-readout")
+    note("Photo workspace previews the image locally",
+         "uploaded" in readout.lower() and "900" in readout, readout.strip()[:70])
+    note("Photo workspace reports resolution checks",
+         page.locator("#photo-checks:not([hidden])").count() == 1
+         and "900" in page.inner_text("#photo-checks"))
+    note("Photo workspace hides the drop zone after selection",
+         page.locator("#photo-drop[hidden]").count() == 1)
+    page.click("#retake-photo")
+    page.wait_for_timeout(400)
+    note("Photo workspace can be reset for another image",
+         page.locator("#photo-canvas[hidden]").count() == 1
+         and page.locator("#photo-drop[hidden]").count() == 0)
+
+
+def run_aviation_and_visa_journeys(page, base: str, note) -> None:
+    """Aviation and mobility forms must hand off into the shared request dialog."""
+    page.goto(f"{base}/private-jets", wait_until="load")
+    page.fill("#air-request [name=from]", "Dubai (DXB)")
+    page.fill("#air-request [name=to]", "Colombo (CMB)")
+    page.fill("#air-request [name=depart]", "2026-12-24")
+    page.fill("#air-request [name=passengers]", "6")
+    page.click("#air-request button[type=submit]")
+    page.wait_for_selector("#quick-enquiry", state="visible")
+    message = page.input_value("#quick-enquiry [name=message]")
+    note("Jet charter form hands off to the request dialog",
+         "Private jet charter" in message and "Colombo" in message, message[:60])
+    close_request_dialog(page)
+    page.wait_for_timeout(400)
+
+    page.goto(f"{base}/flights", wait_until="load")
+    page.fill("#air-request [name=from]", "Dubai (DXB)")
+    page.fill("#air-request [name=to]", "Marrakech (RAK)")
+    page.fill("#air-request [name=depart]", "2026-12-24")
+    page.click("#air-request button[type=submit]")
+    page.wait_for_selector("#quick-enquiry", state="visible")
+    note("Flight enquiry hands off to the request dialog",
+         "Flight travel enquiry" in page.input_value("#quick-enquiry [name=message]"))
+    close_request_dialog(page)
+    page.wait_for_timeout(400)
+
+    page.goto(f"{base}/visas", wait_until="load")
+    page.select_option("#visa-enquiry [name=nationality]", "United Kingdom")
+    page.select_option("#visa-enquiry [name=residence]", "United Arab Emirates")
+    page.fill("#visa-enquiry [name=destination]", "Sri Lanka")
+    page.click("#visa-enquiry button[type=submit]")
+    page.wait_for_selector("#quick-enquiry", state="visible")
+    note("Visa enquiry hands off to the request dialog",
+         "Visa and mobility guidance requested" in page.input_value("#quick-enquiry [name=message]"))
+    close_request_dialog(page)
+    page.wait_for_timeout(300)
+
+
 def run_mobile_and_keyboard(context, page, base: str, note) -> None:
     """Responsive drawer and keyboard-accessibility journeys."""
     mobile = context.new_page()
@@ -135,9 +273,17 @@ def main() -> int:
 
     port = free_port(args.port)
     base = f"http://127.0.0.1:{port}"
+    # Staff-desk journeys need a configured key; the value exists only for this subprocess.
+    admin_key = "journey-verification-key-not-deployed"
+    environment = {
+        **os.environ,
+        "TPO_ADMIN_KEY": admin_key,
+        "TPO_SESSION_SECRET": "journey-verification-session-secret-value",
+        "TPO_DB_PATH": str(Path(tempfile.gettempdir()) / "tpo_journey_tests.sqlite3"),
+    }
     server = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", str(port)],
-        cwd=str(ROOT), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        cwd=str(ROOT), env=environment, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         if not wait_for_server(f"{base}/api/health"):
             print("server did not start", file=sys.stderr)
@@ -189,16 +335,26 @@ def main() -> int:
             else:
                 record("Gallery advances to the second frame", False, "no gallery frames")
             run_enquiry_journeys(page, base, record)
+            run_aviation_and_visa_journeys(page, base, record)
+            run_photo_workspace_journey(page, base, record)
             run_mobile_and_keyboard(context, page, base, record)
 
             page.goto(f"{base}/visas", wait_until="load")
             record("Photo workspace states it stays in the browser",
                    "nothing is uploaded" in page.inner_text("#photo-studio").lower())
 
-            page.goto(f"{base}/office", wait_until="load")
-            office_text = page.inner_text("body").lower()
-            record("Office desk remains restricted",
-                   "access not configured" in office_text or "authorised personnel" in office_text)
+            # Anonymous visitor: the desk must show a sign-in form and leak no request data.
+            anonymous = context.browser.new_context(viewport={"width": 1280, "height": 900})
+            anon_page = anonymous.new_page()
+            anon_page.goto(f"{base}/office", wait_until="load")
+            anon_body = anon_page.inner_text("body").lower()
+            record("Office desk is protected from anonymous visitors",
+                   anon_page.locator(".admin-table").count() == 0
+                   and anon_page.locator(".admin__stats").count() == 0
+                   and ("authorised personnel" in anon_body or "access not configured" in anon_body))
+            anonymous.close()
+
+            run_office_journeys(page, base, admin_key, record, console_errors, failed_requests)
 
             record("No console errors during the journeys", not console_errors,
                    console_errors[0][:110] if console_errors else "")

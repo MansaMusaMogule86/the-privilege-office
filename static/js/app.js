@@ -20,12 +20,15 @@
     state.lastFocus = document.activeElement;
     element.classList.add('is-open');
     element.setAttribute('aria-hidden', 'false');
+    element.inert = false;
     lockScroll();
     if (focusSelector) window.setTimeout(() => $(focusSelector)?.focus(), 60);
   };
 
   const closeOverlay = (element) => {
     if (!element) return;
+    // inert keeps the closed dialog's controls out of the tab order even if CSS fails to load.
+    element.inert = true;
     element.classList.remove('is-open');
     element.setAttribute('aria-hidden', 'true');
     lockScroll();
@@ -341,7 +344,12 @@
     let index = 0;
     const show = (next) => {
       index = (next + stageFrames.length) % stageFrames.length;
-      stageFrames.forEach((frame, position) => frame.classList.toggle('is-active', position === index));
+      stageFrames.forEach((frame, position) => {
+        const active = position === index;
+        frame.classList.toggle('is-active', active);
+        frame.hidden = !active;
+        frame.setAttribute('aria-hidden', String(!active));
+      });
       thumbs.forEach((thumb, position) => {
         thumb.classList.toggle('is-active', position === index);
         thumb.setAttribute('aria-selected', String(position === index));

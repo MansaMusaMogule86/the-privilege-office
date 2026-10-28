@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+﻿{% extends 'base.html' %}
 {% from '_macros.html' import breadcrumb_trail with context %}
 {% block content %}
 <section class="concierge-hero page-wrap">
@@ -7,7 +7,7 @@
   <p class="eyebrow">One accountable office</p>
   <h1>Say it however<br>you like. <em>We'll structure it.</em></h1>
   <p>Write your requirement the way you would say it to a person. Our desk extracts the destination, dates,
-   travellers, services and budget — then shows you exactly what it understood before anything is submitted.</p>
+   travellers, services and budget â€” then shows you exactly what it understood before anything is submitted.</p>
   <ul class="tick-list">
    <li>Deterministic parsing, no invented details</li>
    <li>You review and correct every field</li>
@@ -33,7 +33,7 @@
      <textarea name="brief" rows="5" required minlength="8" maxlength="4000"
       placeholder="I need a private villa in Sri Lanka, flights from Dubai for four people, airport transfers and a yacht for Saturday."></textarea></label>
     <div class="concierge-form__actions">
-     <button type="button" class="btn btn-gold" data-concierge-parse>Structure my request <span aria-hidden="true">→</span></button>
+     <button type="button" class="btn btn-gold" data-concierge-parse>Structure my request <span aria-hidden="true">â†’</span></button>
      <button type="button" class="btn btn-ghost" data-concierge-example>Try an example</button>
     </div>
     <p class="form-status" role="status" aria-live="polite" data-concierge-status></p>
@@ -90,7 +90,7 @@
       <span>I agree to be contacted about this request and understand no reservation is confirmed until the
        supplier confirms availability and terms.</span></label>
      <label class="hp-field" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-     <button class="btn btn-gold btn-block" type="submit">Submit for human review <span aria-hidden="true">↗</span></button>
+     <button class="btn btn-gold btn-block" type="submit">Submit for human review <span aria-hidden="true">â†—</span></button>
      <p class="form-status" role="status" aria-live="polite" data-concierge-submit-status></p>
     </div>
    </div>
@@ -136,4 +136,4 @@
  </div>
 </section>
 {% endblock %}
-{% block scripts %}<script src="/static/js/concierge.js?v=8" defer></script>{% endblock %}
+{% block scripts %}<script src="/static/js/concierge.js?v=9" defer></script>{% endblock %}

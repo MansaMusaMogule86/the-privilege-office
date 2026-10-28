@@ -6,7 +6,7 @@ Evidence gathered on 2026-10-28 in this workspace. Everything below was executed
 
 ```
 $ .venv\Scripts\python.exe -m pytest -q
-92 passed, 1 warning in 9.65s
+94 passed in 3.45s
 ```
 
 | # | Requirement | Where it is verified |
@@ -47,6 +47,13 @@ $ .venv\Scripts\python.exe scripts\verify_journeys.py
 [PASS] Enquiry submits and returns a reference — Received. Your reference is TPO-44236A54.
 [PASS] Concierge parser fills the review panel — destination=Sri Lanka travellers=4 services=4
 [PASS] Concierge request submits with a reference — Received. Your reference is TPO-2F534055.
+[PASS] Jet charter form hands off to the request dialog
+[PASS] Flight enquiry hands off to the request dialog
+[PASS] Visa enquiry hands off to the request dialog
+[PASS] Photo workspace previews the image locally — Original image 900 × 1200 px
+[PASS] Photo workspace reports resolution checks
+[PASS] Photo workspace hides the drop zone after selection
+[PASS] Photo workspace can be reset for another image
 [PASS] Mobile drawer opens and links are visible
 [PASS] Mobile drawer closes
 [PASS] No horizontal overflow at 390px — 0px
@@ -54,12 +61,58 @@ $ .venv\Scripts\python.exe scripts\verify_journeys.py
 [PASS] Live search returns results
 [PASS] Escape closes the search overlay
 [PASS] Photo workspace states it stays in the browser
-[PASS] Office desk remains restricted
+[PASS] Office desk is protected from anonymous visitors
+[PASS] Office desk shows the sign-in form
+[PASS] Wrong access key is rejected — Invalid access key.
+[PASS] Access key never appears in the URL
+[PASS] Valid access key opens the desk
+[PASS] Queue shows the submitted enquiries
+[PASS] Request detail opens
+[PASS] Detail shows structured concierge fields or a plain request
+[PASS] Status and assignment persist
+[PASS] Internal note is stored
+[PASS] Activity history is recorded
 [PASS] No console errors during the journeys
 [PASS] No failed network requests
 
-21/21 journeys passed
+38/38 journeys passed
 ```
+
+The staff journeys run against a server started with a throwaway `TPO_ADMIN_KEY` (never a deployed
+secret) and a temporary SQLite file, so the whole desk workflow — sign in, reject a bad key, open a
+request, change status, assign an advisor, add a note, read the activity history — is exercised in a
+real browser.
+
+## 2b. Site-wide crawls
+
+```
+$ .venv\Scripts\python.exe scripts\verify_links.py
+pages checked: 661
+assets checked: 458
+link problems: 0
+
+$ .venv\Scripts\python.exe scripts\audit_accessibility.py
+routes audited: 31
+accessibility problems: 0
+
+$ .venv\Scripts\python.exe scripts\stress_api.py --workers 20
+concurrent submissions: 20, accepted: 20, unique references: 20
+rows stored in the queue file: 20
+throttling pass: accepted 5, throttled 5
+stress problems: 0
+```
+
+`verify_links.py` walks every public route, every catalogue detail page, every internal `href`, `src`,
+`srcset` entry and form action, and checks edge-case query strings (`?page=999`, `?page=abc`,
+`?seats=abc`, `<script>` payloads, path traversal in sort keys). It also flags duplicate element ids,
+which is the check that keeps the hand-written macros honest.
+
+`audit_accessibility.py` is a heuristic sweep per route: images without `alt`, controls without a
+label (implicit or explicit), duplicate attributes on one element, `aria-hidden` containers that still
+hold focusable controls, heading order, `lang`, viewport, duplicate titles, and JSON-LD validity.
+
+`stress_api.py` proves the single-file queue survives simultaneous writes and that abuse protection
+throttles politely (429 with a human message, nothing written) instead of failing.
 
 ## 3. Defects found by testing (and fixed)
 
@@ -77,6 +130,27 @@ $ .venv\Scripts\python.exe scripts\verify_journeys.py
 | 404 on `/media/private-jets/image1.jpg` | Network audit of the homepage | Hero/fallback paths corrected; a test now asserts every hero, fallback and destination path exists |
 | `/collections/nightlife` returned 404 | Route sweep | Alias redirects for nine friendly collection URLs |
 | Jinja `TemplateSyntaxError: unexpected '**'` | Route sweep | Pagination query string built server-side |
+
+### Defects found by the second verification pass
+
+| Defect | How it surfaced | Fix |
+| --- | --- | --- |
+| Passport photo workspace always reported "That image could not be opened." | New journey that uploads a real file; the preview silently failed | My own CSP had no `blob:` in `img-src`, so the client-side `URL.createObjectURL` preview was blocked. `blob:` added and asserted by `test_security_headers_are_present` |
+| Staff sign-in form could not work at all | New office journey: nothing happened on submit | `office.js` was only loaded when already signed in, so the form fell back to a native GET submit — the access key would have travelled in the URL. Script now loads on the sign-in view, the form posts to a new `/office/login` route that verifies server-side, and the journey asserts the key never appears in the URL |
+| "Corporate concierge" mega-menu link pointed at a non-existent collection | `verify_links.py` crawl (661 pages) | Corrected to the real detail URL |
+| Header mega panel used an `<h2>` before the page `<h1>` | `audit_accessibility.py` heading-order check | Converted to a styled `<p>`; listing, journal, destination and membership pages gained the missing heading level |
+| Closed overlays kept focusable controls in the tab order if CSS failed | `audit_accessibility.py` `aria-hidden` check | Overlays ship with `inert` and the toggle sets it; non-active gallery frames are `hidden` instead of only styled |
+| Rate limits were hard-coded | `stress_api.py`: a 20-request burst from one address returned 12 × 429 | Limits are now environment-driven (`TPO_LIMIT_ENQUIRY`, `TPO_LIMIT_OFFICE_LOGIN`, `TPO_LIMIT_PARSE`, `TPO_LIMIT_WINDOW_SECONDS`) so a shared office or hotel network can be accommodated without a code change; the throttling path itself is asserted |
+| Reference column could have collided under concurrency | `stress_api.py` compared references and stored rows | Verified: 20 parallel submissions produced 20 unique references and 20 stored rows |
+
+### Editor diagnostics on the Jinja templates
+
+The counters VS Code shows next to `templates/*.html` are the built-in HTML validator reading template
+source as finished HTML; every `{{ ... }}` inside a tag is reported. This is an editor artefact, not a
+defect — proven by `scripts/template_syntax_report.py` (207 Jinja constructs, **0 unbalanced tags**),
+`scripts/audit_accessibility.py` (31 rendered routes, 0 findings, including element balance) and
+`tests/test_markup_integrity.py`. `.vscode/settings.json` and `.vscode/extensions.json` are committed to
+remove the false errors. See `docs/EDITOR_SETUP.md`.
 
 ## 4. Asset and layout verification
 
@@ -101,7 +175,7 @@ $ .venv\Scripts\python.exe scripts\verify_journeys.py
 ## 6. Code quality and robustness checks
 
 ```
-$ .venv\Scripts\python.exe -m ruff check app tests scripts
+$ .venv\Scripts\python.exe -m ruff check .
 All checks passed!
 ```
 
@@ -110,7 +184,21 @@ line length). Every reported finding was fixed or explicitly annotated with its 
 three string-built SQL statements (column names come from a fixed allowlist), the MD5 duplicate detector in the
 asset audit (never used for security) and the intentional `0.0.0.0` bind used by the container image.
 
-Graceful degradation was also verified: with `public/dalc/` and `public/images/source/` temporarily removed, the
+Robustness was measured rather than assumed:
+
+* 20 simultaneous enquiry submissions produced 20 unique references and 20 rows in the SQLite queue — no
+  `database is locked` errors, because writes go through a single short-lived connection per request with WAL
+  and a busy timeout.
+* 11 malformed or abusive payloads (missing consent, invalid address, 6 kB message, unknown category, honeypot
+  filled, broken JSON, wrong content type, oversized brief, anonymous status change, POST to a read endpoint,
+  unknown facet slug) were all rejected with 4xx and no 5xx anywhere in 376 logged requests.
+* Abuse protection throttles politely: with `TPO_LIMIT_ENQUIRY=5`, ten rapid submissions returned exactly five
+  `200` and five `429`, and none of the throttled requests were stored.
+* The limiter is configurable (`TPO_LIMIT_ENQUIRY`, `TPO_LIMIT_OFFICE_LOGIN`, `TPO_LIMIT_PARSE`,
+  `TPO_LIMIT_WINDOW_SECONDS`) because shared office and hotel networks place many legitimate guests behind one
+  address.
+
+Graceful degradation was also verified: with `public/datasets/` and `public/images/source/` temporarily removed, the
 homepage, a category listing, a detail page, the concierge desk and `/api/health` all still returned 200, and the
 suite still passed after restoring them.
 

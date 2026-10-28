@@ -141,6 +141,20 @@ def reset_rate_limits() -> None:
     _buckets.clear()
 
 
+def env_limit(name: str, default: int) -> int:
+    """Read a positive integer limit from the environment, falling back to the shipped default.
+
+    Limits are configurable because a shared office or hotel network puts many legitimate guests
+    behind one address: a deployment can widen a limit without touching code.
+    """
+    raw = os.environ.get(name, "").strip()
+    try:
+        value = int(raw)
+    except ValueError:
+        return default
+    return value if value > 0 else default
+
+
 def apply_security_headers(response) -> None:
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
@@ -149,7 +163,8 @@ def apply_security_headers(response) -> None:
     response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; "
-        "img-src 'self' data: https://raw.githubusercontent.com; "
+        # blob: is required by the browser-only passport photo preview (URL.createObjectURL).
+        "img-src 'self' blob: data: https://raw.githubusercontent.com; "
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
         "font-src 'self' https://fonts.gstatic.com data:; "
         "script-src 'self'; "

@@ -124,7 +124,8 @@
 <div class="gallery" data-gallery>
  <div class="gallery__stage">
   {% for frame in frames %}
-  <button type="button" class="gallery__frame{{ ' is-active' if loop.first }}" aria-hidden="{{ 'false' if loop.first else 'true' }}"
+  <button type="button" class="gallery__frame{{ ' is-active' if loop.first }}"
+          aria-hidden="{{ 'false' if loop.first else 'true' }}"{{ ' hidden' if not loop.first }}
           aria-label="View image {{ loop.index }} of {{ frames|length }}">
    <img src="{{ frame }}" alt="{{ item.name }} — image {{ loop.index }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
   </button>

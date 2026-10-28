@@ -11,7 +11,7 @@ import sqlite3
 from datetime import datetime
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode
 from xml.sax.saxutils import escape as xml_escape
 
 from fastapi import FastAPI, HTTPException, Query, Request
@@ -20,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
-from . import concierge, content, dalc, security, store
+from . import concierge, content, reference_data, security, store
 from .catalog import (
     ALL,
     AVIATION_PICKS,
@@ -88,7 +88,7 @@ MEGA_LINKS = {
     ],
     "business": [
         {"label": "Business & relocation", "url": "/collections/business"},
-        {"label": "Corporate concierge", "url": "/collections/business-business-corporate-concierge"},
+        {"label": "Corporate concierge", "url": "/experience/business-corporate-concierge"},
         {"label": "Commercial enquiries", "url": "/request?category=business"},
     ],
     "destinations": [],
@@ -442,7 +442,7 @@ def flights(request: Request):
                   description="Flight planning across cabin classes. Route requests reviewed by our travel "
                               "desk; fares only from authorised sources.",
                   breadcrumbs=trail, hero_image=resolver.hero("flights"),
-                  airports=dalc.airport_options(80), structured_data=[breadcrumb_schema(trail)])
+                  airports=reference_data.airport_options(80), structured_data=[breadcrumb_schema(trail)])
 
 
 @app.get("/private-jets", response_class=HTMLResponse)
@@ -608,13 +608,40 @@ class Login(BaseModel):
     password: str = Field(min_length=1, max_length=200)
 
 
+@app.post("/office/login")
+async def office_login_form(request: Request):
+    """No-JavaScript login path: reads the posted form body directly, sets the session, redirects.
+
+    Parsed by hand so the application keeps working without extra form-parsing dependencies.
+    """
+    if not security.admin_configured():
+        return RedirectResponse("/office?state=unconfigured", status_code=303)
+    if not security.origin_allowed(request):
+        raise HTTPException(403, "Invalid request origin.")
+    if not security.rate_limit(f"office-login-{security.client_ip(request)}",
+                               limit=security.env_limit("TPO_LIMIT_OFFICE_LOGIN", 5),
+                               window=security.env_limit("TPO_LIMIT_WINDOW_SECONDS", 900)):
+        return RedirectResponse("/office?state=throttled", status_code=303)
+    body = (await request.body()).decode("utf-8", "replace")
+    password = (parse_qs(body).get("password", [""])[0] or "")[:200]
+    if not security.check_password(password):
+        return RedirectResponse("/office?state=denied", status_code=303)
+    token = security.issue_session()
+    response = RedirectResponse("/office", status_code=303)
+    response.set_cookie(value=token, **security.session_cookie_settings())
+    response.set_cookie(value=security.issue_csrf(token), **security.csrf_cookie_settings())
+    return response
+
+
 @app.post("/api/office/login")
 def office_login(request: Request, payload: Login):
     if not security.admin_configured():
         raise HTTPException(503, "Office access is not configured.")
     if not security.origin_allowed(request):
         raise HTTPException(403, "Invalid request origin.")
-    if not security.rate_limit(f"office-login-{security.client_ip(request)}", limit=5, window=900):
+    if not security.rate_limit(f"office-login-{security.client_ip(request)}",
+                               limit=security.env_limit("TPO_LIMIT_OFFICE_LOGIN", 5),
+                               window=security.env_limit("TPO_LIMIT_WINDOW_SECONDS", 900)):
         raise HTTPException(429, "Too many attempts. Try again later.")
     if not security.check_password(payload.password):
         raise HTTPException(401, "Invalid access key.")
@@ -739,7 +766,9 @@ class ConciergeInput(BaseModel):
 def api_concierge_parse(request: Request, payload: ConciergeInput):
     if not security.origin_allowed(request):
         raise HTTPException(403, "Invalid request origin.")
-    if not security.rate_limit(f"parse-{security.client_ip(request)}", limit=40, window=900):
+    if not security.rate_limit(f"parse-{security.client_ip(request)}",
+                               limit=security.env_limit("TPO_LIMIT_PARSE", 40),
+                               window=security.env_limit("TPO_LIMIT_WINDOW_SECONDS", 900)):
         raise HTTPException(429, "Too many requests.")
     structure = concierge.parse(payload.text)
     return {"ok": True, "structure": structure, "message": concierge.to_message(structure),
@@ -777,7 +806,9 @@ def create_enquiry(request: Request, payload: Enquiry):
     if not payload.consent:
         raise HTTPException(422, "Consent is required.")
     ip = security.client_ip(request)
-    if not security.rate_limit(f"enquiry-{ip}", limit=8, window=900):
+    if not security.rate_limit(f"enquiry-{ip}",
+                               limit=security.env_limit("TPO_LIMIT_ENQUIRY", 12),
+                               window=security.env_limit("TPO_LIMIT_WINDOW_SECONDS", 900)):
         raise HTTPException(429, "Too many requests. Please contact our office directly.")
     try:
         reference = store.create_enquiry(payload.model_dump(), structured=payload.structured,
@@ -805,7 +836,7 @@ def health():
         "status": "ok" if ok else "degraded",
         "storage": message,
         "booking_mode": "enquiry_only",
-        "datasets": dalc.summary(),
+        "datasets": reference_data.summary(),
         "catalogue": COUNTS,
         "concierge": concierge.provider_status(),
     }

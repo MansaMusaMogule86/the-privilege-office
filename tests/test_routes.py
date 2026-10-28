@@ -110,6 +110,17 @@ def test_office_is_disabled_without_configuration():
     assert client.post("/api/office/login", json={"password": "admin"}).status_code == 503
 
 
+def test_office_form_login_is_inert_without_configuration():
+    """With no key configured, posting the sign-in form must not create a session."""
+    security.reset_rate_limits()
+    client.cookies.clear()
+    response = client.post("/office/login", data={"password": "anything"}, follow_redirects=False)
+    assert response.status_code == 303
+    assert response.headers["location"] == "/office?state=unconfigured"
+    assert "tpo_session" not in response.cookies
+    assert "Office access not configured" in client.get("/office").text
+
+
 def test_staff_login_workflow(monkeypatch):
     monkeypatch.setenv("TPO_ADMIN_KEY", "route-test-only-key-not-deployed")
     monkeypatch.setenv("TPO_SESSION_SECRET", "route-test-only-session-secret-value")
@@ -162,6 +173,39 @@ def test_concierge_parse_endpoint():
     assert payload["message"]
 
 
+def test_office_form_login_works_without_javascript(monkeypatch):
+    """The sign-in form must work as a plain HTML post: no JavaScript, no key in the URL."""
+    monkeypatch.setenv("TPO_ADMIN_KEY", "form-login-test-key-not-deployed")
+    monkeypatch.setenv("TPO_SESSION_SECRET", "form-login-test-session-secret-value")
+    security.reset_rate_limits()
+    client.cookies.clear()
+
+    denied = client.post("/office/login", data={"password": "nope"}, follow_redirects=False)
+    assert denied.status_code == 303
+    assert denied.headers["location"] == "/office?state=denied"
+
+    accepted = client.post("/office/login",
+                           data={"password": "form-login-test-key-not-deployed"},
+                           follow_redirects=False)
+    assert accepted.status_code == 303
+    assert accepted.headers["location"] == "/office"
+    assert "tpo_session" in accepted.cookies or "tpo_session" in client.cookies
+    assert "Office desk" in client.get("/office").text
+    client.cookies.clear()
+
+
+def test_rate_limit_configuration_reads_environment(monkeypatch):
+    """Limits are configurable because shared networks put many guests behind one address."""
+    monkeypatch.setenv("TPO_LIMIT_ENQUIRY", "25")
+    assert security.env_limit("TPO_LIMIT_ENQUIRY", 12) == 25
+    monkeypatch.setenv("TPO_LIMIT_ENQUIRY", "0")
+    assert security.env_limit("TPO_LIMIT_ENQUIRY", 12) == 12
+    monkeypatch.setenv("TPO_LIMIT_ENQUIRY", "not-a-number")
+    assert security.env_limit("TPO_LIMIT_ENQUIRY", 12) == 12
+    monkeypatch.delenv("TPO_LIMIT_ENQUIRY", raising=False)
+    assert security.env_limit("TPO_LIMIT_ENQUIRY", 12) == 12
+
+
 def test_origin_protection_blocks_foreign_posts():
     response = client.post("/api/enquiries", headers={"Origin": "https://evil.example"}, json={
         "name": "Foreign", "email": "foreign@example.com", "message": "Cross origin attempt",
@@ -173,7 +217,11 @@ def test_security_headers_are_present():
     headers = client.get("/").headers
     assert headers["X-Content-Type-Options"] == "nosniff"
     assert headers["X-Frame-Options"] == "DENY"
-    assert "default-src 'self'" in headers["Content-Security-Policy"]
+    csp = headers["Content-Security-Policy"]
+    assert "default-src 'self'" in csp
+    # The passport photo workspace loads a client-side blob URL, so img-src must permit blob:.
+    assert "blob:" in csp.split("img-src", 1)[1].split(";", 1)[0]
+    assert "frame-ancestors 'none'" in csp
 
 
 def test_sitemap_and_robots_are_consistent():

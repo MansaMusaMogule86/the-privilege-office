@@ -1,0 +1,42 @@
+{
+  // Jinja templates are parsed as plain HTML by default, so every {{ ... }} inside a start tag
+  // and every {% if %} between attributes is reported as an error in the Problems panel even
+  // though the rendered markup is valid. Associating them with the Jinja language mode removes
+  // those false errors; see docs/EDITOR_SETUP.md.
+  "files.associations": {
+    "*.html": "jinja-html"
+  },
+  "emmet.includeLanguages": {
+    "jinja-html": "html"
+  },
+  // Belt and braces: if a file is opened as plain HTML, do not validate template output as
+  // JavaScript or CSS.
+  "html.validate.scripts": false,
+  "html.validate.styles": false,
+
+  // Templates in this repository are indented with one space.
+  "[jinja-html]": {
+    "editor.tabSize": 1,
+    "editor.insertSpaces": true,
+    "editor.defaultFormatter": null
+  },
+  "[html]": {
+    "editor.tabSize": 1,
+    "editor.insertSpaces": true
+  },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "editor.rulers": [120],
+
+  // Match the repository tooling.
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["-q"],
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "files.eol": "\n"
+}

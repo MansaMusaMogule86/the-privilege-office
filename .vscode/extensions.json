@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    // Registers the jinja-html language mode used by .vscode/settings.json, so Jinja
+    // expressions inside tags are understood instead of being reported as HTML errors.
+    "samuelcolvin.jinjahtml",
+    "charliermarsh.ruff",
+    "ms-python.python"
+  ]
+}

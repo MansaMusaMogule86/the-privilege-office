@@ -10,6 +10,7 @@
 </section>
 
 <section class="page-wrap section">
+ <h2 class="sr-only">Journal notes</h2>
  <div class="journal-grid journal-grid--full">
   {% for entry in entries %}
   <a class="journal-card" href="/journal/{{ entry.slug }}" style="--delay:{{ loop.index0 * 70 }}ms">

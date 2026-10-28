@@ -1,7 +1,7 @@
 ﻿"""The Privilege Office catalogue.
 
-Built from the DALC-derived venue/service reference lists, enriched with the imported
-source datasets (public/dalc/*.json) for specifications, indicative pricing and filter
+Built from the imported venue/service reference lists, enriched with the imported
+source datasets (public/datasets/*.json) for specifications, indicative pricing and filter
 facets.
 
 Honesty rules enforced here:
@@ -15,7 +15,7 @@ import re
 import unicodedata
 from dataclasses import asdict, dataclass, field
 
-from . import dalc
+from . import reference_data
 from .taxonomy import CATEGORIES, CATEGORY_COPY, CATEGORY_LABELS
 
 VENUE_GROUPS = {
@@ -238,8 +238,8 @@ def _venue_items() -> list[Item]:
                 label=VENUE_LABEL[category], country="Dubai", location=location,
                 area=location if location in VENUE_AREAS else "Dubai",
                 image=UNSPLASH[category], description=description,
-                source="DALC venue reference", source_dir=name, tier=tier, tags=tags,
-                featured=name in FEATURED_VENUES, coordinates=dalc.coordinates_for(slug(name)),
+                source="Imported venue reference", source_dir=name, tier=tier, tags=tags,
+                featured=name in FEATURED_VENUES, coordinates=reference_data.coordinates_for(slug(name)),
                 specs=[("Venue type", VENUE_LABEL[category]), ("Area", location),
                        ("Cuisine", cuisine or "Confirmed on request"),
                        ("Reservation", "Requested on your behalf, subject to venue confirmation")],
@@ -264,7 +264,7 @@ def _hotel_items() -> list[Item]:
     items: list[Item] = []
     seen: set[str] = set()
     for name in SERVICE_GROUPS["hotels"]:
-        data = dalc.hotel(name) or {}
+        data = reference_data.hotel(name) or {}
         city = data.get("city") or "Dubai"
         country = data.get("country") or "United Arab Emirates"
         amenities = [a for a in (data.get("amenities") or []) if isinstance(a, str)]
@@ -281,7 +281,7 @@ def _hotel_items() -> list[Item]:
             image=UNSPLASH["hotels"], hotel_file=_hotel_file(name, data),
             description=data.get("description") or "A requested address where we handle the suite request, "
                                                   "the arrival and every detail in between.",
-            source="DALC hotel reference" if data else "Privilege Office reference",
+            source="Imported hotel reference" if data else "Privilege Office reference",
             tier="Five-star" if data.get("stars") == 5 else "Luxury stay",
             tags=[f"property_type:{data.get('badge') or 'Hotel'}"],
             featured=bool(data.get("featured")),
@@ -295,18 +295,18 @@ def _hotel_items() -> list[Item]:
                         "Upgrade, late check-out or celebration notes passed to the property"],
             notes=notes,
         ))
-        seen.add(dalc.norm(name))
+        seen.add(reference_data.norm(name))
     return items, seen
 
 
 def _global_hotel_items(seen: set[str]) -> list[Item]:
     items: list[Item] = []
     handled = set(seen)
-    for _, data in dalc.hotels().items():
+    for _, data in reference_data.hotels().items():
         name = data.get("name")
-        if not name or dalc.norm(name) in handled:
+        if not name or reference_data.norm(name) in handled:
             continue
-        handled.add(dalc.norm(name))
+        handled.add(reference_data.norm(name))
         city = data.get("city") or ""
         country = data.get("country") or ""
         price = data.get("price_from")
@@ -316,7 +316,7 @@ def _global_hotel_items(seen: set[str]) -> list[Item]:
             country=country or city, location=data.get("location") or city, area=city,
             image=UNSPLASH["hotels"], hotel_file=_hotel_file(name, data),
             description=data.get("description") or "A reference address in our wider collection, arranged on request.",
-            source="DALC hotel reference", tier="Luxury stay", status="By enquiry / unverified supply",
+            source="Imported hotel reference", tier="Luxury stay", status="By enquiry / unverified supply",
             tags=["property_type:International"],
             price_from=f"From {currency} {int(price):,}" if isinstance(price, (int, float)) else "",
             notes=["International reference address. Availability, rates and terms are confirmed by the property "
@@ -338,7 +338,7 @@ def _villa_items() -> list[Item]:
             country=country, location=country, area=country, image=UNSPLASH["villas"],
             description="A private residence arranged with staff, security and service expectations agreed "
                         "in advance of your arrival.",
-            source="DALC villa reference", tier="Private villa",
+            source="Imported villa reference", tier="Private villa",
             tags=["property_type:Villa", "bedrooms:On request"],
             specs=[("Property type", "Private villa"), ("Destination", country),
                    ("Bedrooms", "Confirmed on request per residence"),
@@ -373,7 +373,7 @@ def _car_items() -> list[Item]:
     items: list[Item] = []
     for name in SERVICE_GROUPS["cars"]:
         vehicle_class = _car_class(name)
-        data = dalc.car(name) or {}
+        data = reference_data.car(name) or {}
         brand = data.get("brand") or name.split()[0]
         model = data.get("model") or " ".join(name.split()[1:]) or name
         seats = data.get("seats") or CAR_SEATS.get(vehicle_class, 5)
@@ -393,7 +393,7 @@ def _car_items() -> list[Item]:
             country="Dubai", location="Dubai", area="Dubai", image=UNSPLASH["cars"],
             description=f"{name} arranged for daily hire in Dubai, with delivery, collection and an "
                         f"optional chauffeur.",
-            source="DALC car reference" if data else "Privilege Office reference",
+            source="Imported car reference" if data else "Privilege Office reference",
             tier=vehicle_class,
             tags=[f"vehicle_class:{vehicle_class}", f"brand:{brand}", f"seats:{seats}",
                   "transmission:Automatic"],
@@ -436,8 +436,8 @@ def _guest_bucket(capacity: int | None) -> str:
 def _yacht_items() -> list[Item]:
     items: list[Item] = []
     for name in SERVICE_GROUPS["yachts"]:
-        data = dalc.yacht(name) or {}
-        feet = dalc.length_feet(data.get("length"))
+        data = reference_data.yacht(name) or {}
+        feet = reference_data.length_feet(data.get("length"))
         capacity = data.get("capacity")
         hourly = data.get("price_per_hour_aed")
         price_from = f"From AED {int(hourly):,} per hour" if isinstance(hourly, (int, float)) else ""
@@ -451,7 +451,7 @@ def _yacht_items() -> list[Item]:
             country="Dubai", location="Dubai", area="Dubai Marina", image=UNSPLASH["yachts"],
             description=f"{name} for private day charters, sunset cruises and multi-day voyages, with crew "
                         f"and provisioning arranged around your plans.",
-            source="DALC yacht reference" if data else "Privilege Office reference",
+            source="Imported yacht reference" if data else "Privilege Office reference",
             tier=data.get("band", "Charter").title() if data.get("band") else "Charter",
             capacity=f"{capacity} guests" if capacity else "",
             duration="Minimum 2 hours Â· half-day (4h) Â· full-day (8h)",
@@ -479,8 +479,8 @@ def _yacht_items() -> list[Item]:
 def _jet_items() -> list[Item]:
     items: list[Item] = []
     for name in SERVICE_GROUPS["jets"]:
-        data = dalc.aircraft_for(name) or {}
-        category = dalc.AIRCRAFT_CLASS_LABEL.get(str(data.get("category")), "Aircraft category on request")
+        data = reference_data.aircraft_for(name) or {}
+        category = reference_data.AIRCRAFT_CLASS_LABEL.get(str(data.get("category")), "Aircraft category on request")
         capacity = data.get("capacity")
         range_km = data.get("range_km")
         hourly = data.get("price_from_hour")
@@ -504,7 +504,7 @@ def _jet_items() -> list[Item]:
             id=f"jets-{slug(name)}", name=name, category="jets", label=category, country="Dubai",
             location=data.get("ideal_for") or "Dubai", area="Dubai", image=UNSPLASH["jets"],
             description=data.get("ideal_for") or f"{name} charter enquiries coordinated through licensed operators.",
-            source="DALC aviation reference" if data else "Privilege Office reference",
+            source="Imported aviation reference" if data else "Privilege Office reference",
             tier=category, capacity=f"{capacity} passengers" if capacity else "",
             duration="Charter quoted per flight hour or per leg",
             price_from=price_from,
@@ -583,9 +583,9 @@ def _activity_items(category: str) -> list[Item]:
     meta = ACTIVITY_META[category]
     items: list[Item] = []
     for name in SERVICE_GROUPS[category]:
-        data = dalc.activity(name) or {}
-        options = dalc.option_rows(data.get("options"))
-        price_from = dalc.price_range(options)
+        data = reference_data.activity(name) or {}
+        options = reference_data.option_rows(data.get("options"))
+        price_from = reference_data.price_range(options)
         activity_type = data.get("type") or name.split()[0]
         specs = [("Type", activity_type), ("Duration", meta["duration"]),
                  ("Group size", "Private arrangement")]
@@ -595,7 +595,7 @@ def _activity_items(category: str) -> list[Item]:
             id=f"{category}-{slug(name)}", name=name, category=category, label=meta["label"],
             country="Dubai", location="Dubai", area="Dubai", image=UNSPLASH[category],
             description=f"{name} arranged privately, with timings, transfers and equipment handled by our office.",
-            source="DALC activity reference" if data else "Privilege Office reference",
+            source="Imported activity reference" if data else "Privilege Office reference",
             tier=activity_type, duration=meta["duration"], price_from=price_from,
             price_note="Indicative price from the reference catalogue; the operator confirms the final rate "
                        "for your date and group." if price_from else "",
@@ -614,11 +614,11 @@ def _service_items(category: str) -> list[Item]:
     for name in SERVICE_GROUPS[category]:
         data: dict = {}
         if category == "chauffeurs":
-            for row in dalc.chauffeur_fleet():
+            for row in reference_data.chauffeur_fleet():
                 if not isinstance(row, dict):
                     continue
-                label = dalc.norm(row.get("name", "") or row.get("title", ""))
-                if label and (label in dalc.norm(name) or dalc.norm(name) in label):
+                label = reference_data.norm(row.get("name", "") or row.get("title", ""))
+                if label and (label in reference_data.norm(name) or reference_data.norm(name) in label):
                     data = row
                     break
         specs = [("Service type", name), ("Duration", meta["duration"]), ("Coverage", "Dubai & UAE")]

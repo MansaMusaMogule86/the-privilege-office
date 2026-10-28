@@ -5,6 +5,9 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: '1'
+      TPO_DB_PATH: data/ci.sqlite3
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -12,3 +15,36 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt pytest httpx
       - run: pytest -q
+
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Crawl every route, link, asset and form action
+        run: python scripts/verify_links.py
+      - name: Accessibility and HTML integrity sweep
+        run: python scripts/audit_accessibility.py
+      - name: Template syntax report (fails on unbalanced markup)
+        run: python scripts/template_syntax_report.py
+      - name: Concurrent writes, malformed payloads and throttling
+        run: python scripts/stress_api.py
+      - name: Install Chromium for browser journeys
+        run: python -m playwright install --with-deps chromium
+      - name: Browser journeys
+        run: python scripts/verify_journeys.py
+      - name: Capture screenshots and fail on console errors
+        run: python scripts/capture_screenshots.py --out docs/screenshots/ci --viewports desktop,mobile --fail-on-error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: docs/screenshots/ci
+          if-no-files-found: ignore

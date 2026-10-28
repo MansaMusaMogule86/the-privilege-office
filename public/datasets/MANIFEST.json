@@ -1,5 +1,4 @@
 {
-  "repository": "mansa-s-projects/DALC_OFFICIAL",
   "branch": "master",
   "datasets": {
     "hotels": {
@@ -101,5 +100,6 @@
       "fetched_at": "2026-10-28T16:05:15+00:00"
     }
   },
-  "note": "Reference data copied from the source catalogue for enrichment only. Prices and availability remain subject to supplier confirmation."
+  "note": "Reference data copied from the source catalogue for enrichment only. Prices and availability remain subject to supplier confirmation.",
+  "source_archive": "(private archive: set TPO_SOURCE_ARCHIVE to re-import)"
 }

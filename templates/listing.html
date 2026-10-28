@@ -67,6 +67,7 @@
  {% if items %}
   <p class="result-count">{{ total }} considered option{{ '' if total == 1 else 's' }}
    <span class="dot">·</span> availability confirmed by our team, never assumed</p>
+  <h2 class="sr-only">{{ page_title }} results: {{ total }} option{{ '' if total == 1 else 's' }}</h2>
   <div class="card-grid card-grid--{{ '3' if layout in ['vehicles','tables','generic','activity'] else '3' }}">
    {% for item in items %}{{ item_card(item, loop.index0) }}{% endfor %}
   </div>

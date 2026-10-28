@@ -1,9 +1,9 @@
 ﻿"""Local media resolution for the catalogue and editorial pages.
 
-`public/images/**` holds the local preview library that ships with the project, so the
-site renders completely offline. Venue records keep a reference to the original DALC
-repository path convention; `TPO_ASSET_MODE=remote` switches those to the GitHub source
-URLs when the operator has confirmed reuse rights.
+`public/images/**` holds the local preview library that ships with the project, so the site
+renders completely offline. `TPO_ASSET_MODE=remote` forwards venue imagery to a source archive the
+operator controls; that archive is configured with `TPO_SOURCE_MEDIA_URL` and is empty by default,
+in which case every request is served from the local library or a designed brand plate.
 
 Media is served at `/media/<path under public/images>` by main.py.
 """
@@ -18,7 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 MEDIA_ROOT = PUBLIC / "images"
 MEDIA_URL = "/media"
-DALC_RAW = "https://raw.githubusercontent.com/mansa-s-projects/DALC_OFFICIAL/master/public/images"
+# No third-party host is hard-coded: an operator who has confirmed reuse rights points this at
+# their own archive, for example https://raw.githubusercontent.com/<owner>/<repo>/<branch>/<dir>
+SOURCE_MEDIA_URL = os.environ.get("TPO_SOURCE_MEDIA_URL", "").strip().rstrip("/")
 
 IMAGE_MODES = {"local", "remote"}
 
@@ -168,13 +170,13 @@ class MediaResolver:
     # --- public URLs ----------------------------------------------------
     def primary(self, item) -> str:
         source_dir = getattr(item, "source_dir", "") or ""
-        if source_dir and asset_mode() == "remote":
-            return f"{DALC_RAW}/{item.category}/{source_dir}/image1.jpg"
         relative = self.relative_for(item)
+        if source_dir and SOURCE_MEDIA_URL and asset_mode() == "remote":
+            return f"{SOURCE_MEDIA_URL}/{item.category}/{source_dir}/image1.jpg"
         if relative:
             return self.url_for_relative(relative)
-        if source_dir:
-            return f"{DALC_RAW}/{item.category}/{source_dir}/image1.jpg"
+        if source_dir and SOURCE_MEDIA_URL:
+            return f"{SOURCE_MEDIA_URL}/{item.category}/{source_dir}/image1.jpg"
         return self.fallback(getattr(item, "category", ""))
 
     def gallery(self, item) -> list[str]:

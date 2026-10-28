@@ -1,6 +1,7 @@
 {
-  "repository": "mansa-s-projects/DALC_OFFICIAL",
+  "source_archive": "(private archive: set TPO_SOURCE_ARCHIVE to re-import)",
   "branch": "master",
+  "note": "Paths only: no image is bundled by this manifest and no reuse right is asserted. File hashes for every imported copy are recorded in images/source/IMPORT_REPORT.json.",
   "paths": [
     "Signature Dining/Dhow Cruise Dinner.png",
     "Signature Dining/Dinner in the Sky \u2013 Dubai.png",
@@ -280,7 +281,5 @@
     "water-activities/yamaha-jetblaster.jpg",
     "water-activities/yamaha-vx-deluxe.jpg"
   ],
-  "file_count": 283,
-  "local_images": "All image paths initially contain clearly marked preview artwork. Run the original-source importer to replace previews with actual source assets.",
   "refreshed_at": "2026-10-28T16:00:09+00:00"
 }

@@ -11,7 +11,7 @@ what remains open.
 | 2. Environment | `.venv` on Python 3.14, existing requirements plus `requirements-dev.txt` (pytest, httpx, ruff, playwright, pillow), Chromium installed, baseline captured before any UI change. |
 | 3. Identity | Design system extracted from the supplied logo (`docs/DESIGN_SYSTEM.md`): obsidian/silver/champagne tokens, Cormorant Garamond + Inter, beveled geometry, one motion language. |
 | 4. UI/UX | Every template rebuilt: 15-section cinematic homepage, mega-menu navigation, mobile drawer, live search overlay, six card variants, premium detail pages with galleries, specifications, inclusions, terms and share. |
-| 5. Media | Local library served at `/media`; DALC importer written and run (238 files, 95 MB); 20 brand plates generated; `docs/ASSET_AUDIT.md` produced by `scripts/asset_audit.py`. |
+| 5. Media | Local library served at `/media`; source media importer written and run (238 files, 95 MB); 20 brand plates generated; `docs/ASSET_AUDIT.md` produced by `scripts/asset_audit.py`. |
 | 6. Category experiences | Filter facets computed from real data: vehicle class, brand, seats, transmission; cuisine, area, tier; destination, bedrooms; length, guests, charter length; aircraft class, range, passengers; duration, time of day. |
 | 7. Visa/mobility | Guided enquiry, document checklists, application-status vocabulary, upgraded browser-only photo workspace with resolution, edge, aspect and guidance checks. |
 | 8. Concierge | Deterministic parser extracting destination, dates, travellers, services, budget, preferences and requirements, with a client review step before submission. |
@@ -34,18 +34,19 @@ and about 450 lines of dependency-free JavaScript.
 
 ## 3. New and modified files
 
-**New modules**: `app/media.py`, `app/dalc.py`, `app/taxonomy.py`, `app/content.py`, `app/concierge.py`,
+**New modules**: `app/media.py`, `app/reference_data.py`, `app/taxonomy.py`, `app/content.py`, `app/concierge.py`,
 `app/store.py`, `app/security.py`.
 **Rewritten**: `app/main.py`, `app/catalog.py` (285 enriched entries).
 **Templates**: base, macros, home, listing, detail, hub, destinations, destination, search, aviation, visas,
 passport, concierge, membership, about, journal, journal_entry, request, legal, office, 404.
 **Static**: `static/css/style.css` (~1000 lines), `static/js/app.js`, `concierge.js`, `office.js`, 20 brand
 plates, 9 editorial plates.
-**Scripts**: `import_dalc_public.py`, `import_dalc_data.py`, `asset_audit.py`, `generate_editorial_plates.py`,
-`capture_screenshots.py`, `verify_journeys.py`.
-**Data**: `public/dalc/*.json` (hotels, yachts, aircraft, activities, car sections and fleet, chauffeur fleet,
+**Scripts**: `import_source_media.py`, `import_reference_data.py`, `asset_audit.py`, `generate_editorial_plates.py`,
+`capture_screenshots.py`, `verify_journeys.py`, `verify_links.py`, `audit_accessibility.py`,
+`template_syntax_report.py`, `stress_api.py`.
+**Data**: `public/datasets/*.json` (hotels, yachts, aircraft, activities, car sections and fleet, chauffeur fleet,
 jet fleet, airports, free zones, venue coordinates), `public/images/source/**` (238 files),
-`public/SOURCE_DALC_MANIFEST.json` refreshed to 277 paths.
+`public/SOURCE_MEDIA_MANIFEST.json` refreshed to 277 paths.
 **Tests**: `tests/test_units.py`, `tests/test_routes.py` (replacing the uncollectable `test_smoke.py`).
 **Docs**: audit, design system, asset audit, QA report, integrations backlog, this report.
 
@@ -69,8 +70,15 @@ jet fleet, airports, free zones, venue coordinates), `public/images/source/**` (
 
 ## 6. Test results
 
-* `pytest -q` → **92 passed** (baseline: 0 collected).
-* `scripts/verify_journeys.py` → **21/21 journeys passed**, no console errors, no failed requests.
+* `pytest -q` → **94 passed** (baseline: 0 collected).
+* `scripts/verify_journeys.py` → **38/38 journeys passed**, no console errors, no failed requests.
+* `scripts/verify_links.py` → 661 pages and 458 assets crawled, **0 broken links**.
+* `scripts/audit_accessibility.py` → 31 routes, **0 accessibility or HTML-integrity findings**.
+* `scripts/stress_api.py` → 20 concurrent writes all persisted, **0 problems**; abuse payloads all rejected.
+
+The second verification pass found and fixed real defects that the first pass had not covered — a CSP rule
+that silently broke the passport photo preview, a staff sign-in form whose script never loaded, and a menu
+link pointing at a non-existent route. Details are in `docs/QA_REPORT.md` §3.
 
 ## 7. Remaining known defects
 
@@ -91,7 +99,7 @@ payments, licensed visa data, email delivery, analytics and maps remain unconnec
 python -m venv .venv
 .venv\Scripts\activate                  # Windows
 pip install -r requirements-dev.txt
-python scripts/import_dalc_data.py      # optional: reference datasets
+python scripts/import_reference_data.py      # optional: reference datasets
 python -m playwright install chromium   # only for browser verification
 python -m app.main                      # http://localhost:8000
 ```

@@ -1,10 +1,10 @@
-"""Reference datasets imported from the source catalogue (see scripts/import_dalc_data.py).
+"""Reference datasets imported from the source catalogue (see scripts/import_reference_data.py).
 
 Everything in this module is *reference data*, not a confirmed supplier contract. The
 catalogue uses it to populate specifications, indicative pricing, inclusions and filter
 facets, and the UI labels every derived figure as pending supplier confirmation.
 
-Loads `public/dalc/*.json` when present; every accessor degrades to an empty mapping so
+Loads `public/datasets/*.json` when present; every accessor degrades to an empty mapping so
 the application runs (without enrichment) even when the datasets were never imported.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "public" / "dalc"
+DATA_DIR = ROOT / "public" / "datasets"
 
 DATASET_FILES = {
     "hotels": "hotels.json",

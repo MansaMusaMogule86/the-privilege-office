@@ -7,6 +7,7 @@
   const $ = (selector, root = document) => root.querySelector(selector);
 
   $('#office-login')?.addEventListener('submit', async (event) => {
+    // With JavaScript enabled the key is sent as JSON so it never appears in the URL or history.
     event.preventDefault();
     const form = event.currentTarget;
     const status = $('#login-status');
@@ -22,7 +23,7 @@
         const payload = await response.json().catch(() => ({}));
         throw new Error(payload.detail || 'Access denied.');
       }
-      window.location.reload();
+      window.location.replace('/office');
     } catch (error) {
       if (status) status.textContent = error.message;
     }

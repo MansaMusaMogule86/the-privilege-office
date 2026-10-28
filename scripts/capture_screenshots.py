@@ -50,6 +50,9 @@ VIEWPORTS: dict[str, dict[str, int]] = {
     "mobile": {"width": 390, "height": 844},
 }
 
+# Routes whose non-200 response is the expected result (the error page itself).
+EXPECTED_STATUS: dict[str, int] = {"404": 404}
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -107,10 +110,12 @@ def main() -> int:
                 target = out_dir / f"{name}-{vp_name}.png"
                 page.screenshot(path=str(target), full_page=args.full_page)
                 note = ""
-                if status >= 400 and name != "404":
-                    note = f" HTTP {status}"
+                expected = EXPECTED_STATUS.get(name, 200)
+                if status != expected:
+                    note = f" HTTP {status} (expected {expected})"
                     problems.append(f"{name} {vp_name}: HTTP {status}")
-                if console_errors:
+                # The error page itself legitimately requests a missing resource.
+                if console_errors and name != "404":
                     note += " console:" + " | ".join(console_errors[:2])
                     problems.append(f"{name} {vp_name}: {console_errors[0][:160]}")
                 print(f"[ok] {name:<22} {vp_name:<8} {status}{note}")

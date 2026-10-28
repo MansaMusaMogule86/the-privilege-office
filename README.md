@@ -31,16 +31,20 @@ Windows one-liner: `start-windows.bat`. macOS/Linux: `./start-unix.sh`.
 ```bash
 pip install -r requirements-dev.txt
 python -m playwright install chromium     # browser verification
-pytest -q                                 # 92 tests
-python scripts/verify_journeys.py          # 21 browser journeys
+pytest -q                                 # 94 tests
+python scripts/verify_journeys.py          # 38 browser journeys
+python scripts/verify_links.py             # crawl 661 pages, 458 assets, edge-case URLs
+python scripts/audit_accessibility.py      # heading order, labels, alt text, markup balance
+python scripts/template_syntax_report.py   # Jinja-in-HTML report; fails on unbalanced tags
+python scripts/stress_api.py               # 20 concurrent writes + malformed payloads
 python scripts/asset_audit.py              # media inventory -> docs/ASSET_AUDIT.md
 ```
 
 Optional data and media imports (the site runs without them):
 
 ```bash
-python scripts/import_dalc_data.py               # reference datasets -> public/dalc/
-python scripts/import_dalc_public.py --github    # source photography -> public/images/source/
+python scripts/import_reference_data.py          # optional: reference datasets -> public/datasets/
+python scripts/import_source_media.py --github   # optional: source photography -> public/images/source/
 python scripts/generate_editorial_plates.py      # brand plates where no photography exists
 ```
 
@@ -60,7 +64,7 @@ mutation requires a CSRF token supplied with the request. No credentials exist i
 
 * **285 catalogue entries across 18 categories** — venues, hotels, villas, cars, chauffeurs, yachts, private
   aviation, flights, water, desert, sky, wellness, culture, events and business services.
-* **81 venue records** carried over from the DALC-derived source lists, with their original directory paths
+* **81 venue records** carried over from the imported source lists, with their original directory paths
   preserved so real photography can be imported without touching the catalogue.
 * **Enriched specifications** from imported source datasets: aircraft class, capacity and range; yacht length and
   guest capacity; vehicle class, seats and fuel with indicative day rates; activity durations and prices.
@@ -90,7 +94,7 @@ mutation requires a CSRF token supplied with the request. No credentials exist i
 app/
   main.py       routes, SEO context, public API
   catalog.py    the catalogue (285 entries, enriched)
-  dalc.py       imported reference datasets
+  reference_data.py       imported reference datasets
   media.py      media resolution, galleries, menus
   taxonomy.py   categories, worlds, filters, sorts
   content.py    destinations, membership, trust, FAQ, journal, mobility, legal
@@ -99,7 +103,7 @@ app/
   security.py   sessions, CSRF, origin checks, rate limiting, headers
 templates/      Jinja templates (base, home, listing, detail, hubs, desks)
 static/         design system CSS, vanilla JS, brand assets and generated plates
-public/         local media library (served at /media), datasets (public/dalc), provenance manifests
+public/         local media library (served at /media), datasets (public/datasets), provenance manifests
 scripts/        importers, asset audit, plate generator, screenshots, journey verification
 tests/          pytest suites (units + routes)
 docs/           audit, design system, asset audit, QA report, integrations, implementation report
@@ -129,8 +133,23 @@ publicly served directory.
 
 ```bash
 pytest -q
-python scripts/verify_journeys.py
+python scripts/verify_journeys.py      # 38 browser journeys, incl. the staff desk workflow
+python scripts/verify_links.py         # every route, link, asset and form action
+python scripts/audit_accessibility.py  # per-route accessibility, markup balance, JSON-LD
+python scripts/template_syntax_report.py  # Jinja-in-HTML report, fails on unbalanced markup
+python scripts/stress_api.py           # concurrent writes, malformed payloads, throttling
 ```
+
+CI runs all of the above on every push: `pytest`, Ruff, the crawl, the accessibility sweep, the template
+report, the stress run, the browser journeys and a console-error screenshot pass.
+
+## Editor setup
+
+`templates/*.html` are Jinja templates, so an editor that parses them as plain HTML reports every
+`{{ ... }}` inside a tag as an error. `.vscode/settings.json` and `.vscode/extensions.json` are committed
+with the Jinja language association and the validator settings that remove those false errors, and
+`scripts/template_syntax_report.py` + `scripts/audit_accessibility.py` prove the markup itself is sound
+(207 Jinja-in-HTML constructs, 0 unbalanced tags, 31 routes clean). See `docs/EDITOR_SETUP.md`.
 
 ## Documentation
 
@@ -141,6 +160,7 @@ python scripts/verify_journeys.py
 | `docs/ASSET_AUDIT.md` | Media inventory, duplicates, resolution, rights status |
 | `docs/QA_REPORT.md` | Test evidence, defects found and fixed, open items |
 | `docs/IMPLEMENTATION_REPORT.md` | Full change log and deployment readiness |
+| `docs/EDITOR_SETUP.md` | Why VS Code shows errors on Jinja templates and how it is configured |
 | `docs/INTEGRATIONS_PENDING.md` | Every integration that still needs credentials or approval |
 | `docs/BUILD_SCOPE.md`, `docs/CATALOG_PROVENANCE.md`, `docs/GO_LIVE_CHECKLIST.md` | Original scope, provenance and launch gates |
 

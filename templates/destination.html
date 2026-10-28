@@ -21,7 +21,7 @@
   {% for block in country.sections %}
   <article class="story-column" style="--delay:{{ loop.index0 * 70 }}ms">
    <span class="story-column__index">0{{ loop.index }}</span>
-   <h3>{{ block.title }}</h3>
+   <h2 class="fact__title">{{ block.title }}</h2>
    <p>{{ block.copy }}</p>
    <a class="underlined-link" href="{{ block.route }}">View options <span aria-hidden="true">↗</span></a>
   </article>

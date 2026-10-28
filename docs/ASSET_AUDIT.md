@@ -5,8 +5,8 @@ Generated 2026-10-28 by `scripts/asset_audit.py`.
 ## Rights status (read first)
 
 - Files under `public/images/**` are designed category previews except the venue records that follow
-  the original DALC repository path convention.
-- `public/CATALOG_ASSET_INDEX.json` marks designed previews with `original_dalc_photo: false`.
+  the source archive path convention.
+- `public/CATALOG_ASSET_INDEX.json` marks designed previews with `original_source_photo: false`.
 - **No image right is asserted by this audit.** Reuse permission for venue photography must be
   confirmed with each venue or photographer before a public commercial launch.
 - Duplicate artwork is reported below so identical placeholders are never presented as supplier
@@ -132,4 +132,4 @@ Generated 2026-10-28 by `scripts/asset_audit.py`.
 - `events`: event photography - partly covered (8 unique local file(s)).
 
 `TPO_ASSET_MODE=local` (default) serves `public/images` at `/media`.
-`TPO_ASSET_MODE=remote` switches venue imagery back to the DALC GitHub source URLs.
+`TPO_ASSET_MODE=remote` switches venue imagery back to the configured source-archive URLs.

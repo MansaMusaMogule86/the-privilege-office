@@ -18,7 +18,7 @@
   {% for pillar in membership.pillars %}
   <article class="pillar" style="--delay:{{ loop.index0 * 70 }}ms">
    <span class="pillar__index">0{{ loop.index }}</span>
-   <h3>{{ pillar.title }}</h3>
+   <h2 class="pillar__title">{{ pillar.title }}</h2>
    <p>{{ pillar.copy }}</p>
   </article>
   {% endfor %}

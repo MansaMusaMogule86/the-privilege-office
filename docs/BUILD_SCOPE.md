@@ -6,8 +6,8 @@
 
 - New luxury responsive design with supplied Privilege Office branding and custom UI components.
 - SEO-friendly server-rendered routes for home, 18 service collections, filtered catalogue, 1 item route per service, destinations, travel, visa intake, passport atlas, photo inspection, concierge and business.
-- 268 total reference/service entries, including 81 DALC venue records: 34 restaurants, 18 nightclubs, 22 beach clubs, 7 dining-entertainment. All corresponding original DALC GitHub image paths are referenced.
-- Additional selected DALC hotel, car, jet, yacht, desert/water/air, wellness and relocation catalogue references, plus explicitly proposed Sri Lanka and Morocco services.
+- 268 total reference/service entries, including 81 imported venue records: 34 restaurants, 18 nightclubs, 22 beach clubs, 7 dining-entertainment. All corresponding original source archive GitHub image paths are referenced.
+- Additional selected imported hotel, car, jet, yacht, desert/water/air, wellness and relocation catalogue references, plus explicitly proposed Sri Lanka and Morocco services.
 - Working catalogue search, filters, mobile navigation, service detail CTAs, contextual enquiry forms, flight and jet charter enquiry planners.
 - Real POST /api/enquiries with request validation, rate limiting, honeypot field, SQLite persistence, customer reference and honest request status.
 - Private operator dashboard with secret-based sign in and enquiry status changes when owner configures the secrets.
@@ -25,7 +25,7 @@
 - **No verified Sri Lanka/Morocco supplier agreements**. Candidate listings are proposal ideas.
 - **No production client authentication, CRM synchronization, reservations, payment reconciliation, or multilingual translated UI**.
 - **No tested external CDN image load in restricted runtime**. Images are source GitHub URLs; optionally download them using script when permitted.
-- **No third-party image ownership assertion**. Source DALC repo includes venue photographs that may belong to venues/photographers. Get reuse permissions for live launch.
+- **No third-party image ownership assertion**. The private source archive includes venue photographs that may belong to venues or photographers. Get reuse permissions for live launch.
 - **No cross-border data residency or GDPR/PDPL claims**. Review and configure actual infrastructure before processing sensitive documents.
 
 ## MAZE decision

@@ -1,20 +1,25 @@
-"""Import the structured DALC catalogue datasets used to enrich the service catalogue.
+﻿"""Import the structured reference datasets used to enrich the service catalogue.
 
-Fetches the machine-readable datasets behind the source catalogue (hotels, yachts,
-activities, car sections, aircraft, free zones, venues) into `public/dalc/` together
-with a provenance manifest. Nothing here asserts a supplier relationship: values are
-recorded as source-catalogue reference data that still requires supplier confirmation.
+Fetches the machine-readable datasets behind the imported source catalogue (hotels, yachts,
+activities, car sections, aircraft, free zones, venues) into `public/datasets/` together with a
+provenance manifest. Nothing here asserts a supplier relationship: values are recorded as reference
+data that still requires supplier confirmation.
+
+The archive itself is never hard-coded: it is private source material, so the operator supplies it
+once as `--repo owner/repo` or as `TPO_SOURCE_ARCHIVE`. The manifest records per-dataset sizes and
+hashes so an import stays verifiable afterwards.
 
 Usage:
-    python scripts/import_dalc_data.py                 # fetch every dataset
-    python scripts/import_dalc_data.py --list          # show configured sources
-    python scripts/import_dalc_data.py --only hotels,yachts
+    python scripts/import_reference_data.py --repo owner/repo      # fetch every dataset
+    python scripts/import_reference_data.py --list                 # show configured sources
+    python scripts/import_reference_data.py --only hotels,yachts
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import os
 import re
 import urllib.parse
 import urllib.request
@@ -22,10 +27,29 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEST = ROOT / "public" / "dalc"
-REPO = "mansa-s-projects/DALC_OFFICIAL"
-BRANCH = "master"
-RAW = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/"
+DEST = ROOT / "public" / "datasets"
+ARCHIVE_ENV = "TPO_SOURCE_ARCHIVE"
+BRANCH = os.environ.get("TPO_SOURCE_ARCHIVE_BRANCH", "master").strip() or "master"
+MANIFEST = DEST / "MANIFEST.json"
+
+
+def archive_repo(explicit: str = "") -> str:
+    """Resolve the source archive as `owner/repo`, or explain how to supply it."""
+    candidates = [explicit, os.environ.get(ARCHIVE_ENV, "")]
+    if MANIFEST.exists():
+        try:
+            candidates.append(str(json.loads(MANIFEST.read_text(encoding="utf-8")).get("source_archive", "")))
+        except json.JSONDecodeError:
+            pass
+    for candidate in candidates:
+        value = str(candidate or "").strip().strip("/")
+        if value:
+            return value
+    raise SystemExit(
+        "No source archive configured.\n"
+        f"Set {ARCHIVE_ENV}=owner/repo or pass --repo owner/repo.\n"
+        "See docs/CATALOG_PROVENANCE.md for what is recorded for verification."
+    )
 
 SOURCES: dict[str, str] = {
     "hotels": "src/data/travel/hotels/hotels.json",
@@ -49,8 +73,8 @@ TS_SOURCES: dict[str, str] = {
 }
 
 
-def fetch(path: str) -> bytes:
-    request = urllib.request.Request(RAW + urllib.parse.quote(path), headers=UA)
+def fetch(path: str, raw_base: str) -> bytes:
+    request = urllib.request.Request(raw_base + urllib.parse.quote(path), headers=UA)
     with urllib.request.urlopen(request, timeout=60) as response:
         return response.read(20_000_000)
 
@@ -264,6 +288,7 @@ def ts_literals(source: str) -> dict[str, object]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--only", default="")
+    parser.add_argument("--repo", default="", help="Archive as owner/repo (else TPO_SOURCE_ARCHIVE, else the manifest).")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
@@ -273,10 +298,12 @@ def main() -> int:
             print(f"{name:14s} {path}")
         return 0
 
+    repo = archive_repo(args.repo)
+    raw_base = f"https://raw.githubusercontent.com/{repo}/{BRANCH}/"
     wanted = [n.strip() for n in args.only.split(",") if n.strip()] or list(SOURCES)
     DEST.mkdir(parents=True, exist_ok=True)
     manifest_path = DEST / "MANIFEST.json"
-    manifest: dict = {"repository": REPO, "branch": BRANCH, "datasets": {}}
+    manifest: dict = {"source_archive": repo, "branch": BRANCH, "datasets": {}}
     if manifest_path.exists():
         try:
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -296,7 +323,7 @@ def main() -> int:
             ok += 1
             continue
         try:
-            payload = fetch(path)
+            payload = fetch(path, raw_base)
             data = json.loads(payload.decode("utf-8", "replace"))
         except Exception as exc:
             print(f"[fail] {name}: {type(exc).__name__} {exc}")
@@ -318,7 +345,7 @@ def main() -> int:
         "Reference data copied from the source catalogue for enrichment only. "
         "Prices and availability remain subject to supplier confirmation."
     )
-    ts_ok, ts_failed = import_ts(manifest, force=args.force, only=wanted)
+    ts_ok, ts_failed = import_ts(manifest, force=args.force, only=wanted, raw_base=raw_base)
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"\njson imported={ok} failed={len(failed)} | ts imported={ts_ok} skipped={len(ts_failed)}")
     print(f"manifest={manifest_path}")
@@ -331,7 +358,7 @@ def main() -> int:
     return 0
 
 
-def import_ts(manifest: dict, force: bool, only: list[str]) -> tuple[int, list[str]]:
+def import_ts(manifest: dict, force: bool, only: list[str], raw_base: str) -> tuple[int, list[str]]:
     """Convert the configured TypeScript data modules into cached JSON."""
     imported, skipped = 0, []
     for name, path in TS_SOURCES.items():
@@ -345,7 +372,7 @@ def import_ts(manifest: dict, force: bool, only: list[str]) -> tuple[int, list[s
             imported += 1
             continue
         try:
-            text = fetch(path).decode("utf-8", "replace")
+            text = fetch(path, raw_base).decode("utf-8", "replace")
             text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
             text = re.sub(r"(?m)^\s*//.*$", "", text)
             # Normalise unescaped apostrophes inside single-quoted strings ("Dubai's finest").

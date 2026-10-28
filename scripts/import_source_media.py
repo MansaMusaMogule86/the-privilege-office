@@ -1,26 +1,29 @@
-"""Import permitted original DALC photography into the local media library.
+"""Import permitted source photography into the local media library.
 
-The referenced-but-missing importer promised by public/README.md. It copies only the
-paths listed in public/SOURCE_DALC_MANIFEST.json (refreshed on demand from the GitHub
-tree) into `public/images/source/<original path>` so that the resolver can prefer real
-venue photography over the designed placeholder plates.
+Copies only the paths listed in public/SOURCE_MEDIA_MANIFEST.json (refreshed on demand from the
+archive's GitHub tree) into `public/images/source/<original path>`, so the resolver can prefer real
+venue photography over the designed brand plates.
+
+The archive itself is never hard-coded: it is private source material, so the operator supplies it
+once as `--repo owner/repo` or as `TPO_SOURCE_ARCHIVE`. The manifest records only what is needed to
+verify an import afterwards (paths, sizes, hashes, dates).
 
 Usage:
-    python scripts/import_dalc_public.py --refresh-manifest      # rewrite the manifest from GitHub
-    python scripts/import_dalc_public.py --list                  # show what is available
-    python scripts/import_dalc_public.py --github                # download everything listed
-    python scripts/import_dalc_public.py --github --only restaurants/Nobu --force
-    python scripts/import_dalc_public.py --source C:/path/to/DALC_OFFICIAL
-    python scripts/import_dalc_public.py --github --dry-run
+    python scripts/import_source_media.py --list                  # show what is available
+    python scripts/import_source_media.py --github                # download everything listed
+    python scripts/import_source_media.py --github --only restaurants/Nobu --force
+    python scripts/import_source_media.py --source C:/path/to/archive   # local checkout
+    python scripts/import_source_media.py --refresh-manifest --repo owner/repo
 
-Reuse rights for source photography are NOT established by this script. Confirm rights
-with each venue or photographer before commercial publication.
+Reuse rights for source photography are NOT established by this script. Confirm rights with each
+venue or photographer before commercial publication.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import sys
 import urllib.error
@@ -30,31 +33,54 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
-MANIFEST = PUBLIC / "SOURCE_DALC_MANIFEST.json"
+MANIFEST = PUBLIC / "SOURCE_MEDIA_MANIFEST.json"
 DEST = PUBLIC / "images" / "source"
 REPORT = DEST / "IMPORT_REPORT.json"
-REPO = "mansa-s-projects/DALC_OFFICIAL"
-BRANCH = "master"
-RAW = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/public/images"
-TREE_API = f"https://api.github.com/repos/{REPO}/git/trees/{BRANCH}?recursive=1"
+BRANCH = os.environ.get("TPO_SOURCE_ARCHIVE_BRANCH", "master").strip() or "master"
+ARCHIVE_ENV = "TPO_SOURCE_ARCHIVE"
 UA = {"User-Agent": "ThePrivilegeOfficeAssetImporter/2.0"}
 MIN_BYTES = 4096
 MAX_BYTES = 14_000_000
 ALLOWED = {".jpg", ".jpeg", ".png", ".webp"}
 
 
+def archive_repo(explicit: str = "") -> str:
+    """Resolve the source archive as `owner/repo`.
+
+    No third-party repository is hard-coded: the archive is private source material, so the operator
+    supplies it once — as `--repo owner/repo`, as `TPO_SOURCE_ARCHIVE`, or in the manifest written by
+    an earlier run — and this script records file hashes so the import stays verifiable.
+    """
+    candidates = [explicit, os.environ.get(ARCHIVE_ENV, "")]
+    if MANIFEST.exists():
+        try:
+            candidates.append(str(json.loads(MANIFEST.read_text(encoding="utf-8")).get("source_archive", "")))
+        except json.JSONDecodeError:
+            pass
+    for candidate in candidates:
+        value = str(candidate or "").strip().strip("/")
+        if value:
+            return value
+    raise SystemExit(
+        "No source archive configured.\n"
+        f"Set {ARCHIVE_ENV}=owner/repo (the archive you hold rights to) or pass --repo owner/repo.\n"
+        "See docs/CATALOG_PROVENANCE.md for what is recorded for verification."
+    )
+
+
 def read_manifest() -> dict:
     if not MANIFEST.exists():
-        return {"repository": REPO, "branch": BRANCH, "paths": []}
+        return {"paths": []}
     try:
         return json.loads(MANIFEST.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         raise SystemExit(f"Manifest is not valid JSON: {exc}") from exc
 
 
-def refresh_manifest(write: bool = True) -> list[str]:
+def refresh_manifest(repo: str, write: bool = True) -> list[str]:
     """Read the GitHub tree and keep only image paths under public/images."""
-    request = urllib.request.Request(TREE_API, headers=UA)
+    tree_api = f"https://api.github.com/repos/{repo}/git/trees/{BRANCH}?recursive=1"
+    request = urllib.request.Request(tree_api, headers=UA)
     with urllib.request.urlopen(request, timeout=45) as response:
         tree = json.load(response).get("tree", [])
     paths = [
@@ -67,7 +93,7 @@ def refresh_manifest(write: bool = True) -> list[str]:
     paths.sort()
     if write:
         data = read_manifest()
-        data.update({"repository": REPO, "branch": BRANCH, "paths": paths,
+        data.update({"source_archive": repo, "branch": BRANCH, "paths": paths,
                      "refreshed_at": datetime.now(UTC).isoformat(timespec="seconds")})
         MANIFEST.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     return paths
@@ -93,8 +119,8 @@ def copy_local(source_root: Path, relative: str, target: Path) -> bool:
     return True
 
 
-def download(relative: str, target: Path) -> bool:
-    request = urllib.request.Request(f"{RAW}/{relative}", headers=UA)
+def download(relative: str, target: Path, raw_base: str) -> bool:
+    request = urllib.request.Request(f"{raw_base}/{relative}", headers=UA)
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             payload = response.read(MAX_BYTES)
@@ -114,8 +140,9 @@ def download(relative: str, target: Path) -> bool:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--github", action="store_true", help="Download listed paths from the DALC GitHub branch.")
-    parser.add_argument("--source", default="", help="Copy from a local DALC_OFFICIAL checkout instead.")
+    parser.add_argument("--github", action="store_true", help="Download listed paths from the configured source archive.")
+    parser.add_argument("--repo", default="", help="Archive as owner/repo (else TPO_SOURCE_ARCHIVE, else the manifest).")
+    parser.add_argument("--source", default="", help="Copy from a local archive checkout instead.")
     parser.add_argument("--only", default="", help="Comma separated path prefixes, e.g. restaurants/Nobu,hotels.")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--force", action="store_true", help="Re-import files that already exist.")
@@ -125,8 +152,11 @@ def main() -> int:
     parser.add_argument("--dest", default=str(DEST))
     args = parser.parse_args()
 
+    repo = archive_repo(args.repo)
+    raw_base = f"https://raw.githubusercontent.com/{repo}/{BRANCH}/public/images"
+
     if args.refresh_manifest:
-        paths = refresh_manifest(write=True)
+        paths = refresh_manifest(repo, write=True)
         print(f"manifest refreshed: {len(paths)} image paths -> {MANIFEST}")
         if not (args.github or args.source or args.list):
             return 0
@@ -172,7 +202,7 @@ def main() -> int:
         if target.exists() and not args.force:
             skipped += 1
             continue
-        ok = copy_local(source_root, relative, target) if source_root else download(relative, target)
+        ok = copy_local(source_root, relative, target) if source_root else download(relative, target, raw_base)
         if ok:
             imported += 1
             size = target.stat().st_size
@@ -195,7 +225,7 @@ def main() -> int:
             merged[row["path"]] = row
         REPORT.parent.mkdir(parents=True, exist_ok=True)
         REPORT.write_text(json.dumps({
-            "repository": REPO, "branch": BRANCH,
+            "source_archive": repo, "branch": BRANCH,
             "imported_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "rights": "Unverified: confirm reuse permission with each venue or photographer before publication.",
             "files": sorted(merged.values(), key=lambda r: r["path"]),

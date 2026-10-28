@@ -18,6 +18,7 @@
 
 <section class="page-wrap section">
  {% if items %}
+ <h2 class="sr-only">Search results</h2>
  <div class="card-grid card-grid--3">
   {% for item in items %}{{ item_card(item, loop.index0) }}{% endfor %}
  </div>

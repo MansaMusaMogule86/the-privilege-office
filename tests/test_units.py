@@ -11,7 +11,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 os.environ.setdefault("TPO_DB_PATH", str(Path(tempfile.gettempdir()) / "tpo_unit_tests.sqlite3"))
 
-from app import catalog, concierge, dalc, media, security, store  # noqa: E402
+from app import catalog, concierge, media, reference_data, security, store  # noqa: E402
 from app.taxonomy import CATEGORIES, CATEGORY_LABELS, FILTER_FIELDS  # noqa: E402
 
 
@@ -81,7 +81,7 @@ def test_enrichment_from_imported_datasets():
     assert catalog.BY_ID["yachts-azimut-63"].spec("Guest capacity")
     car = catalog.BY_ID["cars-nissan-sunny"]
     assert car.spec("Seats") and car.price_from
-    summary = dalc.summary()
+    summary = reference_data.summary()
     assert summary["hotels"] >= 20 and summary["aircraft"] >= 8
 
 
