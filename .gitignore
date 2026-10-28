@@ -6,3 +6,10 @@ __pycache__/
 .DS_Store
 data/*.sqlite3*
 static/media/
+
+# Local run artefacts
+*.log
+.server.pid
+docs/screenshots/
+.env
+

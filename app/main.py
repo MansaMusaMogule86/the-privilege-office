@@ -31,7 +31,9 @@ DB=Path(os.environ.get('TPO_DB_PATH',ROOT/'data'/'privilege.sqlite3'))
 DB.parent.mkdir(parents=True,exist_ok=True)
 app=FastAPI(title='The Privilege Office',version='1.0.0',docs_url=None,redoc_url=None)
 app.mount('/static', StaticFiles(directory=ROOT/'static'),name='static')
-views=Jinja2Templates(directory=ROOT/'templates',autoescape=True)
+# Starlette's Jinja2Templates enables autoescaping by default; passing `autoescape`
+# explicitly is rejected by current Starlette releases and broke test collection.
+views=Jinja2Templates(directory=ROOT/'templates')
 
 NAV=[('Destinations','/destinations'),('Experiences','/explore?category=desert'),('Dining & Nightlife','/explore?category=restaurants'),('Travel','/travel'),('Visas & Passports','/visas'),('Business','/explore?category=business')]
 COUNTRIES=[{'slug':'dubai','name':'Dubai','region':'United Arab Emirates','caption':'Where exceptional experiences begin.','image':'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1400&q=85','status':'Active enquiries'},

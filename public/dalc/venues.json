@@ -1,0 +1,395 @@
+{
+ "VENUE_COORDINATES": {
+  "bagatelle": {
+   "lat": 25.2115,
+   "lng": 55.2744
+  },
+  "verde": {
+   "lat": 25.2108,
+   "lng": 55.2746
+  },
+  "coucou": {
+   "lat": 25.1412,
+   "lng": 55.1854
+  },
+  "amazonico": {
+   "lat": 25.217,
+   "lng": 55.2795
+  },
+  "il-gattopardo": {
+   "lat": 25.2168,
+   "lng": 55.2793
+  },
+  "bar-de-pres": {
+   "lat": 25.2165,
+   "lng": 55.2791
+  },
+  "1920": {
+   "lat": 25.2172,
+   "lng": 55.2798
+  },
+  "nahate": {
+   "lat": 25.2163,
+   "lng": 55.2789
+  },
+  "nobu": {
+   "lat": 25.131,
+   "lng": 55.1185
+  },
+  "ling-ling": {
+   "lat": 25.1322,
+   "lng": 55.121
+  },
+  "la-mar": {
+   "lat": 25.132,
+   "lng": 55.1208
+  },
+  "hakkasan": {
+   "lat": 25.1308,
+   "lng": 55.1183
+  },
+  "mambaella": {
+   "lat": 25.2085,
+   "lng": 55.2755
+  },
+  "woohoo": {
+   "lat": 25.2087,
+   "lng": 55.2757
+  },
+  "ram-and-roll": {
+   "lat": 25.2089,
+   "lng": 55.2759
+  },
+  "tang": {
+   "lat": 25.1943,
+   "lng": 55.2778
+  },
+  "nazcaa": {
+   "lat": 25.1945,
+   "lng": 55.278
+  },
+  "krasota": {
+   "lat": 25.1947,
+   "lng": 55.2782
+  },
+  "salvaje": {
+   "lat": 25.1949,
+   "lng": 55.2784
+  },
+  "villa-coconut": {
+   "lat": 25.216,
+   "lng": 55.2786
+  },
+  "shanghai-me": {
+   "lat": 25.2158,
+   "lng": 55.2784
+  },
+  "gal": {
+   "lat": 25.1951,
+   "lng": 55.2786
+  },
+  "urla": {
+   "lat": 25.1953,
+   "lng": 55.2788
+  },
+  "coya": {
+   "lat": 25.2106,
+   "lng": 55.2744
+  },
+  "amelia": {
+   "lat": 25.1955,
+   "lng": 55.279
+  },
+  "ce-la-vi": {
+   "lat": 25.1957,
+   "lng": 55.2792
+  },
+  "sushi-samba": {
+   "lat": 25.141,
+   "lng": 55.1852
+  },
+  "la-nina": {
+   "lat": 25.2162,
+   "lng": 55.2788
+  },
+  "opa": {
+   "lat": 25.2113,
+   "lng": 55.2742
+  },
+  "clap": {
+   "lat": 25.2155,
+   "lng": 55.2782
+  },
+  "sexy-fish": {
+   "lat": 25.2153,
+   "lng": 55.278
+  },
+  "nammos": {
+   "lat": 25.2104,
+   "lng": 55.2742
+  },
+  "jumeirah": {
+   "lat": 25.2048,
+   "lng": 55.2708
+  },
+  "tattu": {
+   "lat": 25.077,
+   "lng": 55.1334
+  },
+  "verde-beach": {
+   "lat": 25.142,
+   "lng": 55.186
+  },
+  "african-queen": {
+   "lat": 25.2145,
+   "lng": 55.2765
+  },
+  "sakhalin": {
+   "lat": 25.2147,
+   "lng": 55.2767
+  },
+  "gigi-beach": {
+   "lat": 25.2149,
+   "lng": 55.2769
+  },
+  "baoli-beach": {
+   "lat": 25.2151,
+   "lng": 55.2771
+  },
+  "ina-beach": {
+   "lat": 25.2153,
+   "lng": 55.2773
+  },
+  "maison-revka": {
+   "lat": 25.196,
+   "lng": 55.264
+  },
+  "nikki-beach": {
+   "lat": 25.2315,
+   "lng": 55.261
+  },
+  "nobu-beach": {
+   "lat": 25.1325,
+   "lng": 55.1215
+  },
+  "casablanca-beach": {
+   "lat": 25.1315,
+   "lng": 55.119
+  },
+  "drift-beach": {
+   "lat": 25.0775,
+   "lng": 55.134
+  },
+  "playa": {
+   "lat": 25.1405,
+   "lng": 55.1845
+  },
+  "terra-solis": {
+   "lat": 24.8073,
+   "lng": 55.1122
+  },
+  "surf-beach": {
+   "lat": 25.14,
+   "lng": 55.184
+  },
+  "gitano": {
+   "lat": 25.2143,
+   "lng": 55.2763
+  },
+  "bch-club": {
+   "lat": 25.1395,
+   "lng": 55.1835
+  },
+  "kyma": {
+   "lat": 25.1415,
+   "lng": 55.1857
+  },
+  "casa-amor": {
+   "lat": 25.211,
+   "lng": 55.273
+  },
+  "ninive-beach": {
+   "lat": 25.2155,
+   "lng": 55.2775
+  },
+  "maison-de-la-plage": {
+   "lat": 25.1425,
+   "lng": 55.1865
+  },
+  "lucky-fish": {
+   "lat": 25.1398,
+   "lng": 55.1838
+  },
+  "gallery-740": {
+   "lat": 25.1402,
+   "lng": 55.1842
+  },
+  "o-beach": {
+   "lat": 25.0765,
+   "lng": 55.1325
+  },
+  "zetta-pool": {
+   "lat": 25.0755,
+   "lng": 55.1315
+  },
+  "iris": {
+   "lat": 25.151,
+   "lng": 55.3005
+  },
+  "epik": {
+   "lat": 25.1515,
+   "lng": 55.301
+  },
+  "nyx": {
+   "lat": 25.2175,
+   "lng": 55.28
+  },
+  "ly-la": {
+   "lat": 25.2178,
+   "lng": 55.2803
+  },
+  "paraiso-rooftop": {
+   "lat": 25.2168,
+   "lng": 55.2793
+  },
+  "blume-lounge": {
+   "lat": 25.194,
+   "lng": 55.2775
+  },
+  "shanghai-me-nc": {
+   "lat": 25.2158,
+   "lng": 55.2784
+  },
+  "rasputine": {
+   "lat": 25.216,
+   "lng": 55.2786
+  },
+  "avenue": {
+   "lat": 25.208,
+   "lng": 55.276
+  },
+  "ora": {
+   "lat": 25.1865,
+   "lng": 55.2645
+  },
+  "secret-room": {
+   "lat": 25.1942,
+   "lng": 55.2777
+  },
+  "socialista": {
+   "lat": 25.2172,
+   "lng": 55.2797
+  },
+  "soho-garden": {
+   "lat": 25.1518,
+   "lng": 55.3013
+  },
+  "code": {
+   "lat": 25.152,
+   "lng": 55.3015
+  },
+  "babylon-nc": {
+   "lat": 25.2164,
+   "lng": 55.2789
+  },
+  "litt": {
+   "lat": 25.1958,
+   "lng": 55.2788
+  },
+  "ongaku": {
+   "lat": 25.215,
+   "lng": 55.2775
+  },
+  "adaline": {
+   "lat": 25.2174,
+   "lng": 55.2799
+  },
+  "aretha": {
+   "lat": 25.1418,
+   "lng": 55.186
+  },
+  "dream": {
+   "lat": 25.0772,
+   "lng": 55.1332
+  },
+  "gatsby": {
+   "lat": 25.1408,
+   "lng": 55.185
+  },
+  "theater": {
+   "lat": 25.2116,
+   "lng": 55.2745
+  },
+  "billionaire": {
+   "lat": 25.1944,
+   "lng": 55.2776
+  },
+  "babylon-de": {
+   "lat": 25.2166,
+   "lng": 55.2791
+  }
+ },
+ "LOCATIONS": [
+  "All Areas",
+  "DIFC",
+  "Downtown",
+  "Palm Jumeirah",
+  "JBR",
+  "Jumeirah",
+  "Meydan",
+  "Kempinski Hotel",
+  "Atlantis",
+  "Bluewaters",
+  "J1"
+ ],
+ "PRICE_FILTERS": [
+  "All",
+  "$",
+  "$$",
+  "$$$",
+  "$$$$"
+ ],
+ "VIBE_FILTERS": [
+  {
+   "id": "all",
+   "label": "All Vibes"
+  },
+  {
+   "id": "fine-dining",
+   "label": "Fine Dining"
+  },
+  {
+   "id": "party",
+   "label": "Party Scene"
+  },
+  {
+   "id": "lively",
+   "label": "Lively"
+  },
+  {
+   "id": "chic",
+   "label": "Chic & Trendy"
+  },
+  {
+   "id": "beachfront",
+   "label": "Beachfront"
+  },
+  {
+   "id": "skyline",
+   "label": "Skyline Views"
+  },
+  {
+   "id": "immersive",
+   "label": "Immersive"
+  },
+  {
+   "id": "exclusive",
+   "label": "Exclusive"
+  }
+ ],
+ "VENUE_CATEGORIES": [
+  "French",
+  "Fine Dining",
+  "Party"
+ ]
+}

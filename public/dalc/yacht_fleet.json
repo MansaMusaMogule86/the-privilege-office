@@ -1,0 +1,21 @@
+{
+ "YACHT_CATEGORIES": {
+  "id": "under-1000",
+  "label": "Under 1,000",
+  "min": 0,
+  "max": 999
+ },
+ "PRICE_RANGES": {
+  "id": "under-1000",
+  "label": "Under 1,000",
+  "min": 0,
+  "max": 999
+ },
+ "CAPACITY_OPTIONS": [
+  "All",
+  "1\u201315",
+  "16\u201330",
+  "31\u201350",
+  "50+"
+ ]
+}

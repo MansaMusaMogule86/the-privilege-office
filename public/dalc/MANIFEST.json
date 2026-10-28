@@ -1,0 +1,105 @@
+{
+  "repository": "mansa-s-projects/DALC_OFFICIAL",
+  "branch": "master",
+  "datasets": {
+    "hotels": {
+      "source_path": "src/data/travel/hotels/hotels.json",
+      "bytes": 17974,
+      "sha256": "6806925140f9b927",
+      "top_level_entries": 26,
+      "fetched_at": "2026-10-28T16:02:51+00:00"
+    },
+    "yachts": {
+      "source_path": "src/data/yachts/yachts.json",
+      "bytes": 3955,
+      "sha256": "0846e8bf63462865",
+      "top_level_entries": 4,
+      "fetched_at": "2026-10-28T16:02:51+00:00"
+    },
+    "aircraft": {
+      "source_path": "src/data/travel/jets/aircraft.json",
+      "bytes": 6159,
+      "sha256": "af622fc03431a1ba",
+      "top_level_entries": 10,
+      "fetched_at": "2026-10-28T16:02:51+00:00"
+    },
+    "activities": {
+      "source_path": "src/data/experiences/activities_data.json",
+      "bytes": 8033,
+      "sha256": "47e06d912c535013",
+      "top_level_entries": 10,
+      "fetched_at": "2026-10-28T16:02:51+00:00"
+    },
+    "car_sections": {
+      "source_path": "src/data/transport/car_sections.json",
+      "bytes": 13476,
+      "sha256": "a7680a83a1714651",
+      "top_level_entries": 6,
+      "fetched_at": "2026-10-28T16:02:51+00:00"
+    },
+    "freezones": {
+      "source_path": "src/data/business/freezones.json",
+      "bytes": 18740,
+      "sha256": "be20668cc624e329",
+      "top_level_entries": 4,
+      "fetched_at": "2026-10-28T16:02:51+00:00"
+    },
+    "airports": {
+      "source_path": "src/data/travel/flights/airports.json",
+      "bytes": 14347,
+      "sha256": "6a9ebfd218e15089",
+      "top_level_entries": 99,
+      "fetched_at": "2026-10-28T16:02:53+00:00"
+    },
+    "venues": {
+      "source_path": "src/data/venues/venuesData.ts",
+      "kind": "typescript-converted",
+      "exports": [
+        "LOCATIONS",
+        "PRICE_FILTERS",
+        "VENUE_CATEGORIES",
+        "VENUE_COORDINATES",
+        "VIBE_FILTERS"
+      ],
+      "fetched_at": "2026-10-28T16:05:56+00:00"
+    },
+    "car_fleet": {
+      "source_path": "src/data/transport/carsData.ts",
+      "kind": "typescript-converted",
+      "exports": [
+        "CAR_CATEGORIES",
+        "FUEL_TYPES",
+        "PRICE_RANGES",
+        "WHATSAPP_NUMBER"
+      ],
+      "fetched_at": "2026-10-28T16:05:15+00:00"
+    },
+    "chauffeur_fleet": {
+      "source_path": "src/data/transport/chauffeurFleet.ts",
+      "kind": "typescript-converted",
+      "exports": [
+        "chauffeurFleet"
+      ],
+      "fetched_at": "2026-10-28T16:05:15+00:00"
+    },
+    "yacht_fleet": {
+      "source_path": "src/data/yachts/yachtsData.ts",
+      "kind": "typescript-converted",
+      "exports": [
+        "CAPACITY_OPTIONS",
+        "PRICE_RANGES",
+        "YACHT_CATEGORIES"
+      ],
+      "fetched_at": "2026-10-28T16:05:15+00:00"
+    },
+    "jet_fleet": {
+      "source_path": "src/data/jets/jetFleet.ts",
+      "kind": "typescript-converted",
+      "exports": [
+        "jetFleet"
+      ],
+      "fetched_at": "2026-10-28T16:05:15+00:00"
+    }
+  },
+  "note": "Reference data copied from the source catalogue for enrichment only. Prices and availability remain subject to supplier confirmation."
+}

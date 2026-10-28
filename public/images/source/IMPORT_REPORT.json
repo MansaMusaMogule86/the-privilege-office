@@ -1,0 +1,1353 @@
+{
+  "repository": "mansa-s-projects/DALC_OFFICIAL",
+  "branch": "master",
+  "imported_at": "2026-10-28T16:02:36+00:00",
+  "rights": "Unverified: confirm reuse permission with each venue or photographer before publication.",
+  "files": [
+    {
+      "path": "beach_clubs/African_Queen/image1.jpg",
+      "bytes": 704171,
+      "sha256": "3eae3d64bb77f026"
+    },
+    {
+      "path": "beach_clubs/African_Queen/image2.jpg",
+      "bytes": 816673,
+      "sha256": "9470731bf8687d3a"
+    },
+    {
+      "path": "beach_clubs/African_Queen/menu.jpg",
+      "bytes": 137138,
+      "sha256": "1be270042a065466"
+    },
+    {
+      "path": "beach_clubs/BCH/image1.jpg",
+      "bytes": 727826,
+      "sha256": "e7e0acfffdda0262"
+    },
+    {
+      "path": "beach_clubs/BCH/image2.jpg",
+      "bytes": 627424,
+      "sha256": "b27997ccee1c1f67"
+    },
+    {
+      "path": "beach_clubs/Baoli/image1.jpg",
+      "bytes": 961070,
+      "sha256": "1dcf22f48fe20d08"
+    },
+    {
+      "path": "beach_clubs/Baoli/image2.jpg",
+      "bytes": 251681,
+      "sha256": "1e9fb380b632d4f8"
+    },
+    {
+      "path": "beach_clubs/Baoli/menu.jpg",
+      "bytes": 103012,
+      "sha256": "06ac20b693f25551"
+    },
+    {
+      "path": "beach_clubs/CasaBlanca_Beach/image1.jpg",
+      "bytes": 161041,
+      "sha256": "2a8060fe1580221c"
+    },
+    {
+      "path": "beach_clubs/CasaBlanca_Beach/image2.jpg",
+      "bytes": 567375,
+      "sha256": "7cffc438bbcc6947"
+    },
+    {
+      "path": "beach_clubs/CasaBlanca_Beach/menu.jpg",
+      "bytes": 55040,
+      "sha256": "55beabc0c2e36054"
+    },
+    {
+      "path": "beach_clubs/Casa_Amor/image1.jpg",
+      "bytes": 820373,
+      "sha256": "3ff97c80623f40f9"
+    },
+    {
+      "path": "beach_clubs/Casa_Amor/image2.jpg",
+      "bytes": 169950,
+      "sha256": "9f17e1e9a805c831"
+    },
+    {
+      "path": "beach_clubs/Casa_Amor/menu.jpg",
+      "bytes": 48743,
+      "sha256": "c3069aa46f307bfa"
+    },
+    {
+      "path": "beach_clubs/Drift_Beach/image1.jpg",
+      "bytes": 195327,
+      "sha256": "612249245b4b1125"
+    },
+    {
+      "path": "beach_clubs/Drift_Beach/image2.jpg",
+      "bytes": 310676,
+      "sha256": "4229cf143f369fd3"
+    },
+    {
+      "path": "beach_clubs/Drift_Beach/menu.jpg",
+      "bytes": 24205,
+      "sha256": "01d544b043cbddbe"
+    },
+    {
+      "path": "beach_clubs/Gallery_7_40/image1.jpg",
+      "bytes": 637329,
+      "sha256": "c06de08f6056c600"
+    },
+    {
+      "path": "beach_clubs/Gigi/image1.jpg",
+      "bytes": 721376,
+      "sha256": "a5824757f8312f52"
+    },
+    {
+      "path": "beach_clubs/Gigi/image2.jpg",
+      "bytes": 1429134,
+      "sha256": "7bebac699628f502"
+    },
+    {
+      "path": "beach_clubs/Gigi/menu.jpg",
+      "bytes": 39888,
+      "sha256": "8ea529365788822a"
+    },
+    {
+      "path": "beach_clubs/Gitano/image1.jpg",
+      "bytes": 171986,
+      "sha256": "8aad349762afa222"
+    },
+    {
+      "path": "beach_clubs/Gitano/image2.jpg",
+      "bytes": 543988,
+      "sha256": "b46bf50e16e0a7a2"
+    },
+    {
+      "path": "beach_clubs/Gitano/menu.jpg",
+      "bytes": 199887,
+      "sha256": "4d0265a9123d74af"
+    },
+    {
+      "path": "beach_clubs/Ina/image1.jpg",
+      "bytes": 1112406,
+      "sha256": "ceff2c488cdfffdc"
+    },
+    {
+      "path": "beach_clubs/Ina/image2.jpg",
+      "bytes": 883379,
+      "sha256": "43f62a79e2123334"
+    },
+    {
+      "path": "beach_clubs/Ina/menu.jpg",
+      "bytes": 237385,
+      "sha256": "60a3a07a663fe1b7"
+    },
+    {
+      "path": "beach_clubs/Kyma/image1.jpg",
+      "bytes": 1461988,
+      "sha256": "2f455efa8bada6c2"
+    },
+    {
+      "path": "beach_clubs/Kyma/image2.jpg",
+      "bytes": 335540,
+      "sha256": "0c875927a2cbf6a1"
+    },
+    {
+      "path": "beach_clubs/Kyma/menu.jpg",
+      "bytes": 113139,
+      "sha256": "9d4883830cfa38ee"
+    },
+    {
+      "path": "beach_clubs/Lucky_Fish/image1.jpg",
+      "bytes": 174304,
+      "sha256": "597e21acd6f6fa96"
+    },
+    {
+      "path": "beach_clubs/Lucky_Fish/image2.jpg",
+      "bytes": 318171,
+      "sha256": "1bab23bc7b457b0e"
+    },
+    {
+      "path": "beach_clubs/Lucky_Fish/menu.jpg",
+      "bytes": 208818,
+      "sha256": "bf089239833fc392"
+    },
+    {
+      "path": "beach_clubs/Maison_De_La_Plage/image1.jpg",
+      "bytes": 564042,
+      "sha256": "526d52954b08c488"
+    },
+    {
+      "path": "beach_clubs/Maison_De_La_Plage/image2.jpg",
+      "bytes": 367800,
+      "sha256": "a18932aab3d7af7d"
+    },
+    {
+      "path": "beach_clubs/Maison_De_La_Plage/menu.jpg",
+      "bytes": 43397,
+      "sha256": "d1e5bd4cdfb0123a"
+    },
+    {
+      "path": "beach_clubs/Maison_Revka/image1.jpg",
+      "bytes": 586599,
+      "sha256": "5d1f5f7c768866b6"
+    },
+    {
+      "path": "beach_clubs/Maison_Revka/image2.jpg",
+      "bytes": 781016,
+      "sha256": "cd17b4b5faf29d3d"
+    },
+    {
+      "path": "beach_clubs/Maison_Revka/menu.jpg",
+      "bytes": 586599,
+      "sha256": "5d1f5f7c768866b6"
+    },
+    {
+      "path": "beach_clubs/Nikki_Beach/image1.jpg",
+      "bytes": 637304,
+      "sha256": "3a3015645a0cf27e"
+    },
+    {
+      "path": "beach_clubs/Nikki_Beach/image2.jpg",
+      "bytes": 412650,
+      "sha256": "9b541581d8f3ff7e"
+    },
+    {
+      "path": "beach_clubs/Nikki_Beach/menu.jpg",
+      "bytes": 5542,
+      "sha256": "c44484ed2633f176"
+    },
+    {
+      "path": "beach_clubs/Ninive_Beach/image1.jpg",
+      "bytes": 100108,
+      "sha256": "d1ab598004d51286"
+    },
+    {
+      "path": "beach_clubs/Ninive_Beach/image2.jpg",
+      "bytes": 234090,
+      "sha256": "52710a8d24fa3ade"
+    },
+    {
+      "path": "beach_clubs/Ninive_Beach/menu.jpg",
+      "bytes": 23599,
+      "sha256": "34765d2a65fb1abf"
+    },
+    {
+      "path": "beach_clubs/Nobu_by_the_beach/image1.jpg",
+      "bytes": 784548,
+      "sha256": "150f5524c9e3ad9f"
+    },
+    {
+      "path": "beach_clubs/Nobu_by_the_beach/image2.jpg",
+      "bytes": 1962595,
+      "sha256": "b57a963b4b5c7ec2"
+    },
+    {
+      "path": "beach_clubs/Nobu_by_the_beach/menu.jpg",
+      "bytes": 28563,
+      "sha256": "60633034ac03a294"
+    },
+    {
+      "path": "beach_clubs/Playa/image1.jpg",
+      "bytes": 924037,
+      "sha256": "ac1e89b65452161c"
+    },
+    {
+      "path": "beach_clubs/Playa/image2.jpg",
+      "bytes": 118992,
+      "sha256": "1980d39ad2f89381"
+    },
+    {
+      "path": "beach_clubs/Playa/menu.jpg",
+      "bytes": 40707,
+      "sha256": "d5996cb567e27e5b"
+    },
+    {
+      "path": "beach_clubs/Sakhalin/image1.jpg",
+      "bytes": 1049552,
+      "sha256": "45ea06cd74f1845b"
+    },
+    {
+      "path": "beach_clubs/Sakhalin/image2.jpg",
+      "bytes": 230486,
+      "sha256": "3304d088deb867d0"
+    },
+    {
+      "path": "beach_clubs/Sakhalin/menu.jpg",
+      "bytes": 22879,
+      "sha256": "f2680a64830d1c8b"
+    },
+    {
+      "path": "beach_clubs/Surf/image1.jpg",
+      "bytes": 269659,
+      "sha256": "c1dae7e605804e74"
+    },
+    {
+      "path": "beach_clubs/Surf/image2.jpg",
+      "bytes": 120903,
+      "sha256": "865df85269ab5ae2"
+    },
+    {
+      "path": "beach_clubs/Surf/menu.jpg",
+      "bytes": 40070,
+      "sha256": "5a72ac94c8148f9d"
+    },
+    {
+      "path": "beach_clubs/Terra_Solis/image1.jpg",
+      "bytes": 239729,
+      "sha256": "60142258530820f3"
+    },
+    {
+      "path": "beach_clubs/Terra_Solis/image2.jpg",
+      "bytes": 73628,
+      "sha256": "7387f4e623d54db1"
+    },
+    {
+      "path": "beach_clubs/Terra_Solis/menu.jpg",
+      "bytes": 187357,
+      "sha256": "0b81cccfff47e23a"
+    },
+    {
+      "path": "beach_clubs/Verde_Beach/image1.jpg",
+      "bytes": 483327,
+      "sha256": "44f1030a39cef094"
+    },
+    {
+      "path": "beach_clubs/Verde_Beach/image2.jpg",
+      "bytes": 523222,
+      "sha256": "905e6d77eb39feb1"
+    },
+    {
+      "path": "desert-adventures/Aristodesert/image1.png",
+      "bytes": 336145,
+      "sha256": "af605758fe8ba1e4"
+    },
+    {
+      "path": "desert-adventures/Aristodesert/image2.png",
+      "bytes": 253522,
+      "sha256": "a0b8f3bbbe44ad4f"
+    },
+    {
+      "path": "desert-adventures/Aristodesert/image3.png",
+      "bytes": 332223,
+      "sha256": "d11dca0233475720"
+    },
+    {
+      "path": "dining_entertainment/Adaline/image1.jpg",
+      "bytes": 285008,
+      "sha256": "d059b76129b06e7a"
+    },
+    {
+      "path": "dining_entertainment/Adaline/image2.jpg",
+      "bytes": 65948,
+      "sha256": "3721d7ed0cd663a0"
+    },
+    {
+      "path": "dining_entertainment/Adaline/menu.jpg",
+      "bytes": 60640,
+      "sha256": "432b58cd1a1978f7"
+    },
+    {
+      "path": "dining_entertainment/Aretha/image1.jpg",
+      "bytes": 886293,
+      "sha256": "b3b390a1d5bda2f7"
+    },
+    {
+      "path": "dining_entertainment/Aretha/image2.jpg",
+      "bytes": 488181,
+      "sha256": "f39dd341ba0d3aad"
+    },
+    {
+      "path": "dining_entertainment/Aretha/menu.jpg",
+      "bytes": 38648,
+      "sha256": "02f153c70026983e"
+    },
+    {
+      "path": "dining_entertainment/Babylon/image1.jpg",
+      "bytes": 33836,
+      "sha256": "27845fe360350407"
+    },
+    {
+      "path": "dining_entertainment/Babylon/menu.jpg",
+      "bytes": 48615,
+      "sha256": "71976ea9239e7148"
+    },
+    {
+      "path": "dining_entertainment/Billionaire/image1.jpg",
+      "bytes": 123776,
+      "sha256": "df75a0e0d159cb00"
+    },
+    {
+      "path": "dining_entertainment/Billionaire/image2.jpg",
+      "bytes": 250483,
+      "sha256": "fdf544c153a79901"
+    },
+    {
+      "path": "dining_entertainment/Billionaire/menu.jpg",
+      "bytes": 17781,
+      "sha256": "e3250556042b0616"
+    },
+    {
+      "path": "dining_entertainment/Dream/image1.jpg",
+      "bytes": 83180,
+      "sha256": "dc7f8d6df6b3a3fa"
+    },
+    {
+      "path": "dining_entertainment/Dream/image2.jpg",
+      "bytes": 343132,
+      "sha256": "f0ce6851f9200781"
+    },
+    {
+      "path": "dining_entertainment/Dream/menu.jpg",
+      "bytes": 69849,
+      "sha256": "e1f02f48a59ad58e"
+    },
+    {
+      "path": "dining_entertainment/Gatsby/image1.jpg",
+      "bytes": 612215,
+      "sha256": "bed22696265d6e85"
+    },
+    {
+      "path": "dining_entertainment/Gatsby/image2.jpg",
+      "bytes": 597421,
+      "sha256": "fe119690b1cf3dee"
+    },
+    {
+      "path": "dining_entertainment/Gatsby/menu.jpg",
+      "bytes": 70040,
+      "sha256": "d683cc0c6799e62a"
+    },
+    {
+      "path": "dining_entertainment/Theater/image1.jpg",
+      "bytes": 83166,
+      "sha256": "52c958bbca55faa9"
+    },
+    {
+      "path": "dining_entertainment/Theater/image2.jpg",
+      "bytes": 269134,
+      "sha256": "b2e6c2fe19e2d64a"
+    },
+    {
+      "path": "dining_entertainment/Theater/menu.jpg",
+      "bytes": 86458,
+      "sha256": "53fa34c976a0acd1"
+    },
+    {
+      "path": "herodubai/hero-dubai-skyline.jpg",
+      "bytes": 306969,
+      "sha256": "8832a38f2ef14375"
+    },
+    {
+      "path": "images/hotels/address-downtown.jpg",
+      "bytes": 541761,
+      "sha256": "13e0d1be4fd4a1d2"
+    },
+    {
+      "path": "images/hotels/aman-venice.jpg",
+      "bytes": 284065,
+      "sha256": "bfb2722cf8567126"
+    },
+    {
+      "path": "images/hotels/armani-hotel-dubai.jpg",
+      "bytes": 1532711,
+      "sha256": "84ca95b6756bb63e"
+    },
+    {
+      "path": "images/hotels/atlantis-the-palm.jpg",
+      "bytes": 284505,
+      "sha256": "b5bd16f58217c4f6"
+    },
+    {
+      "path": "images/hotels/belmond-cipriani-venice.jpg",
+      "bytes": 165031,
+      "sha256": "6e3f993e18e2380d"
+    },
+    {
+      "path": "images/hotels/burj-al-arab.jpg",
+      "bytes": 267778,
+      "sha256": "8e723e4b68c4ab99"
+    },
+    {
+      "path": "images/hotels/bvlgari-resort-dubai.jpg",
+      "bytes": 212004,
+      "sha256": "ba1a9ed5f964914e"
+    },
+    {
+      "path": "images/hotels/capella-singapore.jpg",
+      "bytes": 179385,
+      "sha256": "1defaa59b8771637"
+    },
+    {
+      "path": "images/hotels/four-seasons-difc.jpg",
+      "bytes": 165242,
+      "sha256": "05b8070d7e93e3e9"
+    },
+    {
+      "path": "images/hotels/four-seasons-george-v.jpg",
+      "bytes": 318742,
+      "sha256": "3c766977758672ff"
+    },
+    {
+      "path": "images/hotels/four-seasons-maldives-landaa.jpg",
+      "bytes": 121991,
+      "sha256": "5e6e8c37eda041bc"
+    },
+    {
+      "path": "images/hotels/hotel-de-crillon-paris.jpg",
+      "bytes": 159327,
+      "sha256": "c748da1dc547b2ae"
+    },
+    {
+      "path": "images/hotels/mandarin-oriental-london.jpg",
+      "bytes": 307513,
+      "sha256": "d44ef172a5b418b3"
+    },
+    {
+      "path": "images/hotels/marina-bay-sands.jpg",
+      "bytes": 237075,
+      "sha256": "7eb8a156bd368160"
+    },
+    {
+      "path": "images/hotels/oblu-select-lobigili.jpg",
+      "bytes": 396427,
+      "sha256": "f01801a65bb0e1fd"
+    },
+    {
+      "path": "images/hotels/one-only-royal-mirage.jpg",
+      "bytes": 228795,
+      "sha256": "efe0a26b9ef33b7d"
+    },
+    {
+      "path": "images/hotels/park-hyatt-dubai.jpg",
+      "bytes": 146769,
+      "sha256": "709166dbd746b965"
+    },
+    {
+      "path": "images/hotels/peninsula-hong-kong.jpg",
+      "bytes": 11812514,
+      "sha256": "37590e1e50e8928b"
+    },
+    {
+      "path": "images/hotels/plaza-athenee-paris.jpg",
+      "bytes": 686724,
+      "sha256": "246f9256b054007b"
+    },
+    {
+      "path": "images/hotels/raffles-dubai.jpg",
+      "bytes": 266453,
+      "sha256": "2e9445a4d2365ed8"
+    },
+    {
+      "path": "images/hotels/ritz-carlton-maldives.jpg",
+      "bytes": 188573,
+      "sha256": "d4151c6434d42571"
+    },
+    {
+      "path": "images/hotels/soneva-fushi.jpg",
+      "bytes": 75076,
+      "sha256": "5545731de07fbc42"
+    },
+    {
+      "path": "images/hotels/the-lana-dubai.jpg",
+      "bytes": 477062,
+      "sha256": "7a0c8804c45ceebd"
+    },
+    {
+      "path": "images/hotels/the-ritz-carlton-difc.jpg",
+      "bytes": 253865,
+      "sha256": "2c7674d5e48bbe62"
+    },
+    {
+      "path": "images/hotels/the-savoy-london.jpg",
+      "bytes": 5805308,
+      "sha256": "157553e5289449cb"
+    },
+    {
+      "path": "images/nightclubs/Ora/image1.jpg",
+      "bytes": 70484,
+      "sha256": "030405e507779dd7"
+    },
+    {
+      "path": "images/nightclubs/Ora/image2.jpg",
+      "bytes": 189276,
+      "sha256": "94b0c73f0e557b4c"
+    },
+    {
+      "path": "images/nightclubs/Ora/menu.jpg",
+      "bytes": 204635,
+      "sha256": "35f56f211b2f8f6d"
+    },
+    {
+      "path": "images/restaurants/Nobu/image1.jpg",
+      "bytes": 278053,
+      "sha256": "0c686029083329a1"
+    },
+    {
+      "path": "images/restaurants/Nobu/image2.jpg",
+      "bytes": 101665,
+      "sha256": "df68f13fc962a412"
+    },
+    {
+      "path": "images/restaurants/Nobu/menu.jpg",
+      "bytes": 28563,
+      "sha256": "60633034ac03a294"
+    },
+    {
+      "path": "nightclubs/Avenue/image1.jpg",
+      "bytes": 214871,
+      "sha256": "425d403fa3879a21"
+    },
+    {
+      "path": "nightclubs/Avenue/image2.jpg",
+      "bytes": 235118,
+      "sha256": "1b3d406665135609"
+    },
+    {
+      "path": "nightclubs/Avenue/menu.jpg",
+      "bytes": 75487,
+      "sha256": "00fc7efff2a64af9"
+    },
+    {
+      "path": "nightclubs/Babylon/image1.jpg",
+      "bytes": 45358,
+      "sha256": "97eaf95f97ff7418"
+    },
+    {
+      "path": "nightclubs/Babylon/image2.jpg",
+      "bytes": 191362,
+      "sha256": "d48c107d41265ad8"
+    },
+    {
+      "path": "nightclubs/Babylon/menu.jpg",
+      "bytes": 48615,
+      "sha256": "71976ea9239e7148"
+    },
+    {
+      "path": "nightclubs/Blume_Lounge/image1.jpg",
+      "bytes": 183110,
+      "sha256": "d710d97719eb5022"
+    },
+    {
+      "path": "nightclubs/Blume_Lounge/image2.jpg",
+      "bytes": 8409774,
+      "sha256": "10f61f5c3876ee87"
+    },
+    {
+      "path": "nightclubs/Blume_Lounge/menu.jpg",
+      "bytes": 84114,
+      "sha256": "ff36c7be54ce304f"
+    },
+    {
+      "path": "nightclubs/Code/image1.jpg",
+      "bytes": 115082,
+      "sha256": "f2afe54ec600a0cf"
+    },
+    {
+      "path": "nightclubs/Code/image2.jpg",
+      "bytes": 386504,
+      "sha256": "5674864585ef9cf0"
+    },
+    {
+      "path": "nightclubs/Code/menu.jpg",
+      "bytes": 19653,
+      "sha256": "c0bd2d7ddd56f654"
+    },
+    {
+      "path": "nightclubs/Epik/image1.jpg",
+      "bytes": 223423,
+      "sha256": "89e9449526d16e86"
+    },
+    {
+      "path": "nightclubs/Epik/image2.jpg",
+      "bytes": 217126,
+      "sha256": "4ddaaac401a8a926"
+    },
+    {
+      "path": "nightclubs/Epik/menu.jpg",
+      "bytes": 91962,
+      "sha256": "1ca24fefa1c1da53"
+    },
+    {
+      "path": "nightclubs/Iris/image1.jpg",
+      "bytes": 431681,
+      "sha256": "c2b403048acf3136"
+    },
+    {
+      "path": "nightclubs/Iris/image2.jpg",
+      "bytes": 375298,
+      "sha256": "55fb7bc756bd0f49"
+    },
+    {
+      "path": "nightclubs/Iris/menu.jpg",
+      "bytes": 19333,
+      "sha256": "edba1589573f0d41"
+    },
+    {
+      "path": "nightclubs/Litt/image1.jpg",
+      "bytes": 52964,
+      "sha256": "be59ef59e346d814"
+    },
+    {
+      "path": "nightclubs/Litt/image2.jpg",
+      "bytes": 206071,
+      "sha256": "203cca1242a441b6"
+    },
+    {
+      "path": "nightclubs/Litt/menu.jpg",
+      "bytes": 76380,
+      "sha256": "901fdc768a4c4893"
+    },
+    {
+      "path": "nightclubs/Ly-La/image1.jpg",
+      "bytes": 87685,
+      "sha256": "79182624d32585ef"
+    },
+    {
+      "path": "nightclubs/Ly-La/image2.jpg",
+      "bytes": 82623,
+      "sha256": "0c392101820ef954"
+    },
+    {
+      "path": "nightclubs/Ly-La/menu.jpg",
+      "bytes": 72196,
+      "sha256": "ccf7276144483a54"
+    },
+    {
+      "path": "nightclubs/Nyx/image1.jpg",
+      "bytes": 127443,
+      "sha256": "2d2da36aca9d8408"
+    },
+    {
+      "path": "nightclubs/Nyx/image2.jpg",
+      "bytes": 112690,
+      "sha256": "76845b9f300d64b8"
+    },
+    {
+      "path": "nightclubs/Nyx/menu.jpg",
+      "bytes": 24308,
+      "sha256": "cb2ef777f88ee608"
+    },
+    {
+      "path": "nightclubs/Ongaku/image1.jpg",
+      "bytes": 287705,
+      "sha256": "c0d257d6845d0c02"
+    },
+    {
+      "path": "nightclubs/Ongaku/image2.jpg",
+      "bytes": 391949,
+      "sha256": "f4e2f57f0ee0eebf"
+    },
+    {
+      "path": "nightclubs/Ongaku/menu.jpg",
+      "bytes": 57714,
+      "sha256": "b39e0322ba6ca9d9"
+    },
+    {
+      "path": "nightclubs/Palm_Jumeirah/image1.jpg",
+      "bytes": 73094,
+      "sha256": "d497db35b04295f2"
+    },
+    {
+      "path": "nightclubs/Palm_Jumeirah/image2.jpg",
+      "bytes": 107886,
+      "sha256": "56e17ef8b3bb459d"
+    },
+    {
+      "path": "nightclubs/Palm_Jumeirah/menu.jpg",
+      "bytes": 33321,
+      "sha256": "5446a4cacbfb2d6b"
+    },
+    {
+      "path": "nightclubs/Paraiso_Rooftop/image1.jpg",
+      "bytes": 411097,
+      "sha256": "cf1dbd77a383cb6e"
+    },
+    {
+      "path": "nightclubs/Paraiso_Rooftop/image2.jpg",
+      "bytes": 494639,
+      "sha256": "1cddf3bee22435bc"
+    },
+    {
+      "path": "nightclubs/Paraiso_Rooftop/menu.jpg",
+      "bytes": 37505,
+      "sha256": "537457346043ca36"
+    },
+    {
+      "path": "nightclubs/Rasputine/image1.jpg",
+      "bytes": 279772,
+      "sha256": "8bdf79800c8495d4"
+    },
+    {
+      "path": "nightclubs/Rasputine/image2.jpg",
+      "bytes": 1328204,
+      "sha256": "4b05540fe3da649b"
+    },
+    {
+      "path": "nightclubs/Rasputine/menu.jpg",
+      "bytes": 216198,
+      "sha256": "f47e9ab4a8e68d2a"
+    },
+    {
+      "path": "nightclubs/Secret_Room/image1.jpg",
+      "bytes": 211626,
+      "sha256": "c4eb048f0b07b0ac"
+    },
+    {
+      "path": "nightclubs/Secret_Room/image2.jpg",
+      "bytes": 98940,
+      "sha256": "a1d51abdc0fb7230"
+    },
+    {
+      "path": "nightclubs/Secret_Room/menu.jpg",
+      "bytes": 35190,
+      "sha256": "03876031f2497989"
+    },
+    {
+      "path": "nightclubs/Shanghai_Me/image1.jpg",
+      "bytes": 562583,
+      "sha256": "c5731d1c4cd1118b"
+    },
+    {
+      "path": "nightclubs/Shanghai_Me/image2.jpg",
+      "bytes": 306639,
+      "sha256": "67a002a44c8e5fb0"
+    },
+    {
+      "path": "nightclubs/Shanghai_Me/menu.jpg",
+      "bytes": 32832,
+      "sha256": "c8e7009ede58206f"
+    },
+    {
+      "path": "nightclubs/Socialista/image1.jpg",
+      "bytes": 93650,
+      "sha256": "3ec012907538d77c"
+    },
+    {
+      "path": "nightclubs/Socialista/image2.jpg",
+      "bytes": 472562,
+      "sha256": "f9afe248efd73c3d"
+    },
+    {
+      "path": "nightclubs/Socialista/menu.jpg",
+      "bytes": 68380,
+      "sha256": "28adf9b4ad066d60"
+    },
+    {
+      "path": "nightclubs/Soho_Garden/image1.jpg",
+      "bytes": 386504,
+      "sha256": "5674864585ef9cf0"
+    },
+    {
+      "path": "nightclubs/Soho_Garden/image2.jpg",
+      "bytes": 156524,
+      "sha256": "0c044109a9f5e4fc"
+    },
+    {
+      "path": "nightclubs/Soho_Garden/menu.jpg",
+      "bytes": 19653,
+      "sha256": "c0bd2d7ddd56f654"
+    },
+    {
+      "path": "restaurants/1920/image1.jpg",
+      "bytes": 173764,
+      "sha256": "eb49713f6fc8f6a6"
+    },
+    {
+      "path": "restaurants/1920/image2.jpg",
+      "bytes": 230070,
+      "sha256": "6b2b23fff3e9e6f7"
+    },
+    {
+      "path": "restaurants/1920/menu.jpg",
+      "bytes": 34729,
+      "sha256": "23033a9c265f6c10"
+    },
+    {
+      "path": "restaurants/Amazonico/image1.jpg",
+      "bytes": 1099712,
+      "sha256": "0de649d3b0aee7b5"
+    },
+    {
+      "path": "restaurants/Amazonico/image2.jpg",
+      "bytes": 112754,
+      "sha256": "ca78aeb5edff2f3d"
+    },
+    {
+      "path": "restaurants/Amazonico/menu.jpg",
+      "bytes": 5102,
+      "sha256": "8c3628e3e6e453b6"
+    },
+    {
+      "path": "restaurants/Amelia/image1.jpg",
+      "bytes": 183064,
+      "sha256": "c4368bd5628ad4a9"
+    },
+    {
+      "path": "restaurants/Amelia/image2.jpg",
+      "bytes": 580127,
+      "sha256": "35e7bdcd6f845a86"
+    },
+    {
+      "path": "restaurants/Amelia/menu.jpg",
+      "bytes": 510677,
+      "sha256": "6ceff0fa4e2f3cd0"
+    },
+    {
+      "path": "restaurants/Bagatelle/image1.jpg",
+      "bytes": 951975,
+      "sha256": "f1186be9964fe178"
+    },
+    {
+      "path": "restaurants/Bagatelle/image2.jpg",
+      "bytes": 711172,
+      "sha256": "4da6155642dbbce1"
+    },
+    {
+      "path": "restaurants/Bagatelle/menu.jpg",
+      "bytes": 78789,
+      "sha256": "b3768596bfbecd8d"
+    },
+    {
+      "path": "restaurants/Bar_de_Pres/image1.jpg",
+      "bytes": 654662,
+      "sha256": "966daf349205ada0"
+    },
+    {
+      "path": "restaurants/Bar_de_Pres/image2.jpg",
+      "bytes": 103147,
+      "sha256": "00df2452932c9210"
+    },
+    {
+      "path": "restaurants/Bar_de_Pres/menu.jpg",
+      "bytes": 42710,
+      "sha256": "1859a9d87e9a1c01"
+    },
+    {
+      "path": "restaurants/Ce_La_Vi/image1.jpg",
+      "bytes": 267446,
+      "sha256": "29dc6b9c699817cb"
+    },
+    {
+      "path": "restaurants/Ce_La_Vi/image2.jpg",
+      "bytes": 44132,
+      "sha256": "6917974388b127bb"
+    },
+    {
+      "path": "restaurants/Ce_La_Vi/menu.jpg",
+      "bytes": 114820,
+      "sha256": "88980af8c8f12a68"
+    },
+    {
+      "path": "restaurants/Clap/image1.jpg",
+      "bytes": 251057,
+      "sha256": "191e629076b46b2f"
+    },
+    {
+      "path": "restaurants/Clap/image2.jpg",
+      "bytes": 290246,
+      "sha256": "f4c24b975d23ea1d"
+    },
+    {
+      "path": "restaurants/Clap/menu.jpg",
+      "bytes": 57349,
+      "sha256": "83b864df00149bf3"
+    },
+    {
+      "path": "restaurants/CouCou/image1.jpg",
+      "bytes": 47344,
+      "sha256": "a82354c7525b9831"
+    },
+    {
+      "path": "restaurants/CouCou/image2.jpg",
+      "bytes": 62520,
+      "sha256": "9794d34dcc77afd5"
+    },
+    {
+      "path": "restaurants/Coya/image1.jpg",
+      "bytes": 72702,
+      "sha256": "34aea9785118ca6a"
+    },
+    {
+      "path": "restaurants/Coya/image2.jpg",
+      "bytes": 2342766,
+      "sha256": "50feecf88b344ccc"
+    },
+    {
+      "path": "restaurants/Coya/menu.jpg",
+      "bytes": 16672,
+      "sha256": "79cbffcb8c45e12a"
+    },
+    {
+      "path": "restaurants/Gal/image1.jpg",
+      "bytes": 117806,
+      "sha256": "89627ed255f5ffea"
+    },
+    {
+      "path": "restaurants/Gal/image2.jpg",
+      "bytes": 140324,
+      "sha256": "5c7ad304eaa3e1b7"
+    },
+    {
+      "path": "restaurants/Gal/menu.jpg",
+      "bytes": 158967,
+      "sha256": "63e467d95f461d80"
+    },
+    {
+      "path": "restaurants/Hakkasan/image1.jpg",
+      "bytes": 182880,
+      "sha256": "93a6fe959501d21f"
+    },
+    {
+      "path": "restaurants/Hakkasan/image2.jpg",
+      "bytes": 307999,
+      "sha256": "576fed514e7ffa41"
+    },
+    {
+      "path": "restaurants/Hakkasan/menu.jpg",
+      "bytes": 70997,
+      "sha256": "64bbb02699f0ec22"
+    },
+    {
+      "path": "restaurants/Il_Gattopardo/image1.jpg",
+      "bytes": 935247,
+      "sha256": "a85cb0ec6e835933"
+    },
+    {
+      "path": "restaurants/Il_Gattopardo/image2.jpg",
+      "bytes": 131764,
+      "sha256": "8219280751fa2428"
+    },
+    {
+      "path": "restaurants/Il_Gattopardo/menu.jpg",
+      "bytes": 606397,
+      "sha256": "3063859060dd7c67"
+    },
+    {
+      "path": "restaurants/Jumeirah/image1.jpg",
+      "bytes": 1928210,
+      "sha256": "7ae76714231a5e4f"
+    },
+    {
+      "path": "restaurants/Jumeirah/image2.jpg",
+      "bytes": 134296,
+      "sha256": "deab8617ff6e0786"
+    },
+    {
+      "path": "restaurants/Jumeirah/menu.jpg",
+      "bytes": 195212,
+      "sha256": "9aa7b2b8c4e8fb17"
+    },
+    {
+      "path": "restaurants/Krasota/image1.jpg",
+      "bytes": 63690,
+      "sha256": "2eeccfff3e3ff979"
+    },
+    {
+      "path": "restaurants/Krasota/image2.jpg",
+      "bytes": 295576,
+      "sha256": "14faa7f410f708b2"
+    },
+    {
+      "path": "restaurants/Krasota/menu.jpg",
+      "bytes": 15524,
+      "sha256": "c6b9b36cf04b2397"
+    },
+    {
+      "path": "restaurants/La_Mar/image1.jpg",
+      "bytes": 16580,
+      "sha256": "e506b503292b55a0"
+    },
+    {
+      "path": "restaurants/La_Mar/image2.jpg",
+      "bytes": 397483,
+      "sha256": "dbee61c9a31ed71a"
+    },
+    {
+      "path": "restaurants/La_Mar/menu.jpg",
+      "bytes": 26276,
+      "sha256": "508e4a5ebee4b97f"
+    },
+    {
+      "path": "restaurants/La_Ni_a/image1.jpg",
+      "bytes": 119116,
+      "sha256": "0ebf097c3176b07c"
+    },
+    {
+      "path": "restaurants/La_Ni_a/image2.jpg",
+      "bytes": 97832,
+      "sha256": "35a760acfa476be8"
+    },
+    {
+      "path": "restaurants/La_Ni_a/menu.jpg",
+      "bytes": 630426,
+      "sha256": "fe5c995131306250"
+    },
+    {
+      "path": "restaurants/Ling_Ling/image1.jpg",
+      "bytes": 423757,
+      "sha256": "933a7b4b09e5b548"
+    },
+    {
+      "path": "restaurants/Ling_Ling/image2.jpg",
+      "bytes": 532372,
+      "sha256": "606fe9180a83cdcb"
+    },
+    {
+      "path": "restaurants/Ling_Ling/menu.jpg",
+      "bytes": 16070,
+      "sha256": "3a3ae194916e6abc"
+    },
+    {
+      "path": "restaurants/Mambaella/image1.jpg",
+      "bytes": 2519538,
+      "sha256": "3b4632bbad6b16fe"
+    },
+    {
+      "path": "restaurants/Mambaella/image2.jpg",
+      "bytes": 89878,
+      "sha256": "1546a73613c9977c"
+    },
+    {
+      "path": "restaurants/Mambaella/menu.jpg",
+      "bytes": 60383,
+      "sha256": "45d66534155cbcaa"
+    },
+    {
+      "path": "restaurants/Nahate/image1.jpg",
+      "bytes": 88778,
+      "sha256": "5ec0a9050a006431"
+    },
+    {
+      "path": "restaurants/Nahate/image2.jpg",
+      "bytes": 222402,
+      "sha256": "f04ed72ef1ad3cb2"
+    },
+    {
+      "path": "restaurants/Nahate/menu.jpg",
+      "bytes": 73184,
+      "sha256": "f315e0086293ee20"
+    },
+    {
+      "path": "restaurants/Nammos/image1.jpg",
+      "bytes": 465650,
+      "sha256": "3248f52bf88b0612"
+    },
+    {
+      "path": "restaurants/Nammos/image2.jpg",
+      "bytes": 268812,
+      "sha256": "fecd6484e4863ead"
+    },
+    {
+      "path": "restaurants/Nammos/menu.jpg",
+      "bytes": 68007,
+      "sha256": "e265ebe12e955cff"
+    },
+    {
+      "path": "restaurants/Nazcaa/image1.jpg",
+      "bytes": 441532,
+      "sha256": "b1941580353844a7"
+    },
+    {
+      "path": "restaurants/Nazcaa/image2.jpg",
+      "bytes": 1854844,
+      "sha256": "b2238ddc055b8444"
+    },
+    {
+      "path": "restaurants/Nazcaa/menu.jpg",
+      "bytes": 147560,
+      "sha256": "779da76dc7b6af49"
+    },
+    {
+      "path": "restaurants/Opa/image1.jpg",
+      "bytes": 113823,
+      "sha256": "96493692805744c4"
+    },
+    {
+      "path": "restaurants/Opa/image2.jpg",
+      "bytes": 243257,
+      "sha256": "05eb4b71ba88d071"
+    },
+    {
+      "path": "restaurants/Opa/menu.jpg",
+      "bytes": 59204,
+      "sha256": "bd1fb6a8973db3c8"
+    },
+    {
+      "path": "restaurants/Ram___Roll/image1.jpg",
+      "bytes": 354910,
+      "sha256": "34cf268c5376abc9"
+    },
+    {
+      "path": "restaurants/Ram___Roll/image2.jpg",
+      "bytes": 76209,
+      "sha256": "69c28506c4321063"
+    },
+    {
+      "path": "restaurants/Salvaje/image1.jpg",
+      "bytes": 767348,
+      "sha256": "5ee2e4e5fb5f655f"
+    },
+    {
+      "path": "restaurants/Salvaje/image2.jpg",
+      "bytes": 72428,
+      "sha256": "f03b83031bc1d1c4"
+    },
+    {
+      "path": "restaurants/Salvaje/menu.jpg",
+      "bytes": 366617,
+      "sha256": "bdb1ac95d5b5c19b"
+    },
+    {
+      "path": "restaurants/Sexy_Fish/image1.jpg",
+      "bytes": 1188123,
+      "sha256": "596a5a0bdd733436"
+    },
+    {
+      "path": "restaurants/Sexy_Fish/image2.jpg",
+      "bytes": 454024,
+      "sha256": "9513103756d028e1"
+    },
+    {
+      "path": "restaurants/Sexy_Fish/menu.jpg",
+      "bytes": 64233,
+      "sha256": "cb09072f0cb6fde1"
+    },
+    {
+      "path": "restaurants/Shanghai_Me/image1.jpg",
+      "bytes": 94392,
+      "sha256": "b1f9abb0764016f4"
+    },
+    {
+      "path": "restaurants/Shanghai_Me/image2.jpg",
+      "bytes": 320298,
+      "sha256": "65a8f3425f8fad88"
+    },
+    {
+      "path": "restaurants/Shanghai_Me/menu.jpg",
+      "bytes": 32832,
+      "sha256": "c8e7009ede58206f"
+    },
+    {
+      "path": "restaurants/Sushi_Samba/image1.jpg",
+      "bytes": 126578,
+      "sha256": "2d6a5738713133ef"
+    },
+    {
+      "path": "restaurants/Sushi_Samba/image2.jpg",
+      "bytes": 1323010,
+      "sha256": "b6b24ed88ef842f8"
+    },
+    {
+      "path": "restaurants/Sushi_Samba/menu.jpg",
+      "bytes": 51704,
+      "sha256": "9299df7ce6db2c0e"
+    },
+    {
+      "path": "restaurants/Tang/image1.jpg",
+      "bytes": 216441,
+      "sha256": "818cc7cc3519bf85"
+    },
+    {
+      "path": "restaurants/Tang/image2.jpg",
+      "bytes": 202776,
+      "sha256": "63087557eec14014"
+    },
+    {
+      "path": "restaurants/Tang/menu.jpg",
+      "bytes": 63141,
+      "sha256": "abff867c20e3fb28"
+    },
+    {
+      "path": "restaurants/Tattu/image1.jpg",
+      "bytes": 193683,
+      "sha256": "3f5e6bb94a17786e"
+    },
+    {
+      "path": "restaurants/Tattu/image2.jpg",
+      "bytes": 169986,
+      "sha256": "16ca6e668540e326"
+    },
+    {
+      "path": "restaurants/Tattu/menu.jpg",
+      "bytes": 87523,
+      "sha256": "66a6be94a38bdbc2"
+    },
+    {
+      "path": "restaurants/Urla/image1.jpg",
+      "bytes": 467178,
+      "sha256": "56e0ca6d2a18cf71"
+    },
+    {
+      "path": "restaurants/Urla/image2.jpg",
+      "bytes": 239889,
+      "sha256": "b17455dc2cf544fd"
+    },
+    {
+      "path": "restaurants/Urla/menu.jpg",
+      "bytes": 41388,
+      "sha256": "4d96b07349adab1c"
+    },
+    {
+      "path": "restaurants/Verde/image1.jpg",
+      "bytes": 811825,
+      "sha256": "2c825f67b64a96a7"
+    },
+    {
+      "path": "restaurants/Verde/image2.jpg",
+      "bytes": 174251,
+      "sha256": "69cb1d82f0d179a4"
+    },
+    {
+      "path": "restaurants/Verde/menu.jpg",
+      "bytes": 361847,
+      "sha256": "e3fd457fc23ce2f9"
+    },
+    {
+      "path": "restaurants/Villa_Coconut/image1.jpg",
+      "bytes": 184471,
+      "sha256": "1b0418f4fec605ed"
+    },
+    {
+      "path": "restaurants/Villa_Coconut/image2.jpg",
+      "bytes": 230140,
+      "sha256": "56541dd0c3f68d4c"
+    },
+    {
+      "path": "restaurants/Villa_Coconut/menu.jpg",
+      "bytes": 119839,
+      "sha256": "ad5a977d4e7c90c9"
+    },
+    {
+      "path": "restaurants/Woohoo/image1.jpg",
+      "bytes": 304053,
+      "sha256": "1e23a7f233ce9f3e"
+    },
+    {
+      "path": "restaurants/Woohoo/image2.jpg",
+      "bytes": 40500,
+      "sha256": "697cf275e7edb0cd"
+    },
+    {
+      "path": "restaurants/Woohoo/menu.jpg",
+      "bytes": 147710,
+      "sha256": "41571b59f6d3679a"
+    },
+    {
+      "path": "water-activities/yamaha-fx-svho.jpg",
+      "bytes": 7797840,
+      "sha256": "bf7fdcb66b91160c"
+    },
+    {
+      "path": "water-activities/yamaha-gp-ho.jpg",
+      "bytes": 313766,
+      "sha256": "1aa819671a189694"
+    },
+    {
+      "path": "water-activities/yamaha-jetblaster.jpg",
+      "bytes": 7723172,
+      "sha256": "19b1cdde3ff453fb"
+    },
+    {
+      "path": "water-activities/yamaha-vx-deluxe.jpg",
+      "bytes": 313766,
+      "sha256": "1aa819671a189694"
+    }
+  ]
+}
