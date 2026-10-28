@@ -1,0 +1,16 @@
+services:
+  privilege-office:
+    build: .
+    ports:
+      - '8000:8000'
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TPO_DB_PATH: /app/data/privilege.sqlite3
+      TPO_SECURE_COOKIES: ${TPO_SECURE_COOKIES:-false}
+    volumes:
+      - tpo_data:/app/data
+    restart: unless-stopped
+volumes:
+  tpo_data:

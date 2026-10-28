@@ -1,0 +1,1237 @@
+{
+  "generated_local_service_assets": [
+    {
+      "id": "villas-palm-jumeirah-signature-villa",
+      "category": "villas",
+      "path": "/public/images/villas/villas-palm-jumeirah-signature-villa/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "villas-emirates-hills-private-estate",
+      "category": "villas",
+      "path": "/public/images/villas/villas-emirates-hills-private-estate/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "villas-jumeirah-islands-modern-villa",
+      "category": "villas",
+      "path": "/public/images/villas/villas-jumeirah-islands-modern-villa/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "villas-dubai-hills-fairway-villa",
+      "category": "villas",
+      "path": "/public/images/villas/villas-dubai-hills-fairway-villa/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "villas-private-southern-coast-villa-sri-lanka",
+      "category": "villas",
+      "path": "/public/images/villas/villas-private-southern-coast-villa-sri-lanka/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "villas-oceanfront-galle-residence",
+      "category": "villas",
+      "path": "/public/images/villas/villas-oceanfront-galle-residence/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "villas-private-marrakech-riad",
+      "category": "villas",
+      "path": "/public/images/villas/villas-private-marrakech-riad/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-rolls-royce-ghost",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-rolls-royce-ghost/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-range-rover-autobiography",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-range-rover-autobiography/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-mercedes-benz-g63",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-mercedes-benz-g63/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-nissan-sunny",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-nissan-sunny/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-toyota-yaris",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-toyota-yaris/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-kia-picanto",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-kia-picanto/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-hyundai-accent",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-hyundai-accent/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-mitsubishi-attrage",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-mitsubishi-attrage/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-chevrolet-spark",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-chevrolet-spark/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-renault-symbol",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-renault-symbol/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-suzuki-ciaz",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-suzuki-ciaz/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-toyota-corolla",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-toyota-corolla/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-honda-civic",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-honda-civic/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-hyundai-elantra",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-hyundai-elantra/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-kia-cerato",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-kia-cerato/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-mazda-3",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-mazda-3/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-nissan-altima",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-nissan-altima/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-vw-jetta",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-vw-jetta/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-mercedes-c200",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-mercedes-c200/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-bmw-520i",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-bmw-520i/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-audi-a6",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-audi-a6/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-lexus-es350",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-lexus-es350/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-genesis-g80",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-genesis-g80/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-volvo-s90",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-volvo-s90/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-mercedes-e300",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-mercedes-e300/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-bmw-730li",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-bmw-730li/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-audi-a8",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-audi-a8/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-lexus-ls500",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-lexus-ls500/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-lamborghini-huracan",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-lamborghini-huracan/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-ferrari-f8",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-ferrari-f8/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-mclaren-720s",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-mclaren-720s/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-porsche-911-turbo",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-porsche-911-turbo/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-tesla-model-3",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-tesla-model-3/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-tesla-model-y",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-tesla-model-y/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-tesla-model-s",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-tesla-model-s/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-bmw-i4",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-bmw-i4/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-mercedes-eqe",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-mercedes-eqe/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-toyota-land-cruiser",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-toyota-land-cruiser/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-nissan-patrol",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-nissan-patrol/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-blue-yonder",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-blue-yonder/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-azimut-sp",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-azimut-sp/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-volare",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-volare/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-java-sunseeker-64",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-java-sunseeker-64/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-caliente",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-caliente/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-baia-100-astro",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-baia-100-astro/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-fazimut-sky-52",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-fazimut-sky-52/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-azimut-sky-62",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-azimut-sky-62/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-azimut-63",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-azimut-63/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-azimut-65",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-azimut-65/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-san-lorenzo-82",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-san-lorenzo-82/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-astra-76",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-astra-76/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-babbar-ii",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-babbar-ii/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-babbar",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-babbar/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-thunder",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-thunder/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-sunseeker-116",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-sunseeker-116/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-nedship-107",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-nedship-107/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-ak-yacht",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-ak-yacht/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-sunseeker-manhattan-yacht",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-sunseeker-manhattan-yacht/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-azimut-magellano-yacht",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-azimut-magellano-yacht/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-azimut-magellano",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-azimut-magellano/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-sanlorenzo-yacht",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-sanlorenzo-yacht/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-princess-yacht",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-princess-yacht/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-azimut-amie-yacht",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-azimut-amie-yacht/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-kona-yacht",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-kona-yacht/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-lana",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-lana/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-black-pearl",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-black-pearl/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "yachts-tiberias",
+      "category": "yachts",
+      "path": "/public/images/yachts/yachts-tiberias/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "jets-cessna-citation-m2",
+      "category": "jets",
+      "path": "/public/images/private-jets/jets-cessna-citation-m2/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "jets-embraer-phenom-300e",
+      "category": "jets",
+      "path": "/public/images/private-jets/jets-embraer-phenom-300e/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "jets-hawker-900xp",
+      "category": "jets",
+      "path": "/public/images/private-jets/jets-hawker-900xp/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "jets-cessna-citation-xls",
+      "category": "jets",
+      "path": "/public/images/private-jets/jets-cessna-citation-xls/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "jets-bombardier-challenger-350",
+      "category": "jets",
+      "path": "/public/images/private-jets/jets-bombardier-challenger-350/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "jets-embraer-legacy-650e",
+      "category": "jets",
+      "path": "/public/images/private-jets/jets-embraer-legacy-650e/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "jets-gulfstream-g600",
+      "category": "jets",
+      "path": "/public/images/private-jets/jets-gulfstream-g600/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "jets-bombardier-global-7500",
+      "category": "jets",
+      "path": "/public/images/private-jets/jets-bombardier-global-7500/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "jets-gulfstream-g700",
+      "category": "jets",
+      "path": "/public/images/private-jets/jets-gulfstream-g700/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "jets-airbus-acj320neo",
+      "category": "jets",
+      "path": "/public/images/private-jets/jets-airbus-acj320neo/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "desert-private-desert-safari",
+      "category": "desert",
+      "path": "/public/images/activities/desert/desert-private-desert-safari/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "desert-evening-desert-safari",
+      "category": "desert",
+      "path": "/public/images/activities/desert/desert-evening-desert-safari/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "desert-can-am-maverick-r",
+      "category": "desert",
+      "path": "/public/images/activities/desert/desert-can-am-maverick-r/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "desert-polaris-rzr-dune-buggy",
+      "category": "desert",
+      "path": "/public/images/activities/desert/desert-polaris-rzr-dune-buggy/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "desert-yamaha-raptor-quad",
+      "category": "desert",
+      "path": "/public/images/activities/desert/desert-yamaha-raptor-quad/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "desert-hot-air-balloon-sunrise",
+      "category": "desert",
+      "path": "/public/images/activities/desert/desert-hot-air-balloon-sunrise/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "desert-camel-horse-riding",
+      "category": "desert",
+      "path": "/public/images/activities/desert/desert-camel-horse-riding/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "desert-sandboarding-adventure",
+      "category": "desert",
+      "path": "/public/images/activities/desert/desert-sandboarding-adventure/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "water-yamaha-vx-deluxe-jet-ski",
+      "category": "water",
+      "path": "/public/images/water-sports/water-yamaha-vx-deluxe-jet-ski/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "water-yamaha-jetblaster",
+      "category": "water",
+      "path": "/public/images/water-sports/water-yamaha-jetblaster/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "water-yamaha-gp-ho-jet-ski",
+      "category": "water",
+      "path": "/public/images/water-sports/water-yamaha-gp-ho-jet-ski/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "water-yamaha-fx-svho-jet-ski",
+      "category": "water",
+      "path": "/public/images/water-sports/water-yamaha-fx-svho-jet-ski/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "water-jetcar-experience",
+      "category": "water",
+      "path": "/public/images/water-sports/water-jetcar-experience/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "water-scuba-diving",
+      "category": "water",
+      "path": "/public/images/water-sports/water-scuba-diving/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "water-snorkelling-charter",
+      "category": "water",
+      "path": "/public/images/water-sports/water-snorkelling-charter/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "water-luxury-speedboat",
+      "category": "water",
+      "path": "/public/images/water-sports/water-luxury-speedboat/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "air-dubai-skyline-helicopter-tour",
+      "category": "air",
+      "path": "/public/images/activities/air/air-dubai-skyline-helicopter-tour/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "air-palm-skydiving-experience",
+      "category": "air",
+      "path": "/public/images/activities/air/air-palm-skydiving-experience/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "air-gyrocopter-flight",
+      "category": "air",
+      "path": "/public/images/activities/air/air-gyrocopter-flight/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "air-seaplane-scenic-tour",
+      "category": "air",
+      "path": "/public/images/activities/air/air-seaplane-scenic-tour/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "air-marina-zipline",
+      "category": "air",
+      "path": "/public/images/activities/air/air-marina-zipline/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "air-indoor-skydiving",
+      "category": "air",
+      "path": "/public/images/activities/air/air-indoor-skydiving/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "wellness-royal-hammam-ritual",
+      "category": "wellness",
+      "path": "/public/images/activities/wellness/wellness-royal-hammam-ritual/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "wellness-luxury-spa-retreat",
+      "category": "wellness",
+      "path": "/public/images/activities/wellness/wellness-luxury-spa-retreat/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "wellness-sound-healing-session",
+      "category": "wellness",
+      "path": "/public/images/activities/wellness/wellness-sound-healing-session/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "wellness-private-yoga-session",
+      "category": "wellness",
+      "path": "/public/images/activities/wellness/wellness-private-yoga-session/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "wellness-wellness-weekend",
+      "category": "wellness",
+      "path": "/public/images/activities/wellness/wellness-wellness-weekend/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "wellness-private-fitness-coach",
+      "category": "wellness",
+      "path": "/public/images/activities/wellness/wellness-private-fitness-coach/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "culture-museum-of-the-future",
+      "category": "culture",
+      "path": "/public/images/activities/culture/culture-museum-of-the-future/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "culture-louvre-abu-dhabi",
+      "category": "culture",
+      "path": "/public/images/activities/culture/culture-louvre-abu-dhabi/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "culture-sheikh-zayed-grand-mosque",
+      "category": "culture",
+      "path": "/public/images/activities/culture/culture-sheikh-zayed-grand-mosque/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "culture-old-dubai-private-tour",
+      "category": "culture",
+      "path": "/public/images/activities/culture/culture-old-dubai-private-tour/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "culture-alserkal-art-tour",
+      "category": "culture",
+      "path": "/public/images/activities/culture/culture-alserkal-art-tour/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "culture-private-city-guide",
+      "category": "culture",
+      "path": "/public/images/activities/culture/culture-private-city-guide/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "events-private-celebration",
+      "category": "events",
+      "path": "/public/images/events/events-private-celebration/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "events-corporate-gala",
+      "category": "events",
+      "path": "/public/images/events/events-corporate-gala/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "events-yacht-event",
+      "category": "events",
+      "path": "/public/images/events/events-yacht-event/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "events-wedding-planning",
+      "category": "events",
+      "path": "/public/images/events/events-wedding-planning/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "events-brand-launch",
+      "category": "events",
+      "path": "/public/images/events/events-brand-launch/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "events-vip-hospitality",
+      "category": "events",
+      "path": "/public/images/events/events-vip-hospitality/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "business-business-incorporation",
+      "category": "business",
+      "path": "/public/images/business-services/business-business-incorporation/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "business-free-zone-setup",
+      "category": "business",
+      "path": "/public/images/business-services/business-free-zone-setup/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "business-golden-visa-coordination",
+      "category": "business",
+      "path": "/public/images/business-services/business-golden-visa-coordination/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "business-residency-administration",
+      "category": "business",
+      "path": "/public/images/business-services/business-residency-administration/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "business-corporate-concierge",
+      "category": "business",
+      "path": "/public/images/business-services/business-corporate-concierge/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "business-private-client-introductions",
+      "category": "business",
+      "path": "/public/images/business-services/business-private-client-introductions/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "flights-commercial-flights",
+      "category": "flights",
+      "path": "/public/images/flights/flights-commercial-flights/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "flights-business-class-travel",
+      "category": "flights",
+      "path": "/public/images/flights/flights-business-class-travel/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "flights-first-class-travel",
+      "category": "flights",
+      "path": "/public/images/flights/flights-first-class-travel/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "flights-multi-city-journeys",
+      "category": "flights",
+      "path": "/public/images/flights/flights-multi-city-journeys/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "flights-group-air-travel",
+      "category": "flights",
+      "path": "/public/images/flights/flights-group-air-travel/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "flights-flight-concierge",
+      "category": "flights",
+      "path": "/public/images/flights/flights-flight-concierge/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "chauffeurs-airport-transfer",
+      "category": "chauffeurs",
+      "path": "/public/images/transfers/chauffeurs-airport-transfer/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "chauffeurs-executive-chauffeur",
+      "category": "chauffeurs",
+      "path": "/public/images/transfers/chauffeurs-executive-chauffeur/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "chauffeurs-full-day-private-driver",
+      "category": "chauffeurs",
+      "path": "/public/images/transfers/chauffeurs-full-day-private-driver/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "chauffeurs-vip-airport-meet-greet",
+      "category": "chauffeurs",
+      "path": "/public/images/transfers/chauffeurs-vip-airport-meet-greet/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "chauffeurs-family-transfer",
+      "category": "chauffeurs",
+      "path": "/public/images/transfers/chauffeurs-family-transfer/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "chauffeurs-luxury-roadshow",
+      "category": "chauffeurs",
+      "path": "/public/images/transfers/chauffeurs-luxury-roadshow/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "hotels-sri-lanka-colombo-luxury-hotel",
+      "category": "hotels",
+      "path": "/public/images/hotels/hotels-sri-lanka-colombo-luxury-hotel/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "hotels-sri-lanka-south-coast-boutique-resort",
+      "category": "hotels",
+      "path": "/public/images/hotels/hotels-sri-lanka-south-coast-boutique-resort/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "hotels-sri-lanka-tea-country-boutique-lodge",
+      "category": "hotels",
+      "path": "/public/images/hotels/hotels-sri-lanka-tea-country-boutique-lodge/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "hotels-sri-lanka-sigiriya-heritage-stay",
+      "category": "hotels",
+      "path": "/public/images/hotels/hotels-sri-lanka-sigiriya-heritage-stay/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "villas-sri-lanka-galle-oceanfront-villa",
+      "category": "villas",
+      "path": "/public/images/villas/villas-sri-lanka-galle-oceanfront-villa/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "villas-sri-lanka-bentota-private-pool-residence",
+      "category": "villas",
+      "path": "/public/images/villas/villas-sri-lanka-bentota-private-pool-residence/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "villas-sri-lanka-ahangama-surf-villa",
+      "category": "villas",
+      "path": "/public/images/villas/villas-sri-lanka-ahangama-surf-villa/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "villas-sri-lanka-mirissa-cliffside-villa",
+      "category": "villas",
+      "path": "/public/images/villas/villas-sri-lanka-mirissa-cliffside-villa/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-sri-lanka-premium-suv-with-driver-sri-lanka",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-sri-lanka-premium-suv-with-driver-sri-lanka/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "cars-sri-lanka-private-coastal-road-trip",
+      "category": "cars",
+      "path": "/public/images/car-rentals/cars-sri-lanka-private-coastal-road-trip/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "chauffeurs-sri-lanka-bandaranaike-airport-meet-greet",
+      "category": "chauffeurs",
+      "path": "/public/images/transfers/chauffeurs-sri-lanka-bandaranaike-airport-meet-greet/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "chauffeurs-sri-lanka-colombo-executive-chauffeur",
+      "category": "chauffeurs",
+      "path": "/public/images/transfers/chauffeurs-sri-lanka-colombo-executive-chauffeur/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "chauffeurs-sri-lanka-private-island-transfer",
+      "category": "chauffeurs",
+      "path": "/public/images/transfers/chauffeurs-sri-lanka-private-island-transfer/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "water-sri-lanka-mirissa-private-whale-watching-charter",
+      "category": "water",
+      "path": "/public/images/water-sports/water-sri-lanka-mirissa-private-whale-watching-charter/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "water-sri-lanka-south-coast-surf-experience",
+      "category": "water",
+      "path": "/public/images/water-sports/water-sri-lanka-south-coast-surf-experience/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "water-sri-lanka-trincomalee-snorkeling",
+      "category": "water",
+      "path": "/public/images/water-sports/water-sri-lanka-trincomalee-snorkeling/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "culture-sri-lanka-galle-fort-private-guide",
+      "category": "culture",
+      "path": "/public/images/activities/culture/culture-sri-lanka-galle-fort-private-guide/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "culture-sri-lanka-sigiriya-cultural-experience",
+      "category": "culture",
+      "path": "/public/images/activities/culture/culture-sri-lanka-sigiriya-cultural-experience/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "culture-sri-lanka-kandy-heritage-tour",
+      "category": "culture",
+      "path": "/public/images/activities/culture/culture-sri-lanka-kandy-heritage-tour/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "culture-sri-lanka-tea-estate-private-visit",
+      "category": "culture",
+      "path": "/public/images/activities/culture/culture-sri-lanka-tea-estate-private-visit/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "wellness-sri-lanka-ayurvedic-wellness-retreat",
+      "category": "wellness",
+      "path": "/public/images/activities/wellness/wellness-sri-lanka-ayurvedic-wellness-retreat/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "wellness-sri-lanka-private-yoga-by-the-sea",
+      "category": "wellness",
+      "path": "/public/images/activities/wellness/wellness-sri-lanka-private-yoga-by-the-sea/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "events-sri-lanka-beachside-private-celebration",
+      "category": "events",
+      "path": "/public/images/events/events-sri-lanka-beachside-private-celebration/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "events-sri-lanka-private-chef-villa-dining",
+      "category": "events",
+      "path": "/public/images/events/events-sri-lanka-private-chef-villa-dining/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "hotels-morocco-marrakech-private-riad-stay",
+      "category": "hotels",
+      "path": "/public/images/hotels/hotels-morocco-marrakech-private-riad-stay/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "hotels-morocco-atlas-mountains-boutique-retreat",
+      "category": "hotels",
+      "path": "/public/images/hotels/hotels-morocco-atlas-mountains-boutique-retreat/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "villas-morocco-marrakech-garden-villa",
+      "category": "villas",
+      "path": "/public/images/villas/villas-morocco-marrakech-garden-villa/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "culture-morocco-marrakech-medina-private-guide",
+      "category": "culture",
+      "path": "/public/images/activities/culture/culture-morocco-marrakech-medina-private-guide/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "culture-morocco-fes-cultural-discovery",
+      "category": "culture",
+      "path": "/public/images/activities/culture/culture-morocco-fes-cultural-discovery/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "culture-morocco-atlas-mountains-scenic-journey",
+      "category": "culture",
+      "path": "/public/images/activities/culture/culture-morocco-atlas-mountains-scenic-journey/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "desert-morocco-agafay-private-dinner",
+      "category": "desert",
+      "path": "/public/images/activities/desert/desert-morocco-agafay-private-dinner/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "desert-morocco-sahara-luxury-camp",
+      "category": "desert",
+      "path": "/public/images/activities/desert/desert-morocco-sahara-luxury-camp/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "wellness-morocco-traditional-moroccan-hammam-experience",
+      "category": "wellness",
+      "path": "/public/images/activities/wellness/wellness-morocco-traditional-moroccan-hammam-experience/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    },
+    {
+      "id": "chauffeurs-morocco-marrakech-airport-meet-greet",
+      "category": "chauffeurs",
+      "path": "/public/images/transfers/chauffeurs-morocco-marrakech-airport-meet-greet/image1.jpg",
+      "kind": "designed-placeholder",
+      "original_dalc_photo": false
+    }
+  ],
+  "count": 176
+}

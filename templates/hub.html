@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% from '_macros.html' import category_card with context %}{% block content %}
+<section class="hub-hero"><img class="hub-image" src="{{hero_image}}" alt=""><div class="hub-shade"></div><div class="page-wrap hub-copy"><div class="crumb"><a href="/">HOME</a> <span>/</span> THE COLLECTION</div><p class="eyebrow">AN INVITATION TO DISCOVER</p><h1>{{page_title}}</h1><p>{{page_intro}}</p><button class="btn btn-outline" data-open-request>PLAN SOMETHING EXTRAORDINARY ↗</button></div></section>
+<div class="page-wrap"><div class="section-heading hub-section-title"><div><span class="eyebrow">EXPLORE THE COLLECTION</span><h2>Find your <em>own way.</em></h2></div><span class="section-index">{{cards|length}} WORLDS TO DISCOVER</span></div><div class="category-grid hub-category-grid">{% for c in cards %}{{category_card(c,loop.index0)}}{% endfor %}</div></div>
+<section class="listing-cta"><p class="eyebrow">YOUR PRIVATE OFFICE IS HERE</p><h2>No ordinary request.<br><em>No ordinary response.</em></h2><a href="/request" class="btn btn-gold">LET'S ARRANGE IT ↗</a></section>
+{% endblock %}

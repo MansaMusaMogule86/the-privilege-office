@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<section class="simple-hero page-wrap"><p class="eyebrow">THE PRIVILEGE WORLD</p><h1>Places with <em>perspective.</em></h1><p>Our private arrangements begin with Dubai and Sri Lanka, with Morocco in our expansion plans. One office, an ever-expanding world.</p></section>
+<section class="page-wrap destination-collection">{% for c in countries %}<a href="/destinations/{{c.slug}}" class="destination-wide"><div class="dest-image"><img loading="lazy" src="{{c.image}}" alt="{{c.name}}"></div><div class="dest-info"><span class="eyebrow">0{{loop.index}} / {{c.region|upper}}</span><h2>{{c.name}}</h2><p>{{c.caption}}</p><span class="underlined-link">EXPLORE DESTINATION ↗</span></div></a>{% endfor %}</section>
+{% endblock %}

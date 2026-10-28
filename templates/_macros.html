@@ -1,0 +1,9 @@
+{% macro item_card(item, index=0) %}
+<article class="catalog-card" style="--delay:{{(index%8)*45}}ms">
+ <a class="card-photo" href="/experience/{{item.id}}" aria-label="Explore {{item.name}}"><img src="{{item.image}}" alt="{{item.name}}" loading="lazy" onerror="this.onerror=null;this.src='/static/img/fallback-nobu.jpg'"/><div class="photo-shade"></div><span class="photo-label">{{item.label|upper}}</span><span class="photo-arrow">↗</span></a>
+ <div class="card-text"><div class="card-type">{{category_labels[item.category]|upper}} <span>·</span> {{item.country|upper}}</div><a href="/experience/{{item.id}}"><h3>{{item.name}}</h3></a><div class="card-location"><span class="pin">⌖</span> {{item.location}}</div><div class="card-footer"><span>PRIVATE ARRANGEMENT</span><button type="button" class="text-action" data-request-item="{{item.id}}" data-request-name="{{item.name}}" data-request-category="{{item.category}}">ENQUIRE <span>↗</span></button></div></div>
+</article>
+{% endmacro %}
+{% macro category_card(c, i=0) %}
+<a href="/collections/{{c.slug}}" class="category-card" style="--delay:{{i*65}}ms"><img src="{{c.image}}" alt="{{c.name}}" loading="lazy" onerror="this.onerror=null;this.src='/static/img/fallback-nobu.jpg'" onerror="this.onerror=null;this.src='/static/img/fallback-nobu.jpg'"><div class="cat-gradient"></div><span class="cat-index">0{{i+1}}</span><div class="cat-bottom"><div class="cat-name">{{c.name}}</div><div class="cat-description">{{c.description}}</div></div><span class="cat-link">↗</span></a>
+{% endmacro %}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0a"><meta name="color-scheme" content="dark">
+<title>{{ title }}</title><meta name="description" content="{{ description }}">
+<link rel="icon" type="image/png" href="/static/img/privilege-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css?v=4">
+<meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ description }}"><meta property="og:type" content="website"><meta property="og:image" content="/static/img/privilege-logo-original.png">
+</head>
+<body class="page-{{ active|default('') }}">
+<div class="announcement">THE PRIVILEGE OFFICE <span class="announcement-sep">/</span> PRIVATE ARRANGEMENTS IN DUBAI &amp; SRI LANKA <a href="/request">YOUR PRIVATE OFFICE <span aria-hidden="true">↗</span></a></div>
+<header class="site-header" id="top">
+ <a class="brand" href="/" aria-label="The Privilege Office home"><img src="/static/img/privilege-mark.png" alt="" width="40" height="49"><span>THE PRIVILEGE<br><strong>OFFICE</strong></span></a>
+ <nav class="desktop-nav" aria-label="Primary navigation">
+ {% for label,url in nav %}<a href="{{url}}" {% if active=='travel' and label=='Travel' %}class="current"{% elif active=='visas' and label=='Visas & Passports' %}class="current"{% endif %}>{{label}}</a>{% endfor %}
+ </nav>
+ <div class="header-actions"><button class="icon-btn" aria-label="Search services" data-search-open><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m16 16 5 5"/></svg></button><a href="/concierge" class="header-action-link">PRIVATE CONCIERGE <span>↗</span></a><button class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" data-mobile-toggle><span></span><span></span><span></span></button></div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+ {% for label,url in nav %}<a href="{{url}}">{{label}} <span>↗</span></a>{% endfor %}
+ <a href="/concierge">Private Concierge <span>↗</span></a><a href="/request">Make a request <span>↗</span></a>
+</nav>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="site-footer">
+ <div class="footer-head"><div><p class="eyebrow">THE PRIVILEGE OFFICE</p><h2>Everything considered.<br><em>Nothing ordinary.</em></h2></div><a class="btn btn-gold" href="/request">SPEAK WITH OUR OFFICE <span>↗</span></a></div>
+ <div class="footer-grid"><div class="footer-brand"><img src="/static/img/privilege-mark.png" alt="The Privilege Office symbol"><p>One private office. A world of possibilities.<br>Dubai. Sri Lanka. Morocco next.</p></div>
+ <div><h3>DISCOVER</h3><a href="/travel">Travel & stays</a><a href="/experiences">Experiences</a><a href="/nightlife">Dining & nightlife</a><a href="/visas">Global mobility</a></div>
+ <div><h3>THE OFFICE</h3><a href="/concierge">Private concierge</a><a href="/membership">Membership</a><a href="/destinations">Destinations</a><a href="/about">Our philosophy</a></div>
+ <div><h3>CONTACT</h3><a href="mailto:bookings@theprivilegeoffice.com">bookings@theprivilegeoffice.com</a><a href="mailto:partnerships@theprivilegeoffice.com">Partnership enquiries</a><span>Dubai · United Arab Emirates</span><span>Colombo · Sri Lanka (planned office)</span></div></div>
+ <div class="footer-bottom"><span>© {{year}} THE PRIVILEGE OFFICE</span><span>PRIVATE ARRANGEMENTS · REQUESTS SUBJECT TO AVAILABILITY</span><a href="/office">OFFICE ACCESS</a></div>
+</footer>
+<div class="search-overlay" id="global-search" aria-hidden="true"><div class="search-sheet"><div class="search-top"><p class="eyebrow">FIND YOUR EXPERIENCE</p><button data-search-close aria-label="Close search" class="icon-btn">✕</button></div><form action="/explore" method="get"><label for="global-search-input">What are you looking for?</label><div class="search-box"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input id="global-search-input" name="q" placeholder="A restaurant, yacht, villa, experience…" autocomplete="off" required><button type="submit">SEARCH ↗</button></div></form><div class="quick-search"><p>POPULAR SEARCHES</p><a href="/collections/restaurants">Restaurants</a><a href="/collections/yachts">Yachts</a><a href="/collections/cars">Luxury cars</a><a href="/collections/jets">Private jets</a><a href="/visas">Visas</a></div></div></div>
+<button class="floating-concierge" id="float-concierge" aria-label="Request a concierge"><span>✳</span><small>PRIVATE REQUEST</small></button>
+<div class="request-overlay" id="request-dialog" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Private booking request"><div class="dialog-backdrop" data-dialog-close></div><div class="request-sheet"><button class="dialog-close" data-dialog-close aria-label="Close">✕</button><div class="sheet-mark"><img src="/static/img/privilege-mark.png" alt="" width="46"></div><p class="eyebrow">YOUR PRIVATE OFFICE</p><h2>Consider it <em>handled.</em></h2><p class="sheet-copy">Tell us what you have in mind. An advisor will review your request and return with the next steps.</p><form id="quick-enquiry" class="enquiry-form">
+<div class="field-grid"><label>Your name *<input name="name" required minlength="2" maxlength="140" autocomplete="name" placeholder="Full name"></label><label>Email address *<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label></div>
+<div class="field-grid"><label>Phone / WhatsApp<input name="phone" autocomplete="tel" placeholder="+971 ..."></label><label>Destination<select name="destination"><option>Dubai</option><option>Sri Lanka</option><option>Morocco</option><option>Other destination</option></select></label></div>
+<input name="item" type="hidden"><input name="category" type="hidden" value="concierge">
+<label>Your request *<textarea required name="message" minlength="5" rows="4" placeholder="Tell us about the service, date, guests and any preferences."></textarea></label><label class="consent"><input name="consent" type="checkbox" required><span>I agree to be contacted about this request and understand no reservation is confirmed until a supplier confirms availability.</span></label><label class="hp-field" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn btn-gold form-submit" type="submit">SEND PRIVATE REQUEST <span>↗</span></button><p class="form-status" role="status" aria-live="polite"></p></form></div></div>
+<script src="/static/js/app.js?v=4" defer></script>
+{% block scripts %}{% endblock %}
+</body></html>
