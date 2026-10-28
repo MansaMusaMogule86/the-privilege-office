@@ -83,8 +83,12 @@ $ .venv\Scripts\python.exe scripts\verify_journeys.py
 * 285 catalogue entries; 0 unresolved media paths (menus and multi-frame galleries counted separately).
 * Network audit on the homepage and the Nobu detail page: `FAILURES: 0`, `CONSOLE ERRORS: 0`.
 * Horizontal overflow measured at 390px, 768px, 1440px and 1920px: `0px` everywhere.
-* Screenshots captured (desktop 1440×900, mobile 390×844, tablet 768×1024, wide 1920×1080) into
-  `docs/screenshots/latest/` and `docs/screenshots/inspect/`.
+* Screenshots were captured (desktop 1440×900, mobile 390×844, tablet 768×1024, wide 1920×1080) into
+  `docs/screenshots/latest/` (curated final set), `docs/screenshots/inspect/` (breakpoint review) and
+  `docs/screenshots/baseline/` (pre-transformation state). They are local build artefacts and are excluded from
+  version control to keep the repository light; regenerate them at any time with
+  `python scripts/capture_screenshots.py --out docs/screenshots/latest`.
+* `docs/screenshots/asset-contact-sheet.png` shows the designed preview plates side by side for a visual audit.
 
 ## 5. Performance observations (measured, not claimed)
 
