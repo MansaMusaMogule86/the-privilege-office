@@ -31,6 +31,23 @@ The importer writes `images/source/IMPORT_REPORT.json` with sizes and hashes. Th
 requires a code change. If `source/` or `datasets/` is absent entirely, the application still runs: pages render with
 plates and the enriched specification fields simply stay empty.
 
+## Photography slots (owner uploads)
+
+Every destination, service category and listing has its own empty folder, ready for rights-cleared photography:
+
+```
+images/destinations/<country>/hero.jpg                    e.g. destinations/morocco/hero.jpg
+images/destinations/<country>/<place>/hero.jpg            e.g. destinations/morocco/marrakech/hero.jpg, destinations/greece/mykonos/hero.jpg
+images/destinations/<country>/<place>/<category>/hero.jpg optional, e.g. destinations/uae/dubai/yacht-rentals/hero.jpg
+images/categories/<group>/hero.jpg                        e.g. categories/marine/hero.jpg
+images/categories/<group>/<category>/hero.jpg             e.g. categories/marine/jet-skis/hero.jpg, categories/accommodation/villas/hero.jpg
+images/listings/<item-id>/image1.jpg … image6.jpg         e.g. listings/yachts-azimut-63/image1.jpg
+```
+
+Drop a file in and the site uses it on the next request; listing folders take priority over imported and designed
+imagery. `images/MEDIA_SLOTS.md` lists every folder and whether it is filled. Empty folders are not tracked by git:
+run `python scripts/scaffold_media.py` to recreate them (and refresh the list) after adding destinations.
+
 ## Rights
 
 **Confirm reuse permission with each venue, operator or photographer before commercial publication.** No image

@@ -23,6 +23,15 @@ MEDIA_URL = "/media"
 SOURCE_MEDIA_URL = os.environ.get("TPO_SOURCE_MEDIA_URL", "").strip().rstrip("/")
 
 IMAGE_MODES = {"local", "remote"}
+IMAGE_EXTENSIONS = ("jpg", "jpeg", "webp", "png", "avif")
+
+# Owner-managed photography slots (see public/images/MEDIA_SLOTS.md and scripts/scaffold_media.py):
+#   listings/<item-id>/image1..image6.<ext>          per catalogue entry, preferred over everything else
+#   destinations/<country>/hero.<ext>                 country hero
+#   destinations/<country>/<place>/hero.<ext>         region, city, zone or coming-soon preview hero
+#   categories/<group>/hero.<ext>                     service group image
+#   categories/<group>/<category>/hero.<ext>          individual service category image
+# Drop a rights-cleared file into a slot and the site uses it on the next request; no code change.
 
 # Branded, clearly non-photographic fallbacks used when nothing else resolves.
 FALLBACKS = {
@@ -127,8 +136,37 @@ class MediaResolver:
             return f"source/{relative}"
         return relative if self.exists(relative) else ""
 
+    def first_image(self, folder: str, stems: tuple[str, ...] = ("hero", "image1")) -> str:
+        """Relative path of the first image named like one of ``stems`` inside ``folder``, or ''."""
+        for stem in stems:
+            for extension in IMAGE_EXTENSIONS:
+                candidate = f"{folder.strip('/')}/{stem}.{extension}"
+                if self.exists(candidate):
+                    return candidate
+        return ""
+
+    def listing_frames(self, item) -> list[str]:
+        folder = f"listings/{getattr(item, 'id', '')}"
+        return [found for n in range(1, 7) if (found := self.first_image(folder, (f"image{n}",)))]
+
+    def destination_image(self, country_slug: str, place_slug: str = "") -> str:
+        folder = f"destinations/{country_slug}" + (f"/{place_slug}" if place_slug else "")
+        found = self.first_image(folder)
+        return self.url_for_relative(found) if found else ""
+
+    def category_image(self, group_id: str, category_slug: str = "") -> str:
+        """Image for a taxonomy category, falling back to its group's image; '' when neither exists."""
+        for folder in ([f"categories/{group_id}/{category_slug}"] if category_slug else []) + [f"categories/{group_id}"]:
+            found = self.first_image(folder)
+            if found:
+                return self.url_for_relative(found)
+        return ""
+
     def relative_for(self, item) -> str:
         """Best relative path under public/images for a catalogue item, or ''."""
+        owner_frames = self.listing_frames(item)
+        if owner_frames:
+            return owner_frames[0]
         category = getattr(item, "category", "")
         source_dir = getattr(item, "source_dir", "") or ""
         if source_dir:
@@ -150,6 +188,9 @@ class MediaResolver:
 
     def frames_for(self, item) -> list[str]:
         """Every local frame that genuinely belongs to this item, hero first."""
+        owner_frames = self.listing_frames(item)
+        if owner_frames:
+            return owner_frames
         relative = self.relative_for(item)
         if not relative:
             return []
@@ -204,12 +245,19 @@ class MediaResolver:
 
     def framed(self, item) -> bool:
         """True when the item has real photography of its own (not a designed plate)."""
-        return self.relative_for(item).startswith("source/")
+        return self.relative_for(item).startswith(("source/", "listings/"))
 
     def fallback(self, category: str) -> str:
         return FALLBACKS.get(category, FALLBACKS["default"])
 
     def hero(self, category: str) -> str:
+        from .registry import LEGACY_MAP  # local import: the registry imports the catalogue, which imports media
+
+        if category in LEGACY_MAP:
+            group_id, category_id = LEGACY_MAP[category]
+            owned = self.category_image(group_id, category_id.split(".", 1)[1])
+            if owned:
+                return owned
         candidate = CATEGORY_HERO.get(category) or FALLBACKS["default"]
         if candidate.startswith(MEDIA_URL):
             found = self.best(candidate[len(MEDIA_URL):].lstrip("/"))

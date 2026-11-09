@@ -155,6 +155,7 @@
   {% for row in service_groups %}
   {% set cov = row.coverage %}
   <article class="service service--{{ cov.state }}">
+   {% if row.image %}<img class="service__image" src="{{ row.image }}" alt="" loading="lazy" decoding="async">{% endif %}
    <header>
     <h3>{{ row.group.name }}</h3>
     <span class="status-chip status-chip--{{ cov.state }}">{% if cov.state == 'supplier_pending' %}{{ cov.count }} reference {{ 'entry' if cov.count == 1 else 'entries' }}{% elif cov.state == 'unresearched' %}By request{% else %}{{ cov.label.split(' — ')[0] }}{% endif %}</span>

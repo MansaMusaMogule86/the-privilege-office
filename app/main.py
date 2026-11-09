@@ -134,7 +134,8 @@ def market_cards() -> list[dict]:
                       "region": MARKET_LINES.get(node.id, node.get("continent", "")),
                       "caption": node.get("intro") or editorial.get("caption", ""),
                       "status": STATUS_LABELS_SHORT[REGISTRY.status(node)],
-                      "image": node.get("image") or editorial.get("image", "/static/img/editorial-trust.jpg")})
+                      "image": node.get("image") or resolver.destination_image(node.slug)
+                      or editorial.get("image", "/static/img/editorial-trust.jpg")})
     return cards
 
 
@@ -388,7 +389,7 @@ def _preview_cards() -> list[dict]:
         cards.append({"node": node, "name": node.name, "url": REGISTRY.url(node),
                       "country": country.name if country is not node else "",
                       "continent": node.get("continent", "Elsewhere"), "summary": node.get("summary", ""),
-                      "image": node.get("image")})
+                      "image": node.get("image") or destination_photo(node)})
     cards.sort(key=lambda c: (order.index(c["continent"]) if c["continent"] in order else 99, c["name"]))
     return cards
 
@@ -407,6 +408,14 @@ def _request_destination(node) -> str:
 def _collection_destination(node) -> str:
     """The legacy catalogue's country value used by /collections filters."""
     return {"ae": "Dubai", "lk": "Sri Lanka", "ma": "Morocco"}.get(REGISTRY.country_of(node).id, "")
+
+
+def destination_photo(node) -> str:
+    """Owner photography from public/images/destinations/<country>/<place>/hero.*, or ''."""
+    country = REGISTRY.country_of(node)
+    if node is country:
+        return resolver.destination_image(country.slug)
+    return resolver.destination_image(country.slug, node.slug)
 
 
 def _region_label(node) -> str:
@@ -431,7 +440,7 @@ def render_destination(request: Request, node):
             continue
         cov = REGISTRY.coverage(node, group)
         landing = GROUP_LANDING.get(group["id"])
-        service_groups.append({"group": group, "coverage": cov,
+        service_groups.append({"group": group, "coverage": cov, "image": resolver.category_image(group["id"]),
                                "landing": f"{REGISTRY.url(node)}/{landing}" if landing and cov["count"] else ""})
     items = REGISTRY.items_for(node)
     merged = [c for c in node.children if REGISTRY.merged_into_parent(c)]
@@ -465,7 +474,7 @@ def render_destination(request: Request, node):
         f"Availability is always confirmed by the supplier.")
     title = node.get("seo_title") or (
         f"{node.name}{'' if node.type == 'country' else ', ' + country.name} | {SITE_NAME}")
-    hero = node.get("image") or (editorial["image"] if editorial else None)
+    hero = node.get("image") or destination_photo(node) or (editorial["image"] if editorial else None)
     return render(request, "destination_node.html", active="destinations", node=node, country=country,
                   editorial=editorial, intro=intro, hero=hero, restricted=restricted,
                   service_groups=service_groups, landings=[entry for entry in REGISTRY.landings_for(node)
@@ -479,6 +488,11 @@ def render_destination(request: Request, node):
                   description=description, breadcrumbs=trail, structured_data=structured)
 
 
+LANDING_PRIMARY_CATEGORY = {"hotels": "hotels", "villas": "villas", "yacht-rentals": "yachts",
+                            "water-sports": "jet-skis", "desert-safaris": "safari", "restaurants": "restaurants",
+                            "nightlife": "clubs", "car-rentals": "luxury-cars", "chauffeurs": "chauffeur"}
+
+
 def render_landing(request: Request, node, slug: str):
     title_text, groups, legacy = LANDINGS[slug]
     landing = next((entry for entry in REGISTRY.landings_for(node) if entry["slug"] == slug), None)
@@ -488,9 +502,14 @@ def render_landing(request: Request, node, slug: str):
     items = landing["items"]
     trail = _destination_trail(node, (node.name, REGISTRY.url(node)), (title_text, ""))
     group_entries = [REGISTRY.group_by_id[g] for g in groups if g in REGISTRY.group_by_id]
+    primary_category = LANDING_PRIMARY_CATEGORY.get(slug, "")
+    place_path = country.slug if node is country else f"{country.slug}/{node.slug}"
+    specific = resolver.first_image(f"destinations/{place_path}/{slug}")
+    hero_image = resolver.url_for_relative(specific) if specific else resolver.category_image(groups[0], primary_category)
     indexable = any(item.verified for item in items)
     return render(request, "destination_landing.html", active="destinations", node=node, country=country,
                   landing=landing, title_text=title_text, items=items, group_entries=group_entries,
+                  hero_image=hero_image,
                   registry=REGISTRY, request_destination=_request_destination(node),
                   collection_destination=_collection_destination(node),
                   robots="index, follow, max-image-preview:large" if indexable else "noindex, follow",
@@ -567,6 +586,7 @@ def coming_soon(request: Request, slug: str):
     indexable = REGISTRY.indexable(node)
     return render(request, "coming_soon.html", active="destinations", node=node, country=country,
                   anticipated=anticipated, others=others, joined=request.query_params.get("joined") == "1",
+                  hero_image=node.get("image") or destination_photo(node),
                   robots="index, follow" if indexable else "noindex, follow",
                   canonical=f"{base_url()}{REGISTRY.url(node)}",
                   title=node.get("seo_title") or f"{node.name} — coming soon | {SITE_NAME}",

@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% from '_macros.html' import item_card, breadcrumb_trail with context %}
 {% block content %}
+{% if hero_image %}<div class="landing-banner"><img src="{{ hero_image }}" alt="{{ title_text }} in {{ node.name }}" fetchpriority="high" decoding="async"></div>{% endif %}
 <section class="simple-hero page-wrap">
  {{ breadcrumb_trail(breadcrumbs) }}
  <p class="eyebrow">{{ node.name }} · {{ country.name }}</p>

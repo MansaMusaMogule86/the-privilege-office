@@ -253,3 +253,29 @@ def test_registry_rejects_colliding_custom_slugs():
         REGISTRY.reload({}, [{"id": "ma-x", "type": "city", "parent": "ma-souss-massa", "slug": "agadir",
                               "name": "Clash", "status": "live"}])
     refresh_registry()
+
+
+# --------------------------------------------------------------------------- photography slots
+def test_owner_photography_slots_are_picked_up_without_code_changes():
+    from app.catalog import BY_ID
+    from app.media import MEDIA_ROOT, resolver
+
+    created = []
+    try:
+        for rel in ("destinations/greece/mykonos/hero.jpg", "categories/marine/jet-skis/hero.jpg",
+                    "listings/yachts-azimut-63/image1.jpg", "listings/yachts-azimut-63/image2.jpg"):
+            path = MEDIA_ROOT / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if not path.exists():
+                path.write_bytes(b"\xff\xd8\xff")
+                created.append(path)
+        assert '/media/destinations/greece/mykonos/hero.jpg' in client.get("/coming-soon/mykonos").text
+        assert resolver.category_image("marine", "jet-skis") == "/media/categories/marine/jet-skis/hero.jpg"
+        assert resolver.hero("water") == "/media/categories/marine/jet-skis/hero.jpg"
+        item = BY_ID["yachts-azimut-63"]
+        assert resolver.gallery(item)[:2] == ["/media/listings/yachts-azimut-63/image1.jpg",
+                                              "/media/listings/yachts-azimut-63/image2.jpg"]
+        assert resolver.framed(item)
+    finally:
+        for path in created:
+            path.unlink()
