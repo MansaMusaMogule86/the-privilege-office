@@ -13,7 +13,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlencode
+from urllib.parse import parse_qs, quote, urlencode
 from xml.sax.saxutils import escape as xml_escape
 
 from fastapi import FastAPI, HTTPException, Query, Request
@@ -60,7 +60,30 @@ app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 app.mount("/media", StaticFiles(directory=MEDIA_ROOT), name="media")
 views = Jinja2Templates(directory=ROOT / "templates")
 views.env.filters["money"] = lambda value: f"{value:,}" if isinstance(value, (int, float)) else value
+VENUE_CATEGORIES = {"restaurants", "nightclubs", "beach_clubs", "dining_entertainment", "hotels"}
+
+
+def maps_links(item) -> dict | None:
+    """Google Maps links for a physical venue, found by name and area (the imported coordinates are approximate,
+    so Google resolves the actual place). None for services without a fixed address."""
+    if getattr(item, "category", "") not in VENUE_CATEGORIES:
+        return None
+    kind = {"restaurants": "restaurant", "nightclubs": "nightclub", "beach_clubs": "beach club",
+            "dining_entertainment": "restaurant", "hotels": "hotel"}[item.category]
+    name = item.name if kind.split()[-1] in item.name.lower() or "lounge" in item.name.lower() else f"{item.name} {kind}"
+    parts: list[str] = []
+    for part in (name, item.location, "Dubai" if item.country in ("Dubai", "United Arab Emirates") else "",
+                 "United Arab Emirates" if item.country in ("Dubai", "United Arab Emirates") else item.country):
+        part = (part or "").strip()
+        if part and part.lower() not in {p.lower() for p in parts}:
+            parts.append(part)
+    query = quote(", ".join(parts))
+    return {"directions": f"https://www.google.com/maps/dir/?api=1&destination={query}",
+            "view": f"https://www.google.com/maps/search/?api=1&query={query}"}
+
+
 views.env.globals.update(
+    maps_links=maps_links,
     media=resolver,
     categories=CATEGORIES,
     category_labels=CATEGORY_LABELS,

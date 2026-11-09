@@ -40,6 +40,13 @@
    {% if item.capacity %}<div><dt>Capacity</dt><dd>{{ item.capacity }}</dd></div>{% endif %}
    {% if item.price_from %}<div><dt>Indicative</dt><dd>{{ item.price_from }}</dd></div>{% endif %}
   </dl>
+  {% set card_menu = media.menu(item) %}{% set card_maps = maps_links(item) %}
+  {% if card_menu or card_maps %}
+  <div class="card__actions">
+   {% if card_menu %}<button type="button" class="chip chip--action" data-zoom-src="{{ card_menu }}" data-zoom-title="Menu · {{ item.name }}">Menu</button>{% endif %}
+   {% if card_maps %}<a class="chip chip--action" target="_blank" rel="noopener noreferrer" href="{{ card_maps.directions }}" aria-label="Directions to {{ item.name }}">Directions <span aria-hidden="true">↗</span></a>{% endif %}
+  </div>
+  {% endif %}
   <div class="card__foot">
    <span class="card__status">{{ item.status }}</span>
    <button type="button" class="text-action" data-request-item="{{ item.id }}" data-request-name="{{ item.name }}"
@@ -127,7 +134,8 @@
   <button type="button" class="gallery__frame{{ ' is-active' if loop.first }}"
           aria-hidden="{{ 'false' if loop.first else 'true' }}"{{ ' hidden' if not loop.first }}
           aria-label="View image {{ loop.index }} of {{ frames|length }}">
-   <img src="{{ frame }}" alt="{{ item.name }} — image {{ loop.index }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
+   <img src="{{ frame }}" alt="{{ item.name }} — image {{ loop.index }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async"
+       data-zoom-src="{{ frame }}" data-zoom-title="{{ item.name }} · {{ loop.index }} of {{ frames|length }}" data-zoom-group="gallery-{{ item.id }}">
   </button>
   {% endfor %}
   {% if frames|length > 1 %}

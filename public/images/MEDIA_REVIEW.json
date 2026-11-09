@@ -1,0 +1,28 @@
+{
+ "_about": "Manual review of imported venue media (2026-11-10). Files listed here are kept on disk but never shown on the site. Remove an entry (or replace the file) once corrected. reason: not_menu | wrong_venue | promotion | too_small | stock_image | unverified.",
+ "hidden": {
+  "source/nightclubs/Avenue/menu.jpg": {"reason": "not_menu", "note": "Photo of a person on a balcony, not a menu."},
+  "source/nightclubs/Ora/menu.jpg": {"reason": "wrong_venue", "note": "Menu is headed 'SORA by Neera'."},
+  "source/nightclubs/Socialista/menu.jpg": {"reason": "wrong_venue", "note": "Menu is headed 'Cipriani'."},
+  "source/nightclubs/Secret_Room/menu.jpg": {"reason": "unverified", "note": "Menu is headed 'Secret Garden'; confirm it belongs to Secret Room."},
+  "source/nightclubs/Palm_Jumeirah/image1.jpg": {"reason": "stock_image", "note": "Atlantis hotel exterior, not a nightclub."},
+  "source/nightclubs/Palm_Jumeirah/image2.jpg": {"reason": "stock_image", "note": "'Things to do in Palm Jumeirah' graphic."},
+  "source/beach_clubs/African_Queen/menu.jpg": {"reason": "not_menu", "note": "Food photograph."},
+  "source/beach_clubs/Maison_Revka/menu.jpg": {"reason": "not_menu", "note": "Pool and cabana photograph."},
+  "source/beach_clubs/Terra_Solis/menu.jpg": {"reason": "promotion", "note": "Valentine's set-menu offer, not a current menu."},
+  "source/beach_clubs/Nikki_Beach/menu.jpg": {"reason": "too_small", "note": "200 x 200 px, unreadable."},
+  "source/restaurants/Amazonico/menu.jpg": {"reason": "too_small", "note": "200 x 200 px, unreadable."},
+  "source/restaurants/Krasota/menu.jpg": {"reason": "not_menu", "note": "Dining-room photograph."},
+  "source/restaurants/Nazcaa/menu.jpg": {"reason": "promotion", "note": "Christmas set menu, seasonal."},
+  "source/restaurants/Salvaje/menu.jpg": {"reason": "not_menu", "note": "Food photograph."},
+  "source/restaurants/Tattu/menu.jpg": {"reason": "not_menu", "note": "Building photograph."},
+  "source/restaurants/Villa_Coconut/menu.jpg": {"reason": "not_menu", "note": "Food photograph."},
+  "source/restaurants/Woohoo/menu.jpg": {"reason": "not_menu", "note": "Interior photograph."}
+ },
+ "notes": {
+  "source/nightclubs/Code/image2.jpg": "Identical to Soho_Garden/image1.jpg; both venues are in the same complex, confirm which it shows.",
+  "source/nightclubs/Code/menu.jpg": "Identical to Soho_Garden/menu.jpg (champagne and wine list).",
+  "source/beach_clubs/Nobu_by_the_beach/menu.jpg": "Identical to restaurants/Nobu/menu.jpg.",
+  "nightclubs-palm-jumeirah": "Catalogue entry is an area, not a venue; consider removing it from the nightclub collection."
+ }
+}

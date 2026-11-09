@@ -277,7 +277,27 @@
  <span aria-hidden="true">✳</span><small>Private request</small>
 </button>
 
+<dialog class="zoomer" id="zoomer" aria-labelledby="zoomer-title">
+ <div class="zoomer__bar">
+  <p class="zoomer__title" id="zoomer-title"></p>
+  <div class="zoomer__tools">
+   <button type="button" data-zoom-action="out" aria-label="Zoom out">−</button>
+   <span class="zoomer__level" data-zoom-level aria-live="polite">100%</span>
+   <button type="button" data-zoom-action="in" aria-label="Zoom in">+</button>
+   <button type="button" data-zoom-action="fit">Fit</button>
+   <a class="zoomer__full" data-zoom-full href="#" target="_blank" rel="noopener">Full size <span aria-hidden="true">↗</span></a>
+   <button type="button" class="zoomer__close" data-zoom-action="close" aria-label="Close">✕</button>
+  </div>
+ </div>
+ <div class="zoomer__stage" data-zoom-stage>
+  <img class="zoomer__img" data-zoom-img alt="" draggable="false">
+  <button type="button" class="zoomer__nav zoomer__nav--prev" data-zoom-action="prev" aria-label="Previous image" hidden>←</button>
+  <button type="button" class="zoomer__nav zoomer__nav--next" data-zoom-action="next" aria-label="Next image" hidden>→</button>
+ </div>
+ <p class="zoomer__hint">Scroll or pinch to zoom · drag to move · double-tap to zoom in · Esc to close</p>
+</dialog>
 <script src="/static/js/app.js?v=9" defer></script>
+<script src="/static/js/zoom.js?v=1" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

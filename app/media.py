@@ -95,6 +95,16 @@ def asset_mode() -> str:
 
 
 @lru_cache(maxsize=1)
+def media_review() -> dict[str, dict]:
+    """Files hidden after manual review (wrong venue, not a menu, stock images…): public/images/MEDIA_REVIEW.json."""
+    path = MEDIA_ROOT / "MEDIA_REVIEW.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("hidden", {})
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+@lru_cache(maxsize=1)
 def asset_index() -> dict[str, str]:
     """id -> path relative to public/images, from CATALOG_ASSET_INDEX.json."""
     index_path = PUBLIC / "CATALOG_ASSET_INDEX.json"
@@ -126,7 +136,8 @@ class MediaResolver:
         return f"{MEDIA_URL}/{str(relative).strip('/')}"
 
     def exists(self, relative: str) -> bool:
-        return bool(relative) and (self.root / str(relative).strip("/")).exists()
+        relative = str(relative).strip("/")
+        return bool(relative) and relative not in media_review() and (self.root / relative).exists()
 
     def best(self, relative: str) -> str:
         """Prefer imported source photography, fall back to the designed preview plate."""
@@ -231,17 +242,19 @@ class MediaResolver:
         return len(self.frames_for(item)) > 1
 
     def menu(self, item) -> str:
-        relative = self.relative_for(item)
-        if not relative:
+        """URL of a real menu for this venue, or ''.
+
+        Only genuine menus count: an owner upload (listings/<id>/menu.*) or an imported source menu that passed
+        review (MEDIA_REVIEW.json). Designed "menu awaiting import" plates are never offered as a menu.
+        """
+        owned = self.first_image(f"listings/{getattr(item, 'id', '')}", ("menu",))
+        if owned:
+            return self.url_for_relative(owned)
+        source_dir = getattr(item, "source_dir", "") or ""
+        if not source_dir:
             return ""
-        parent = Path(relative).parent
-        if parent == Path("."):
-            return ""
-        for name in ("menu.jpg", "menu.png", "menu.webp"):
-            found = self.best(f"{parent.as_posix()}/{name}")
-            if found:
-                return self.url_for_relative(found)
-        return ""
+        found = self.first_image(f"source/{getattr(item, 'category', '')}/{source_dir}", ("menu",))
+        return self.url_for_relative(found) if found else ""
 
     def framed(self, item) -> bool:
         """True when the item has real photography of its own (not a designed plate)."""

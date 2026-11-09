@@ -319,3 +319,43 @@ def test_sitemap_lists_new_pages():
             assert f"{path}</loc>" not in xml  # private utility page, noindex
         else:
             assert f"{path}</loc>" in xml
+
+
+# --------------------------------------------------------------------------- menus, maps and the zoom viewer
+def test_reviewed_wrong_menus_are_never_shown():
+    from app.catalog import BY_ID
+    from app.media import media_review, resolver
+
+    hidden = media_review()
+    assert "source/nightclubs/Ora/menu.jpg" in hidden and "source/nightclubs/Socialista/menu.jpg" in hidden
+    for item_id in ("nightclubs-ora", "nightclubs-socialista", "nightclubs-avenue", "restaurants-salvaje"):
+        assert resolver.menu(BY_ID[item_id]) == ""
+        page = client.get(f"/experience/{item_id}").text
+        assert "View menu" not in page and 'id="menu"' not in page
+
+
+def test_designed_menu_plates_are_not_offered_as_menus():
+    from types import SimpleNamespace
+
+    from app.media import resolver
+
+    fake = SimpleNamespace(id="none", category="nightclubs", source_dir="", hotel_file="")
+    assert resolver.menu(fake) == ""
+
+
+def test_venue_pages_offer_google_maps_directions():
+    from app.catalog import BY_ID
+    from app.main import maps_links
+
+    links = maps_links(BY_ID["restaurants-nobu"])
+    assert links["directions"].startswith("https://www.google.com/maps/dir/?api=1&destination=Nobu%20restaurant")
+    assert "Atlantis%20The%20Palm" in links["directions"]
+    assert maps_links(BY_ID["cars-rolls-royce-ghost"]) is None       # no fixed address for a rental car
+    page = client.get("/experience/restaurants-nobu").text
+    assert "Take me there" in page and "openstreetmap" not in page
+
+
+def test_zoom_viewer_is_on_every_page_and_menus_open_it():
+    page = client.get("/").text
+    assert 'id="zoomer"' in page and "/static/js/zoom.js" in page
+    assert client.get("/static/js/zoom.js").status_code == 200

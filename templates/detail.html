@@ -24,9 +24,12 @@
            data-request-category="{{ item.category }}" data-request-destination="{{ item.country }}">
     Request availability <span aria-hidden="true">↗</span>
    </button>
-   {% if item.coordinates %}
-   <a class="btn btn-outline" target="_blank" rel="noopener noreferrer"
-      href="https://www.openstreetmap.org/?mlat={{ item.coordinates.lat }}&mlon={{ item.coordinates.lng }}#map=16/{{ item.coordinates.lat }}/{{ item.coordinates.lng }}">View on map</a>
+   {% set maps = maps_links(item) %}
+   {% if menu_image %}
+   <button type="button" class="btn btn-outline" data-zoom-src="{{ menu_image }}" data-zoom-title="Menu · {{ item.name }}">View menu</button>
+   {% endif %}
+   {% if maps %}
+   <a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="{{ maps.directions }}">Take me there <span aria-hidden="true">↗</span></a>
    {% endif %}
    <button type="button" class="btn btn-ghost" data-share="{{ item.name }}" data-share-url="{{ item.url }}">Share</button>
   </div>
@@ -65,11 +68,27 @@
   </div>
 
   {% if menu_image %}
-  <div class="detail-menu">
+  <div class="detail-menu" id="menu">
    <p class="eyebrow">Menu on file</p>
-   <img src="{{ menu_image }}" alt="Menu for {{ item.name }}" loading="lazy" decoding="async">
+   <button type="button" class="detail-menu__open" data-zoom-src="{{ menu_image }}" data-zoom-title="Menu · {{ item.name }}"
+           aria-label="Open the {{ item.name }} menu full screen">
+    <img src="{{ menu_image }}" alt="Menu for {{ item.name }}" loading="lazy" decoding="async">
+    <span class="detail-menu__hint">Tap to open and zoom <span aria-hidden="true">⤢</span></span>
+   </button>
    <p class="fine-print">Source menu image. Dishes, prices and service times change; the venue confirms the
     current menu before your visit.</p>
+  </div>
+  {% endif %}
+  {% if maps %}
+  <div class="detail-map">
+   <p class="eyebrow">Getting there</p>
+   <p><strong>{{ item.name }}</strong>{% if item.location %} · {{ item.location }}{% endif %}</p>
+   <div class="detail-map__actions">
+    <a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="{{ maps.directions }}">Take me there <span aria-hidden="true">↗</span></a>
+    <a class="underlined-link" target="_blank" rel="noopener noreferrer" href="{{ maps.view }}">View on Google Maps <span aria-hidden="true">↗</span></a>
+   </div>
+   <p class="fine-print">Opens Google Maps with directions from where you are. Confirm the entrance with your
+    booking — some venues sit inside hotels or larger complexes.</p>
   </div>
   {% endif %}
 
@@ -112,6 +131,7 @@
   <strong>{{ item.name }}</strong>
   <span>{{ item.status }}</span>
  </div>
+ {% if maps %}<a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="{{ maps.directions }}" aria-label="Directions to {{ item.name }}">Directions</a>{% endif %}
  <button type="button" class="btn btn-gold" data-request-item="{{ item.id }}" data-request-name="{{ item.name }}"
          data-request-category="{{ item.category }}" data-request-destination="{{ item.country }}">
   Request <span aria-hidden="true">↗</span>
