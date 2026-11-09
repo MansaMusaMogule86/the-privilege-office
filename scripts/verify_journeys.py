@@ -1,4 +1,4 @@
-﻿"""Browser-level journey verification against a locally started server.
+"""Browser-level journey verification against a locally started server.
 
 Starts the app with uvicorn on a free port, then exercises the critical journeys in a real
 browser (Chromium via Playwright) and prints a pass/fail report. Exits non-zero if any
@@ -27,7 +27,7 @@ RESULTS: list[tuple[str, bool, str]] = []
 
 def record(name: str, ok: bool, detail: str = "") -> None:
     RESULTS.append((name, ok, detail))
-    print(f"[{'PASS' if ok else 'FAIL'}] {name}{(' â€” ' + detail) if detail else ''}")
+    print(f"[{'PASS' if ok else 'FAIL'}] {name}{(' — ' + detail) if detail else ''}")
 
 
 def free_port(preferred: int) -> int:

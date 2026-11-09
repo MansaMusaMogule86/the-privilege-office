@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ROUTES: dict[str, str] = {
     "home": "/",
     "destinations": "/destinations",
-    "destination-dubai": "/destinations/dubai",
+    "destination-dubai": "/destinations/uae/dubai",
     "destination-sri-lanka": "/destinations/sri-lanka",
     "nightlife-hub": "/nightlife",
     "listing-restaurants": "/collections/restaurants",

@@ -1,4 +1,4 @@
-﻿"""Stress the write paths: concurrent enquiries, malformed payloads, and method misuse.
+"""Stress the write paths: concurrent enquiries, malformed payloads, and method misuse.
 
 A single SQLite file backing an enquiry queue must survive simultaneous submissions from
 several guests. This script fires parallel requests at a live server and reports any 5xx,
@@ -67,7 +67,7 @@ def wait_for_server(base: str, timeout: float = 45.0) -> bool:
 
 
 def stored_enquiries(database: Path) -> int:
-    """Count rows written to the queue file â€” proof that accepted requests really persisted."""
+    """Count rows written to the queue file — proof that accepted requests really persisted."""
     if not database.exists():
         return 0
     with sqlite3.connect(database) as connection:
@@ -94,7 +94,7 @@ def valid_payload(index: int) -> dict:
     return {
         "name": f"Concurrent Guest {index}",
         "email": f"guest{index}@example.com",
-        "message": f"Concurrent submission number {index} â€” please verify the queue write path.",
+        "message": f"Concurrent submission number {index} — please verify the queue write path.",
         "consent": True,
         "category": "hotels",
     }

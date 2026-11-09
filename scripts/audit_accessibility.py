@@ -1,4 +1,4 @@
-﻿"""Heuristic accessibility and HTML integrity audit across the public routes.
+"""Heuristic accessibility and HTML integrity audit across the public routes.
 
 Checks, per page:
   * images without an alt attribute
@@ -36,9 +36,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 ROUTES = [
-    "/", "/travel", "/experiences", "/nightlife", "/business", "/destinations", "/destinations/dubai",
+    "/", "/travel", "/experiences", "/nightlife", "/business", "/destinations", "/destinations/uae",
     "/explore", "/search?q=villa", "/flights", "/private-jets", "/visas", "/passport-atlas",
     "/concierge", "/membership", "/about", "/journal", "/request", "/privacy", "/terms", "/office",
+    "/contact", "/how-it-works", "/faq", "/partners", "/services", "/request-status", "/cookies",
+    "/accessibility", "/cancellation-policy", "/stays", "/transport", "/coming-soon/bali",
+    "/destinations/uae/dubai", "/destinations/morocco/marrakech", "/destinations/uae/dubai/yacht-rentals",
     "/collections/restaurants", "/collections/cars", "/collections/hotels", "/collections/yachts",
     "/collections/jets", "/collections/events",
     "/experience/restaurants-nobu", "/experience/cars-rolls-royce-ghost", "/experience/jets-cessna-citation-m2",

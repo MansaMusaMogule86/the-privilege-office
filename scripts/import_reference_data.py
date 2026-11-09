@@ -1,4 +1,4 @@
-﻿"""Import the structured reference datasets used to enrich the service catalogue.
+"""Import the structured reference datasets used to enrich the service catalogue.
 
 Fetches the machine-readable datasets behind the imported source catalogue (hotels, yachts,
 activities, car sections, aircraft, free zones, venues) into `public/datasets/` together with a

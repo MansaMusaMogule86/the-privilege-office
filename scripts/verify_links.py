@@ -1,4 +1,4 @@
-﻿"""Crawl the site and report broken internal links, assets and API responses.
+"""Crawl the site and report broken internal links, assets and API responses.
 
 Starts the application on a free port, walks every public route plus the whole catalogue,
 extracts every internal href/src/form action, requests each one and prints a report.
@@ -33,6 +33,8 @@ SEED_PATHS = [
     "/explore", "/search", "/flights", "/private-jets", "/visas", "/passport-atlas",
     "/concierge", "/membership", "/about", "/journal", "/journal/reading-charter-terms",
     "/request", "/privacy", "/terms", "/office", "/not-a-real-page",
+    "/contact", "/how-it-works", "/faq", "/partners", "/services", "/request-status", "/cookies",
+    "/accessibility", "/cancellation-policy",
 ]
 
 SKIP_PREFIXES = ("mailto:", "tel:", "javascript:", "data:", "https://fonts.", "#")

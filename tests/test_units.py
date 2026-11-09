@@ -162,3 +162,16 @@ def test_export_escapes_formula_injection():
     rows = [line for line in store.export_csv().splitlines() if reference in line]
     assert rows and "'=cmd" in rows[0]
 
+
+
+def test_forwarded_for_is_ignored_unless_proxy_is_trusted(monkeypatch):
+    from types import SimpleNamespace
+
+    from app import security
+
+    request = SimpleNamespace(headers={"x-forwarded-for": "1.2.3.4, 10.0.0.9"},
+                              client=SimpleNamespace(host="203.0.113.7"))
+    monkeypatch.delenv("TPO_TRUST_PROXY", raising=False)
+    assert security.client_ip(request) == "203.0.113.7"
+    monkeypatch.setenv("TPO_TRUST_PROXY", "true")
+    assert security.client_ip(request) == "10.0.0.9"

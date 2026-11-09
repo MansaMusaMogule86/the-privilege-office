@@ -33,6 +33,8 @@ PUBLIC_ROUTES = [
     "/experience/restaurants-nobu", "/experience/cars-rolls-royce-ghost", "/experience/yachts-azimut-63",
     "/experience/jets-cessna-citation-m2", "/office", "/robots.txt", "/sitemap.xml",
     "/api/health", "/api/catalog", "/api/search?q=yacht", "/api/facets/cars",
+    "/how-it-works", "/faq", "/partners", "/services", "/request-status", "/cookies",
+    "/accessibility", "/cancellation-policy", "/contact-us", "/track", "/dining", "/jets",
 ]
 
 
@@ -224,8 +226,16 @@ def test_security_headers_are_present():
     assert "frame-ancestors 'none'" in csp
 
 
+def all_sitemaps() -> str:
+    import re
+    index = client.get("/sitemap.xml").text
+    assert "<sitemapindex" in index
+    return "".join(client.get(loc.split("theprivilegeoffice.com", 1)[1]).text
+                   for loc in re.findall(r"<loc>([^<]+)</loc>", index))
+
+
 def test_sitemap_and_robots_are_consistent():
-    sitemap = client.get("/sitemap.xml").text
+    sitemap = all_sitemaps()
     assert "/experience/restaurants-nobu" in sitemap
     assert "/destinations/sri-lanka" in sitemap
     robots = client.get("/robots.txt").text
@@ -247,3 +257,65 @@ def test_media_and_static_assets_are_served():
     assert client.get("/static/css/style.css").status_code == 200
     assert client.get("/static/js/app.js").status_code == 200
 
+
+
+
+NEW_PAGES = {
+    "/contact": "Every route leads here",
+    "/how-it-works": "Confirmation later",
+    "/faq": "Clear answers",
+    "/partners": "stand behind",
+    "/services": "arrange.",
+    "/request-status": "stands today",
+    "/cookies": "Cookie notice",
+    "/accessibility": "Accessibility statement",
+    "/cancellation-policy": "Cancellation and refunds",
+}
+
+
+@pytest.mark.parametrize("path,marker", NEW_PAGES.items())
+def test_new_pages_render_real_content(path, marker):
+    response = client.get(path)
+    assert response.status_code == 200
+    assert marker in response.text
+    assert "built-in method" not in response.text
+
+
+def test_contact_is_a_page_not_a_redirect():
+    response = client.get("/contact", follow_redirects=False)
+    assert response.status_code == 200
+
+
+@pytest.mark.parametrize("path", ["/", "/about", "/membership", "/destinations/dubai", "/concierge"])
+def test_no_dict_method_leaks_into_copy(path):
+    text = client.get(path).text
+    assert "built-in method" not in text
+    assert "\u00e2\u20ac" not in text and "\u00c3" not in text  # no mojibake
+
+
+def test_request_status_lookup_requires_matching_email():
+    store.init()
+    created = client.post("/api/enquiries", json={
+        "name": "Status Tester", "email": "status@example.com", "message": "Checking the status page.",
+        "consent": True})
+    reference = created.json()["reference"]
+    ok = client.post("/request-status", data={"reference": reference.lower(), "email": "STATUS@example.com"})
+    assert ok.status_code == 200
+    assert "New enquiry" in ok.text
+    assert "Checking the status page." not in ok.text  # contents are never shown
+    wrong = client.post("/request-status", data={"reference": reference, "email": "other@example.com"})
+    assert wrong.status_code == 404
+    missing = client.post("/request-status", data={"reference": "", "email": ""})
+    assert missing.status_code == 422
+    foreign = client.post("/request-status", data={"reference": reference, "email": "status@example.com"},
+                          headers={"origin": "https://attacker.example"})
+    assert foreign.status_code == 403
+
+
+def test_sitemap_lists_new_pages():
+    xml = all_sitemaps()
+    for path in NEW_PAGES:
+        if path == "/request-status":
+            assert f"{path}</loc>" not in xml  # private utility page, noindex
+        else:
+            assert f"{path}</loc>" in xml
