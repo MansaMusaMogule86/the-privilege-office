@@ -1,4 +1,4 @@
-﻿"""SQLite persistence for enquiries, internal notes and activity history.
+"""SQLite persistence for enquiries, internal notes and activity history.
 
 The schema is created on first use and extended in place, so an existing
 data/privilege.sqlite3 from an earlier build keeps working. Every statistic exposed to
@@ -91,7 +91,52 @@ def init() -> None:
               action TEXT NOT NULL,
               detail TEXT NOT NULL DEFAULT ''
             )""")
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS waitlist (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              destination_id TEXT NOT NULL,
+              email TEXT NOT NULL,
+              name TEXT NOT NULL DEFAULT '',
+              interests TEXT NOT NULL DEFAULT '[]',
+              created_at TEXT NOT NULL,
+              UNIQUE (destination_id, email)
+            )""")
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS destination_settings (
+              node_id TEXT PRIMARY KEY,
+              status TEXT NOT NULL DEFAULT '',
+              seo_title TEXT NOT NULL DEFAULT '',
+              seo_description TEXT NOT NULL DEFAULT '',
+              intro TEXT NOT NULL DEFAULT '',
+              content_status TEXT NOT NULL DEFAULT '',
+              image TEXT NOT NULL DEFAULT '',
+              updated_at TEXT NOT NULL,
+              updated_by TEXT NOT NULL DEFAULT 'office'
+            )""")
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS destination_custom (
+              id TEXT PRIMARY KEY,
+              type TEXT NOT NULL,
+              parent TEXT,
+              slug TEXT NOT NULL,
+              name TEXT NOT NULL,
+              status TEXT NOT NULL DEFAULT 'planned',
+              continent TEXT NOT NULL DEFAULT '',
+              summary TEXT NOT NULL DEFAULT '',
+              created_at TEXT NOT NULL
+            )""")
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS admin_audit (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              created_at TEXT NOT NULL,
+              actor TEXT NOT NULL DEFAULT 'office',
+              entity TEXT NOT NULL,
+              entity_id TEXT NOT NULL,
+              before TEXT NOT NULL DEFAULT '{}',
+              after TEXT NOT NULL DEFAULT '{}'
+            )""")
         for statement in (
+            "CREATE INDEX IF NOT EXISTS idx_waitlist_destination ON waitlist(destination_id)",
             "CREATE INDEX IF NOT EXISTS idx_enquiries_created ON enquiries(created_at DESC)",
             "CREATE INDEX IF NOT EXISTS idx_enquiries_status ON enquiries(status)",
             "CREATE INDEX IF NOT EXISTS idx_enquiries_category ON enquiries(category)",
@@ -156,6 +201,27 @@ def get_enquiry(ref: str) -> dict | None:
     with connect() as db:
         row = db.execute("SELECT * FROM enquiries WHERE id = ?", (ref,)).fetchone()
     return dict(row) if row else None
+
+
+def public_status(ref: str, email: str) -> dict | None:
+    """Return only the stage of a request, and only when the reference and email both match.
+
+    Nothing from the request body, notes, supplier or budget is exposed: a client sees where the request is,
+    never what our office has recorded about it.
+    """
+    ref = (ref or "").strip().upper()
+    email = (email or "").strip().lower()
+    if not ref or not email:
+        return None
+    with connect() as db:
+        row = db.execute("SELECT id, created_at, updated_at, email, category, status FROM enquiries WHERE id = ?",
+                         (ref,)).fetchone()
+    if not row or (row["email"] or "").strip().lower() != email:
+        return None
+    status = row["status"] if row["status"] in STATUSES else "new"
+    return {"reference": row["id"], "created_at": row["created_at"], "updated_at": row["updated_at"],
+            "category": row["category"], "status": status, "status_label": STATUS_LABELS[status],
+            "stage": STATUSES.index(status)}
 
 
 def notes_for(ref: str) -> list[dict]:
@@ -265,3 +331,100 @@ def health() -> tuple[bool, str]:
 init()
 
 
+
+
+# ---------------------------------------------------------------------------
+# Waitlist, destination configuration and admin audit
+# ---------------------------------------------------------------------------
+SETTING_FIELDS = ("status", "seo_title", "seo_description", "intro", "content_status", "image")
+
+
+def add_waitlist(destination_id: str, email: str, name: str = "", interests: list[str] | None = None) -> bool:
+    """Register interest once per destination and address. Returns False if already registered."""
+    with connect() as db:
+        cursor = db.execute(
+            "INSERT OR IGNORE INTO waitlist (destination_id, email, name, interests, created_at) VALUES (?,?,?,?,?)",
+            (destination_id, email.strip().lower(), name[:140], json.dumps(interests or []), now_iso()))
+        db.commit()
+        return cursor.rowcount == 1
+
+
+def waitlist(destination_id: str = "", limit: int = 1000) -> list[dict]:
+    with connect() as db:
+        if destination_id:
+            rows = db.execute("SELECT * FROM waitlist WHERE destination_id = ? ORDER BY created_at DESC LIMIT ?",
+                              (destination_id, limit)).fetchall()
+        else:
+            rows = db.execute("SELECT * FROM waitlist ORDER BY created_at DESC LIMIT ?", (limit,)).fetchall()
+    return [dict(row) for row in rows]
+
+
+def waitlist_counts() -> dict[str, int]:
+    with connect() as db:
+        rows = db.execute("SELECT destination_id, COUNT(*) AS n FROM waitlist GROUP BY destination_id").fetchall()
+    return {row["destination_id"]: row["n"] for row in rows}
+
+
+def waitlist_csv() -> str:
+    out = io.StringIO()
+    writer = csv.writer(out)
+    writer.writerow(["destination_id", "email", "name", "interests", "created_at"])
+    for row in waitlist(limit=100000):
+        writer.writerow([row["destination_id"], row["email"], row["name"],
+                         ";".join(json.loads(row["interests"] or "[]")), row["created_at"]])
+    return out.getvalue()
+
+
+def destination_settings() -> dict[str, dict]:
+    with connect() as db:
+        rows = db.execute("SELECT * FROM destination_settings").fetchall()
+    return {row["node_id"]: {field: row[field] for field in SETTING_FIELDS if row[field]} for row in rows}
+
+
+def save_destination_settings(node_id: str, values: dict, actor: str = "office") -> None:
+    clean = {field: (values.get(field) or "").strip() for field in SETTING_FIELDS}
+    with connect() as db:
+        before = db.execute("SELECT * FROM destination_settings WHERE node_id = ?", (node_id,)).fetchone()
+        db.execute(
+            """INSERT INTO destination_settings (node_id, status, seo_title, seo_description, intro, content_status,
+                   image, updated_at, updated_by) VALUES (?,?,?,?,?,?,?,?,?)
+               ON CONFLICT(node_id) DO UPDATE SET status=excluded.status, seo_title=excluded.seo_title,
+                   seo_description=excluded.seo_description, intro=excluded.intro,
+                   content_status=excluded.content_status, image=excluded.image,
+                   updated_at=excluded.updated_at, updated_by=excluded.updated_by""",
+            (node_id, *[clean[field] for field in SETTING_FIELDS], now_iso(), actor))
+        db.execute("INSERT INTO admin_audit (created_at, actor, entity, entity_id, before, after) VALUES (?,?,?,?,?,?)",
+                   (now_iso(), actor, "destination_settings", node_id,
+                    json.dumps({field: before[field] for field in SETTING_FIELDS} if before else {}),
+                    json.dumps(clean)))
+        db.commit()
+
+
+def custom_destinations() -> list[dict]:
+    with connect() as db:
+        rows = db.execute("SELECT * FROM destination_custom ORDER BY created_at").fetchall()
+    return [{key: row[key] for key in row.keys() if key != "created_at"} for row in rows]
+
+
+def add_custom_destination(row: dict, actor: str = "office") -> None:
+    with connect() as db:
+        db.execute("""INSERT INTO destination_custom (id, type, parent, slug, name, status, continent, summary,
+                      created_at) VALUES (?,?,?,?,?,?,?,?,?)""",
+                   (row["id"], row["type"], row.get("parent"), row["slug"], row["name"], row["status"],
+                    row.get("continent", ""), row.get("summary", ""), now_iso()))
+        db.execute("INSERT INTO admin_audit (created_at, actor, entity, entity_id, before, after) VALUES (?,?,?,?,?,?)",
+                   (now_iso(), actor, "destination_custom", row["id"], "{}", json.dumps(row)))
+        db.commit()
+
+
+def remove_custom_destination(node_id: str) -> None:
+    """Used only to roll back a row the registry rejected in the same request."""
+    with connect() as db:
+        db.execute("DELETE FROM destination_custom WHERE id = ?", (node_id,))
+        db.commit()
+
+
+def admin_audit(limit: int = 50) -> list[dict]:
+    with connect() as db:
+        rows = db.execute("SELECT * FROM admin_audit ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+    return [dict(row) for row in rows]

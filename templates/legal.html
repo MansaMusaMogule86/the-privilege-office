@@ -5,8 +5,8 @@
  {{ breadcrumb_trail(breadcrumbs) }}
  <p class="eyebrow">{{ document.status }}</p>
  <h1>{{ document.title }}</h1>
- <p>This document is published as a working template. It must be reviewed by qualified legal counsel before it
-  governs a commercial service.</p>
+ {% if 'template' in document.status|lower %}<p>This document is published as a working template. It must be reviewed by qualified legal counsel before it
+  governs a commercial service.</p>{% endif %}
 </section>
 
 <section class="page-wrap section legal">
@@ -18,8 +18,11 @@
   <ul class="tick-list">
    <li><a href="/privacy">Privacy notice</a></li>
    <li><a href="/terms">Terms of service</a></li>
-   <li><a href="/about">How we work</a></li>
-   <li><a href="/request">Contact the office</a></li>
+   <li><a href="/cookies">Cookie notice</a></li>
+   <li><a href="/cancellation-policy">Cancellation and refunds</a></li>
+   <li><a href="/accessibility">Accessibility statement</a></li>
+   <li><a href="/how-it-works">How it works</a></li>
+   <li><a href="/contact">Contact the office</a></li>
   </ul>
   <p class="fine-print">Data protection is operational, not decorative: enquiries are held in our own database,
    passport photographs never leave your browser, and payment card details are never collected on this site.</p>

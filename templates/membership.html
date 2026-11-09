@@ -19,7 +19,7 @@
   <article class="pillar" style="--delay:{{ loop.index0 * 70 }}ms">
    <span class="pillar__index">0{{ loop.index }}</span>
    <h2 class="pillar__title">{{ pillar.title }}</h2>
-   <p>{{ pillar.copy }}</p>
+   <p>{{ pillar["copy"] }}</p>
   </article>
   {% endfor %}
  </div>

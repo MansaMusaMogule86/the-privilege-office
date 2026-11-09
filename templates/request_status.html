@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">Request status</p>
+ <h1>Where your request<br><em>stands today.</em></h1>
+ <p>Enter the reference you received and the email address you submitted with. For your privacy this page shows
+  only the stage of the request, never its contents.</p>
+</section>
+
+<section class="page-wrap section request-page">
+ <aside class="request-page__aside">
+  <p class="eyebrow">What the stages mean</p>
+  <ol class="step-list">
+   {% for step in process %}
+   <li><span>0{{ loop.index }}</span><div><strong>{{ step.title }}</strong><p>{{ step["copy"]|truncate(110) }}</p></div></li>
+   {% endfor %}
+  </ol>
+  <a class="underlined-link" href="/how-it-works">How it works in full <span aria-hidden="true">↗</span></a>
+ </aside>
+
+ <div>
+  <form class="enquiry-form enquiry-form--page" method="post" action="/request-status">
+   <div class="field-row">
+    <label class="field"><span>Reference number *</span>
+     <input name="reference" required maxlength="20" value="{{ reference }}" placeholder="TPO-1A2B3C4D" autocomplete="off" spellcheck="false"></label>
+    <label class="field"><span>Email used for the request *</span>
+     <input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+   </div>
+   <button class="btn btn-gold btn-block" type="submit">Check status <span aria-hidden="true">↗</span></button>
+   {% if error %}<p class="form-status form-status--error" role="alert">{{ error }}</p>{% endif %}
+  </form>
+
+  {% if result %}
+  <div class="status-card" role="status">
+   <p class="eyebrow">Reference {{ result.reference }}</p>
+   <h2>{{ result.status_label }}</h2>
+   <p class="muted-copy">{{ category_labels.get(result.category) or category_labels_extra.get(result.category, result.category|replace('_', ' ')|capitalize) }}
+    · received {{ result.created_at[:10] }}{% if result.updated_at and result.updated_at[:10] != result.created_at[:10] %} · last updated {{ result.updated_at[:10] }}{% endif %}</p>
+   <ol class="status-track" aria-label="Request progress">
+    {% for step in process %}
+    <li class="{{ 'is-done' if loop.index0 < result.stage else ('is-current' if loop.index0 == result.stage else '') }}"{% if loop.index0 == result.stage %} aria-current="step"{% endif %}>
+     <span>{{ step.title }}</span>
+    </li>
+    {% endfor %}
+   </ol>
+   <p class="fine-print">A stage of “Confirmed” means the supplier has confirmed in writing. Until then, nothing is
+    booked. Questions about this request? <a class="underlined-link" href="/contact">Contact the office</a> and quote
+    the reference.</p>
+  </div>
+  {% endif %}
+ </div>
+</section>
+{% endblock %}

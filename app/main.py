@@ -1,4 +1,4 @@
-﻿"""The Privilege Office: private concierge enquiry platform.
+"""The Privilege Office: private concierge enquiry platform.
 
 Server-rendered FastAPI application. No claim of live booking is made anywhere until a
 verified supplier integration exists; the interface keeps enquiry, quotation and
@@ -7,7 +7,9 @@ confirmation distinct at every step.
 from __future__ import annotations
 
 import os
+import re
 import sqlite3
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -41,7 +43,11 @@ from .catalog import (
     search_items,
     world_groups,
 )
+from .integrations import travelpayouts
 from .media import HERO_IMAGE, MEDIA_ROOT, resolver
+from .registry import CONTENT_STATUSES, GROUP_LANDING, LANDINGS, REGISTRY, RegistryError
+from .registry import PAGE_TYPES as PLACE_PAGE_TYPES
+from .registry import STATUSES as REGISTRY_STATUSES
 from .taxonomy import CATEGORIES, FILTER_FIELDS, SORTS, WORLDS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,42 +75,70 @@ views.env.globals.update(
 )
 
 NAV = [
+    {"label": "Home", "url": "/", "key": "home", "mega": ""},
     {"label": "Destinations", "url": "/destinations", "key": "destinations", "mega": "destinations"},
-    {"label": "Travel", "url": "/travel", "key": "travel", "mega": "travel"},
     {"label": "Experiences", "url": "/experiences", "key": "experiences", "mega": "experiences"},
-    {"label": "Dining & Nightlife", "url": "/nightlife", "key": "dining", "mega": "dining"},
-    {"label": "Visas & Passports", "url": "/visas", "key": "visas", "mega": "visas"},
-    {"label": "Business Services", "url": "/business", "key": "business", "mega": "business"},
-    {"label": "Private Concierge", "url": "/concierge", "key": "concierge", "mega": ""},
+    {"label": "Stays", "url": "/stays", "key": "stays", "mega": "stays"},
+    {"label": "Transport", "url": "/transport", "key": "transport", "mega": "transport"},
+    {"label": "Concierge", "url": "/concierge", "key": "concierge", "mega": "concierge"},
+    {"label": "About", "url": "/about", "key": "about", "mega": ""},
+    {"label": "Contact", "url": "/contact", "key": "contact", "mega": ""},
 ]
 
 MEGA_LINKS = {
-    "visas": [
-        {"label": "Global mobility desk", "url": "/visas"},
-        {"label": "Passport atlas", "url": "/passport-atlas"},
-        {"label": "Document checklists", "url": "/visas#checklists"},
-        {"label": "Photo preparation", "url": "/visas#photo-studio"},
-        {"label": "Start a visa enquiry", "url": "/request?category=visas"},
+    "experiences": [
+        {"label": "Dining & nightlife", "url": "/nightlife"},
+        {"label": "Restaurants", "url": "/collections/restaurants"},
+        {"label": "Beach clubs", "url": "/collections/beach_clubs"},
+        {"label": "Events & celebrations", "url": "/collections/events"},
+        {"label": "All services", "url": "/services"},
     ],
-    "business": [
-        {"label": "Business & relocation", "url": "/collections/business"},
-        {"label": "Corporate concierge", "url": "/experience/business-corporate-concierge"},
-        {"label": "Commercial enquiries", "url": "/request?category=business"},
+    "stays": [
+        {"label": "Hotels & resorts", "url": "/collections/hotels"},
+        {"label": "Private villas", "url": "/collections/villas"},
+        {"label": "Request a residence", "url": "/request?category=villas"},
     ],
-    "destinations": [],
-    "travel": [
+    "transport": [
         {"label": "Flight planning", "url": "/flights"},
         {"label": "Private aviation", "url": "/private-jets"},
         {"label": "Yachts & charters", "url": "/collections/yachts"},
         {"label": "Chauffeur & transfers", "url": "/collections/chauffeurs"},
     ],
+    "concierge": [
+        {"label": "Private concierge desk", "url": "/concierge"},
+        {"label": "Visas & passports", "url": "/visas"},
+        {"label": "Passport atlas", "url": "/passport-atlas"},
+        {"label": "Business services", "url": "/business"},
+        {"label": "Membership", "url": "/membership"},
+        {"label": "Track a request", "url": "/request-status"},
+    ],
+    "destinations": [],
 }
 
-COUNTRIES = [
-    {"slug": entry["slug"], "name": entry["name"], "region": entry["region"],
-     "caption": entry["caption"], "status": entry["status"], "image": entry["image"]}
-    for entry in content.DESTINATIONS
-]
+# Editorial destination guides that moved into the registry hierarchy.
+LEGACY_DESTINATION_REDIRECTS = {"dubai": "/destinations/uae/dubai"}
+MARKET_IMAGES = {"ae": "dubai", "ma": "morocco", "lk": "sri-lanka"}
+MARKET_LINES = {"ae": "Seven emirates", "ma": "Twelve regions", "lk": "Nine provinces"}
+
+# Destination options for enquiry forms (stored verbatim on the enquiry; keep stable for the office filters).
+REQUEST_DESTINATIONS = ["Dubai", "Other UAE Emirates", "Morocco", "Sri Lanka", "Coming-soon destination",
+                        "Other destination"]
+
+
+def market_cards() -> list[dict]:
+    """The live markets, for navigation, the home hero and the destination directory."""
+    cards = []
+    for node in REGISTRY.markets:
+        editorial = content.DESTINATION_BY_SLUG.get(MARKET_IMAGES.get(node.id, ""), {})
+        cards.append({"slug": node.slug, "url": REGISTRY.url(node), "name": node.name,
+                      "region": MARKET_LINES.get(node.id, node.get("continent", "")),
+                      "caption": node.get("intro") or editorial.get("caption", ""),
+                      "status": STATUS_LABELS_SHORT[REGISTRY.status(node)],
+                      "image": node.get("image") or editorial.get("image", "/static/img/editorial-trust.jpg")})
+    return cards
+
+
+STATUS_LABELS_SHORT = {"live": "Live", "coming_soon": "Coming soon", "planned": "Planned"}
 
 FOOTER_LINKS = [
     {"title": "Discover", "links": [
@@ -119,9 +153,24 @@ FOOTER_LINKS = [
         {"label": "Membership", "url": "/membership"},
         {"label": "Destinations", "url": "/destinations"},
         {"label": "Our philosophy", "url": "/about"},
+        {"label": "How it works", "url": "/how-it-works"},
         {"label": "Make a request", "url": "/request"},
     ]},
+    {"title": "Support", "links": [
+        {"label": "Contact", "url": "/contact"},
+        {"label": "Questions", "url": "/faq"},
+        {"label": "Request status", "url": "/request-status"},
+        {"label": "All services", "url": "/services"},
+        {"label": "Partner with us", "url": "/partners"},
+    ]},
 ]
+
+
+NOINDEX_PATHS = {"/search", "/request-status"}
+
+
+STAY_CATEGORIES = ("hotels", "villas")
+TRANSPORT_CATEGORIES = ("cars", "chauffeurs", "jets", "flights", "yachts")
 
 
 def base_url() -> str:
@@ -136,7 +185,10 @@ def render(request: Request, view: str, **context: Any):
         "brand": SITE_NAME,
         "nav": NAV,
         "mega_links": MEGA_LINKS,
-        "countries": COUNTRIES,
+        "countries": market_cards(),
+        "request_destinations": REQUEST_DESTINATIONS,
+        "coming_soon_count": len(REGISTRY.previews),
+        "search_console_token": os.environ.get("TPO_SEARCH_CONSOLE_TOKEN", "").strip(),
         "groups": GROUPS,
         "worlds": WORLDS,
         "categories": CATEGORIES,
@@ -150,18 +202,25 @@ def render(request: Request, view: str, **context: Any):
         "contact_email": CONTACT_EMAIL,
         "title": f"{SITE_NAME} | Privately arranged",
         "description": "A private concierge for travel, luxury experiences, reservations, mobility and "
-                       "business services in Dubai, Sri Lanka and beyond.",
+                       "business services across the UAE, Morocco and Sri Lanka.",
         "og_type": "website",
         "structured_data": [],
         "mega_groups": {
-            "travel": world_groups("travel"),
             "experiences": world_groups("experiences"),
-            "dining": world_groups("dining"),
-            "business": world_groups("business"),
+            "stays": [group for group in GROUPS if group["slug"] in STAY_CATEGORIES],
+            "transport": [group for group in GROUPS if group["slug"] in TRANSPORT_CATEGORIES],
+            "concierge": world_groups("business"),
         },
         "concierge_status": concierge.provider_status(),
         "counts": COUNTS,
+        "robots": "index, follow, max-image-preview:large",
     }
+    # Parameterised views (filters, sorts, internal search, prefilled forms) are not indexed: the canonical
+    # URL already points at the clean path, and empty filter combinations must never compete in search.
+    if request.url.query and "robots" not in context:
+        data["robots"] = "noindex, follow"
+    if request.url.path in NOINDEX_PATHS or request.url.path.startswith("/office"):
+        data["robots"] = "noindex, nofollow" if request.url.path.startswith("/office") else "noindex, follow"
     data.update(context)
     response = views.TemplateResponse(request, view, data)
     security.apply_security_headers(response)
@@ -204,8 +263,8 @@ def home(request: Request):
         request, "home.html",
         active="home",
         title=f"{SITE_NAME} | Everything, exceptionally arranged",
-        description="A private office for travel, dining, experiences, private aviation, yachts, mobility and "
-                    "business services. Requests reviewed by people, in Dubai, Sri Lanka and beyond.",
+        description="A private office for stays, experiences, yachts, aviation and transport across the UAE, "
+                    "Morocco and Sri Lanka. Every request reviewed by a person.",
         hero_image=HERO_IMAGE,
         featured_dining=HOME_FEATURED,
         editor_picks=EDITOR_PICKS,
@@ -231,6 +290,32 @@ def travel(request: Request):
                   page_intro="From your first flight to the last transfer, one office oversees every detail.",
                   cards=world_groups("travel"), hero_image=resolver.hero("jets"),
                   breadcrumbs=breadcrumbs(("Home", "/"), ("Travel", "")))
+
+
+@app.get("/stays", response_class=HTMLResponse)
+def stays(request: Request):
+    return render(request, "hub.html", active="stays", page_key="stays",
+                  title=f"Stays | {SITE_NAME}",
+                  description="Hotels, resorts, private villas, riads and residences, requested against your dates "
+                              "and confirmed by the property before anything is committed.",
+                  page_title="Stays, privately arranged",
+                  page_intro="Suites, villas and residences requested for your dates and party, confirmed in writing.",
+                  cards=[group for group in GROUPS if group["slug"] in STAY_CATEGORIES],
+                  hero_image=resolver.hero("villas"),
+                  breadcrumbs=breadcrumbs(("Home", "/"), ("Stays", "")))
+
+
+@app.get("/transport", response_class=HTMLResponse)
+def transport(request: Request):
+    return render(request, "hub.html", active="transport", page_key="transport",
+                  title=f"Transport | {SITE_NAME}",
+                  description="Car rentals, chauffeurs, airport transfers, private aviation, flights and yacht "
+                              "charters, coordinated by one office.",
+                  page_title="Every journey, accounted for",
+                  page_intro="From the airport kerb to the marina berth, one office holds the timings.",
+                  cards=[group for group in GROUPS if group["slug"] in TRANSPORT_CATEGORIES],
+                  hero_image=resolver.hero("cars"),
+                  breadcrumbs=breadcrumbs(("Home", "/"), ("Transport", "")))
 
 
 @app.get("/experiences", response_class=HTMLResponse)
@@ -271,24 +356,307 @@ def business_hub(request: Request):
 
 @app.get("/destinations", response_class=HTMLResponse)
 def destinations(request: Request):
-    return render(request, "destinations.html", active="destinations",
+    markets = []
+    for node in REGISTRY.markets:
+        regions = REGISTRY.children_of(node, "region")
+        markets.append({
+            "node": node, "url": REGISTRY.url(node), "label": node.get("region_label", "Region"),
+            "regions": [{"name": r.name, "url": REGISTRY.url(r)} for r in regions],
+            "places": sum(len([c for c in REGISTRY.children_of(r, "city") if not REGISTRY.merged_into_parent(c)])
+                          for r in regions),
+            "item_count": len(REGISTRY.items_for(node))})
+    previews = _preview_cards()
+    continents: dict[str, list] = {}
+    for card in previews:
+        continents.setdefault(card["continent"], []).append(card)
+    return render(request, "destinations.html", active="destinations", markets=markets, continents=continents,
                   title=f"Destinations | {SITE_NAME}",
-                  description="Dubai, Sri Lanka and Morocco: destination knowledge, local suppliers and "
-                              "privately arranged experiences.",
+                  description="The United Arab Emirates, Morocco and Sri Lanka — every emirate, region and "
+                              "province — plus the destinations we are preparing next.",
                   breadcrumbs=breadcrumbs(("Home", "/"), ("Destinations", "")))
+
+
+DESTINATION_TYPE_LABELS = {"country": "Country", "region": "Region", "district": "District", "city": "City",
+                           "area": "Area", "zone": "Destination"}
+
+
+def _preview_cards() -> list[dict]:
+    order = ["Europe", "Asia", "Indian Ocean & Africa", "Americas"]
+    cards = []
+    for node in REGISTRY.previews.values():
+        country = REGISTRY.country_of(node)
+        cards.append({"node": node, "name": node.name, "url": REGISTRY.url(node),
+                      "country": country.name if country is not node else "",
+                      "continent": node.get("continent", "Elsewhere"), "summary": node.get("summary", ""),
+                      "image": node.get("image")})
+    cards.sort(key=lambda c: (order.index(c["continent"]) if c["continent"] in order else 99, c["name"]))
+    return cards
+
+
+def _request_destination(node) -> str:
+    """Map a registry node onto the enquiry form's destination options."""
+    if REGISTRY.status(node) == "coming_soon":
+        return "Coming-soon destination"
+    country = REGISTRY.country_of(node)
+    if country.id == "ae":
+        region = REGISTRY.region_of(node)
+        return "Dubai" if region is None or region.id == "ae-dubai" else "Other UAE Emirates"
+    return {"lk": "Sri Lanka", "ma": "Morocco"}.get(country.id, "Other destination")
+
+
+def _collection_destination(node) -> str:
+    """The legacy catalogue's country value used by /collections filters."""
+    return {"ae": "Dubai", "lk": "Sri Lanka", "ma": "Morocco"}.get(REGISTRY.country_of(node).id, "")
+
+
+def _region_label(node) -> str:
+    return REGISTRY.country_of(node).get("region_label", "Region")
+
+
+def _destination_trail(node, *extra):
+    chain = [parent for parent in REGISTRY.ancestors(node) if REGISTRY.url(parent)]
+    return breadcrumbs(("Home", "/"), ("Destinations", "/destinations"),
+                       *[(parent.name, REGISTRY.url(parent)) for parent in chain], *extra)
+
+
+def render_destination(request: Request, node):
+    country = REGISTRY.country_of(node)
+    trail = _destination_trail(node, (node.name, ""))
+    editorial_slug = REGISTRY.editorial_slug(node)
+    editorial = content.DESTINATION_BY_SLUG.get(editorial_slug) if editorial_slug else None
+    restricted = REGISTRY.is_restricted(node)
+    service_groups = []
+    for group in REGISTRY.groups_for(country):
+        if group["id"] == "audience":
+            continue
+        cov = REGISTRY.coverage(node, group)
+        landing = GROUP_LANDING.get(group["id"])
+        service_groups.append({"group": group, "coverage": cov,
+                               "landing": f"{REGISTRY.url(node)}/{landing}" if landing and cov["count"] else ""})
+    items = REGISTRY.items_for(node)
+    merged = [c for c in node.children if REGISTRY.merged_into_parent(c)]
+    if node.type == "country":
+        children = {"regions": REGISTRY.children_of(node, "region")}
+    elif node.type == "region":
+        children = {"cities": [c for c in REGISTRY.children_of(node, "city") if c not in merged],
+                    "districts": REGISTRY.children_of(node, "district"),
+                    "zones": REGISTRY.children_of(node, "zone"),
+                    "areas": [a for city in merged for a in REGISTRY.children_of(city, "area")]}
+    else:
+        children = {"areas": REGISTRY.children_of(node, "area")}
+    parent = REGISTRY.nodes.get(node.parent) if node.parent else None
+    siblings = [sibling for sibling in (parent.children if parent else REGISTRY.markets)
+                if sibling.type == node.type and sibling.id != node.id and REGISTRY.url(sibling)
+                and not REGISTRY.merged_into_parent(sibling)][:8]
+    indexable = REGISTRY.indexable(node)
+    structured = [breadcrumb_schema(trail)]
+    intro = node.get("intro") or (editorial["intro"] if editorial else "")
+    if indexable:
+        place = {"@context": "https://schema.org", "@type": "TouristDestination", "name": node.name,
+                 "url": f"{base_url()}{REGISTRY.url(node)}"}
+        if parent:
+            place["containedInPlace"] = {"@type": "Place", "name": parent.name}
+        if intro:
+            place["description"] = intro
+        structured.append(place)
+    type_label = _region_label(node) if node.type == "region" else DESTINATION_TYPE_LABELS[node.type]
+    description = node.get("seo_description") or intro or (
+        f"{node.name}, {country.name}: what the office can arrange, reference entries and private requests. "
+        f"Availability is always confirmed by the supplier.")
+    title = node.get("seo_title") or (
+        f"{node.name}{'' if node.type == 'country' else ', ' + country.name} | {SITE_NAME}")
+    hero = node.get("image") or (editorial["image"] if editorial else None)
+    return render(request, "destination_node.html", active="destinations", node=node, country=country,
+                  editorial=editorial, intro=intro, hero=hero, restricted=restricted,
+                  service_groups=service_groups, landings=[entry for entry in REGISTRY.landings_for(node)
+                                                         if entry["items"]],
+                  items=items[:9], item_total=len(items), children=children, siblings=siblings,
+                  registry=REGISTRY, type_label=type_label, indexable=indexable,
+                  robots="index, follow, max-image-preview:large" if indexable else "noindex, follow",
+                  request_destination=_request_destination(node),
+                  collection_destination=_collection_destination(node),
+                  canonical=f"{base_url()}{REGISTRY.url(node)}", og_image=hero, title=title,
+                  description=description, breadcrumbs=trail, structured_data=structured)
+
+
+def render_landing(request: Request, node, slug: str):
+    title_text, groups, legacy = LANDINGS[slug]
+    landing = next((entry for entry in REGISTRY.landings_for(node) if entry["slug"] == slug), None)
+    if landing is None:
+        raise HTTPException(404)
+    country = REGISTRY.country_of(node)
+    items = landing["items"]
+    trail = _destination_trail(node, (node.name, REGISTRY.url(node)), (title_text, ""))
+    group_entries = [REGISTRY.group_by_id[g] for g in groups if g in REGISTRY.group_by_id]
+    indexable = any(item.verified for item in items)
+    return render(request, "destination_landing.html", active="destinations", node=node, country=country,
+                  landing=landing, title_text=title_text, items=items, group_entries=group_entries,
+                  registry=REGISTRY, request_destination=_request_destination(node),
+                  collection_destination=_collection_destination(node),
+                  robots="index, follow, max-image-preview:large" if indexable else "noindex, follow",
+                  canonical=f"{base_url()}{landing['url']}",
+                  title=f"{title_text} in {node.name} | {SITE_NAME}",
+                  description=f"{title_text} in {node.name}, {country.name}: reference entries and private "
+                              f"requests. Availability and terms are confirmed by each supplier.",
+                  breadcrumbs=trail, structured_data=[breadcrumb_schema(trail)])
 
 
 @app.get("/destinations/{slug}", response_class=HTMLResponse)
 def destination(request: Request, slug: str):
-    entry = content.DESTINATION_BY_SLUG.get(slug)
-    if not entry:
+    if slug in LEGACY_DESTINATION_REDIRECTS:
+        return RedirectResponse(LEGACY_DESTINATION_REDIRECTS[slug], status_code=301)
+    node = REGISTRY.resolve(slug)
+    if not node:
+        preview = REGISTRY.previews.get(slug)
+        if preview:
+            return RedirectResponse(REGISTRY.url(preview), status_code=302)
         raise HTTPException(404)
-    trail = breadcrumbs(("Home", "/"), ("Destinations", "/destinations"), (entry["name"], ""))
-    return render(request, "destination.html", active="destinations", country=entry,
-                  items=query_items(destination=entry["name"])[:9],
-                  title=f"{entry['name']} | {SITE_NAME}", description=entry["intro"],
-                  og_image=entry["image"], breadcrumbs=trail,
-                  structured_data=[breadcrumb_schema(trail)])
+    if REGISTRY.status(node) == "coming_soon":
+        return RedirectResponse(REGISTRY.url(node), status_code=302)
+    return render_destination(request, node)
+
+
+@app.get("/destinations/{country}/{place}", response_class=HTMLResponse)
+def destination_place(request: Request, country: str, place: str):
+    node = REGISTRY.resolve(country, place)
+    if not node and place in LANDINGS:
+        market = REGISTRY.resolve(country)
+        if market and REGISTRY.status(market) == "live":
+            return render_landing(request, market, place)
+    if not node:
+        raise HTTPException(404)
+    return render_destination(request, node)
+
+
+@app.get("/destinations/{country}/{place}/{third}", response_class=HTMLResponse)
+def destination_landing(request: Request, country: str, place: str, third: str):
+    if third in LANDINGS:
+        node = REGISTRY.resolve(country, place)
+        if node:
+            return render_landing(request, node, third)
+    legacy = REGISTRY.legacy_city(country, place, third)   # old /{country}/{region}/{city} URLs
+    if legacy and REGISTRY.url(legacy):
+        return RedirectResponse(REGISTRY.url(legacy), status_code=301)
+    raise HTTPException(404)
+
+
+# ---------------------------------------------------------------------------
+# Coming-soon previews and waitlist
+# ---------------------------------------------------------------------------
+@app.get("/coming-soon", response_class=HTMLResponse)
+def coming_soon_index(request: Request):
+    return RedirectResponse("/destinations#coming-soon", status_code=302)
+
+
+@app.get("/coming-soon/{slug}", response_class=HTMLResponse)
+def coming_soon(request: Request, slug: str):
+    node = REGISTRY.previews.get(slug)
+    if not node:
+        # A destination that has since gone live keeps working from its old preview URL.
+        live = next((n for n in REGISTRY.nodes.values()
+                     if n.slug == slug and n.type in ("country", *PLACE_PAGE_TYPES) and REGISTRY.status(n) == "live"
+                     and n.get("summary")), None)
+        if live and REGISTRY.url(live):
+            return RedirectResponse(REGISTRY.url(live), status_code=301)
+        raise HTTPException(404)
+    country = REGISTRY.country_of(node)
+    trail = breadcrumbs(("Home", "/"), ("Destinations", "/destinations"), ("Coming soon", "/destinations#coming-soon"),
+                        (node.name, ""))
+    anticipated = [REGISTRY.group_by_id[g] for g in node.get("anticipated", []) if g in REGISTRY.group_by_id]
+    others = [card for card in _preview_cards() if card["node"] is not node][:6]
+    indexable = REGISTRY.indexable(node)
+    return render(request, "coming_soon.html", active="destinations", node=node, country=country,
+                  anticipated=anticipated, others=others, joined=request.query_params.get("joined") == "1",
+                  robots="index, follow" if indexable else "noindex, follow",
+                  canonical=f"{base_url()}{REGISTRY.url(node)}",
+                  title=node.get("seo_title") or f"{node.name} — coming soon | {SITE_NAME}",
+                  description=node.get("seo_description") or
+                  f"{node.get('summary', node.name)} The Privilege Office is preparing services here; join the "
+                  "waitlist to hear first.",
+                  breadcrumbs=trail, structured_data=[breadcrumb_schema(trail)])
+
+
+class WaitlistSignup(BaseModel):
+    email: EmailStr
+    destination: str = Field(min_length=1, max_length=80)
+    name: str = Field(default="", max_length=140)
+    interests: list[str] = Field(default_factory=list, max_length=20)
+    consent: bool = False
+    website: str = Field(default="", max_length=200)
+
+
+@app.post("/api/waitlist")
+def join_waitlist(request: Request, payload: WaitlistSignup):
+    if not security.origin_allowed(request):
+        return JSONResponse({"error": "Invalid request origin."}, status_code=403)
+    if payload.website:
+        return JSONResponse({"ok": True}, status_code=202)
+    if not payload.consent:
+        raise HTTPException(422, "Consent is required.")
+    node = REGISTRY.previews.get(payload.destination)
+    if not node:
+        raise HTTPException(404, "Unknown destination.")
+    if not security.rate_limit(f"waitlist-{security.client_ip(request)}",
+                               limit=security.env_limit("TPO_LIMIT_WAITLIST", 10),
+                               window=security.env_limit("TPO_LIMIT_WINDOW_SECONDS", 900)):
+        raise HTTPException(429, "Too many requests.")
+    interests = [g for g in payload.interests if g in REGISTRY.group_by_id][:20]
+    created = store.add_waitlist(node.id, str(payload.email), payload.name.strip(), interests)
+    return {"ok": True, "already_registered": not created,
+            "message": f"You are on the list for {node.name}. We will write only when there is something real "
+                       "to tell you."}
+
+
+@app.post("/coming-soon/{slug}/waitlist")
+async def join_waitlist_form(request: Request, slug: str):
+    """No-JavaScript fallback for the waitlist form."""
+    node = REGISTRY.previews.get(slug)
+    if not node:
+        raise HTTPException(404)
+    if not security.origin_allowed(request):
+        raise HTTPException(403)
+    form = parse_qs((await request.body()).decode("utf-8", "replace"))
+    first = {key: values[0] for key, values in form.items()}
+    if first.get("website"):
+        return RedirectResponse(f"{REGISTRY.url(node)}?joined=1", status_code=303)
+    try:
+        signup = WaitlistSignup(email=first.get("email", ""), destination=slug, name=first.get("name", ""),
+                                interests=form.get("interests", []), consent=first.get("consent") == "on")
+    except ValueError:
+        return RedirectResponse(f"{REGISTRY.url(node)}?error=email#waitlist", status_code=303)
+    if not signup.consent:
+        return RedirectResponse(f"{REGISTRY.url(node)}?error=consent#waitlist", status_code=303)
+    if not security.rate_limit(f"waitlist-{security.client_ip(request)}",
+                               limit=security.env_limit("TPO_LIMIT_WAITLIST", 10),
+                               window=security.env_limit("TPO_LIMIT_WINDOW_SECONDS", 900)):
+        raise HTTPException(429, "Too many requests.")
+    store.add_waitlist(node.id, str(signup.email), signup.name.strip(),
+                       [g for g in signup.interests if g in REGISTRY.group_by_id])
+    return RedirectResponse(f"{REGISTRY.url(node)}?joined=1#waitlist", status_code=303)
+
+
+@app.get("/api/destinations")
+def api_destinations():
+    """The public registry: hierarchy, slugs and URLs. Coverage detail stays in the office desk."""
+    return {
+        "version": REGISTRY.version,
+        "taxonomy_version": REGISTRY.taxonomy_version,
+        "destinations": [
+            {"id": node.id, "type": node.type, "parent": node.parent, "name": node.name, "slug": node.slug,
+             "url": REGISTRY.url(node), "iso_3166_2": node.get("iso_3166_2"),
+             "indexable": REGISTRY.indexable(node), "restricted": REGISTRY.is_restricted(node)}
+            for node in REGISTRY.nodes.values()
+        ],
+    }
+
+
+@app.get("/api/taxonomy")
+def api_taxonomy():
+    return {"version": REGISTRY.taxonomy_version,
+            "groups": [{"id": group["id"], "name": group["name"], "countries": group.get("countries"),
+                        "categories": [{key: value for key, value in child.items() if key != "legacy"}
+                                       for child in group["children"]]}
+                       for group in REGISTRY.groups]}
 
 
 def _listing_context(request: Request, category: str = "") -> dict:
@@ -394,22 +762,37 @@ def experience(request: Request, item_id: str):
         related += [candidate for candidate in same_category if candidate not in related][:3 - len(related)]
     trail = breadcrumbs(("Home", "/"), (CATEGORY_LABELS.get(item.category, "Collection"),
                                         f"/collections/{item.category}"), (item.name, ""))
-    schema = {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "name": item.name,
-        "description": item.description,
-        "category": CATEGORY_LABELS.get(item.category, item.category),
-        "areaServed": item.country,
-        "provider": {"@type": "Organization", "name": SITE_NAME, "url": base_url()},
-        "offers": {"@type": "Offer", "availability": "https://schema.org/PreOrder",
-                   "description": "Arranged by request. Availability and pricing are confirmed by the supplier."},
-    }
+    # Reference entries are not our services and carry no confirmed offer, so no Service/Offer markup is
+    # emitted for them: only the breadcrumb, which the page facts fully support.
+    indexable = item_indexable(item)
+    category_label = CATEGORY_LABELS.get(item.category, "Collection")
     return render(request, "detail.html", active="explore", item=item, gallery=gallery,
                   related=related, menu_image=resolver.menu(item),
-                  title=f"{item.name} | {SITE_NAME}", description=item.description[:300],
+                  title=_item_title(item, category_label), description=item.description[:300],
                   og_image=gallery[0] if gallery else "/static/img/privilege-logo-original.png",
-                  breadcrumbs=trail, structured_data=[schema, breadcrumb_schema(trail)])
+                  robots="index, follow, max-image-preview:large" if indexable else "noindex, follow",
+                  breadcrumbs=trail, structured_data=[breadcrumb_schema(trail)])
+
+
+_NAME_USE = Counter(item.name for item in ALL)
+
+
+def _item_title(item, category_label: str) -> str:
+    long_form = f"{item.name} · {category_label} | {SITE_NAME}"
+    if len(long_form) <= 65 or _NAME_USE[item.name] > 1:
+        return long_form
+    return f"{item.name} | {SITE_NAME}"
+
+
+_DESCRIPTION_USE = Counter(item.description.strip() for item in ALL)
+
+
+def item_indexable(item) -> bool:
+    """Index a catalogue entry only when it has its own description and sits in one of our markets.
+
+    Entries sharing templated copy are useful to browse but are thin as landing pages.
+    """
+    return _DESCRIPTION_USE[item.description.strip()] == 1 and REGISTRY.locate(item) is not None
 
 
 # Preserved redirect map from the original routing, plus friendly aliases.
@@ -421,7 +804,6 @@ REDIRECTS = {
     "/restaurants": "/collections/restaurants",
     "/lounges": "/collections/nightclubs",
     "/visa-services": "/visas",
-    "/contact": "/request",
     "/collections/nightlife": "/collections/nightclubs",
     "/collections/beach-clubs": "/collections/beach_clubs",
     "/collections/dinner-and-shows": "/collections/dining_entertainment",
@@ -431,6 +813,29 @@ REDIRECTS = {
     "/collections/sky-experiences": "/collections/air",
     "/collections/desert-adventures": "/collections/desert",
     "/collections/properties": "/collections/villas",
+    "/contact-us": "/contact",
+    "/dining": "/nightlife",
+    "/villas": "/collections/villas",
+    "/cars": "/collections/cars",
+    "/chauffeurs": "/collections/chauffeurs",
+    "/transfers": "/collections/chauffeurs",
+    "/jets": "/private-jets",
+    "/nightclubs": "/collections/nightclubs",
+    "/beach-clubs": "/collections/beach_clubs",
+    "/events": "/collections/events",
+    "/wellness": "/collections/wellness",
+    "/faqs": "/faq",
+    "/process": "/how-it-works",
+    "/suppliers": "/partners",
+    "/partnerships": "/partners",
+    "/status": "/request-status",
+    "/track": "/request-status",
+    "/privacy-policy": "/privacy",
+    "/terms-of-service": "/terms",
+    "/cookie-policy": "/cookies",
+    "/refunds": "/cancellation-policy",
+    "/cancellations": "/cancellation-policy",
+    "/office/login": "/office",
 }
 
 
@@ -569,6 +974,157 @@ def terms(request: Request):
                   description="Terms governing use of this enquiry platform.")
 
 
+@app.get("/cookies", response_class=HTMLResponse)
+def cookies(request: Request):
+    trail = breadcrumbs(("Home", "/"), ("Cookie notice", ""))
+    return render(request, "legal.html", active="legal", document=content.LEGAL["cookies"],
+                  title=f"Cookie notice | {SITE_NAME}", breadcrumbs=trail,
+                  description="The cookies and similar technologies this website uses, and why.")
+
+
+@app.get("/accessibility", response_class=HTMLResponse)
+def accessibility(request: Request):
+    trail = breadcrumbs(("Home", "/"), ("Accessibility", ""))
+    return render(request, "legal.html", active="legal", document=content.LEGAL["accessibility"],
+                  title=f"Accessibility statement | {SITE_NAME}", breadcrumbs=trail,
+                  description="How this website is built and checked for accessibility, and how to report a "
+                              "problem.")
+
+
+@app.get("/cancellation-policy", response_class=HTMLResponse)
+def cancellation_policy(request: Request):
+    trail = breadcrumbs(("Home", "/"), ("Cancellation and refunds", ""))
+    return render(request, "legal.html", active="legal", document=content.LEGAL["cancellation"],
+                  title=f"Cancellation and refunds | {SITE_NAME}", breadcrumbs=trail,
+                  description="How changes, cancellations and refunds work before and after confirmation.")
+
+
+# ---------------------------------------------------------------------------
+# Contact, process, FAQ, partners, services and request status
+# ---------------------------------------------------------------------------
+def contact_details() -> dict:
+    """Optional direct lines, shown only when the operator configures them."""
+    phone = os.environ.get("TPO_CONTACT_PHONE", "").strip()
+    whatsapp = os.environ.get("TPO_CONTACT_WHATSAPP", "").strip()
+    digits = "".join(ch for ch in whatsapp if ch.isdigit())
+    return {
+        "email": CONTACT_EMAIL,
+        "phone": phone,
+        "phone_href": "tel:" + "".join(ch for ch in phone if ch.isdigit() or ch == "+") if phone else "",
+        "whatsapp": whatsapp,
+        "whatsapp_href": f"https://wa.me/{digits}" if digits else "",
+        "address": os.environ.get("TPO_CONTACT_ADDRESS", "").strip(),
+    }
+
+
+@app.get("/contact", response_class=HTMLResponse)
+def contact(request: Request):
+    trail = breadcrumbs(("Home", "/"), ("Contact", ""))
+    schema = {
+        "@context": "https://schema.org", "@type": "ContactPage", "name": f"Contact {SITE_NAME}",
+        "url": f"{base_url()}/contact", "about": organisation_schema(),
+    }
+    return render(request, "contact.html", active="contact", contact=content.CONTACT, details=contact_details(),
+                  title=f"Contact the office | {SITE_NAME}",
+                  description="How to reach The Privilege Office: private requests, the concierge desk, visa and "
+                              "mobility support, and supplier partnerships.",
+                  breadcrumbs=trail, structured_data=[schema, breadcrumb_schema(trail)])
+
+
+@app.get("/how-it-works", response_class=HTMLResponse)
+def how_it_works(request: Request):
+    trail = breadcrumbs(("Home", "/"), ("How it works", ""))
+    schema = {
+        "@context": "https://schema.org", "@type": "HowTo", "name": "How a request works at The Privilege Office",
+        "step": [{"@type": "HowToStep", "position": index + 1, "name": step["title"], "text": step["copy"]}
+                 for index, step in enumerate(content.PROCESS)],
+    }
+    return render(request, "how_it_works.html", active="about", process=content.PROCESS, trust=content.TRUST,
+                  title=f"How it works | {SITE_NAME}",
+                  description="From request to review, quotation, confirmation and delivery: what happens at each "
+                              "stage and who is responsible for what.",
+                  breadcrumbs=trail, structured_data=[schema, breadcrumb_schema(trail)])
+
+
+@app.get("/faq", response_class=HTMLResponse)
+def faq_page(request: Request):
+    trail = breadcrumbs(("Home", "/"), ("Questions", ""))
+    schema = {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": question,
+                        "acceptedAnswer": {"@type": "Answer", "text": answer}}
+                       for group in content.FAQ_GROUPS for question, answer in group["items"]],
+    }
+    return render(request, "faq.html", active="about", faq_groups=content.FAQ_GROUPS,
+                  title=f"Frequently asked questions | {SITE_NAME}",
+                  description="Answers on requests, bookings, prices, payment, visas, documents and privacy.",
+                  breadcrumbs=trail, structured_data=[schema, breadcrumb_schema(trail)])
+
+
+@app.get("/partners", response_class=HTMLResponse)
+def partners(request: Request):
+    trail = breadcrumbs(("Home", "/"), ("Partners", ""))
+    return render(request, "partners.html", active="partners", partners=content.PARTNERS,
+                  title=f"Supplier partnerships | {SITE_NAME}",
+                  description="Hotels, venues, operators and advisers who would like to work with The Privilege "
+                              "Office: what we look for and how verification works.",
+                  breadcrumbs=trail, structured_data=[breadcrumb_schema(trail)])
+
+
+@app.get("/services", response_class=HTMLResponse)
+def services(request: Request):
+    trail = breadcrumbs(("Home", "/"), ("All services", ""))
+    sections = [{"key": key, **meta, "groups": world_groups(key)} for key, meta in WORLDS.items()]
+    return render(request, "services.html", active="services", sections=sections,
+                  title=f"All services | {SITE_NAME}",
+                  description="Every collection the office arranges: travel, stays, aviation, yachts, dining, "
+                              "nightlife, experiences, mobility and business services.",
+                  breadcrumbs=trail, structured_data=[breadcrumb_schema(trail)])
+
+
+def _status_page(request: Request, *, result: dict | None = None, error: str = "", reference: str = "",
+                 status_code: int = 200):
+    trail = breadcrumbs(("Home", "/"), ("Request status", ""))
+    response = render(request, "request_status.html", active="concierge", result=result, error=error,
+                      reference=reference, process=content.PROCESS, category_labels_extra={
+                          "concierge": "Private concierge", "visas": "Visa or mobility support",
+                          "membership": "Membership enquiry", "partnership": "Partnership enquiry"},
+                      title=f"Request status | {SITE_NAME}",
+                      description="Check the stage of a request using its reference number and your email.",
+                      breadcrumbs=trail, structured_data=[breadcrumb_schema(trail)])
+    response.headers["Cache-Control"] = "no-store"
+    response.status_code = status_code
+    return response
+
+
+@app.get("/request-status", response_class=HTMLResponse)
+def request_status(request: Request):
+    return _status_page(request, reference=request.query_params.get("ref", "").strip()[:20])
+
+
+@app.post("/request-status", response_class=HTMLResponse)
+async def request_status_lookup(request: Request):
+    if not security.origin_allowed(request):
+        return _status_page(request, error="This form must be submitted from our website.", status_code=403)
+    form = parse_qs((await request.body()).decode("utf-8", "replace"))
+    reference = (form.get("reference", [""])[0] or "").strip().upper()[:20]
+    email = (form.get("email", [""])[0] or "").strip()[:200]
+    if not reference or not email:
+        return _status_page(request, reference=reference, status_code=422,
+                            error="Enter both your reference number and the email address you used.")
+    ip = security.client_ip(request)
+    if not security.rate_limit(f"status-{ip}", limit=security.env_limit("TPO_LIMIT_STATUS", 20),
+                               window=security.env_limit("TPO_LIMIT_WINDOW_SECONDS", 900)):
+        return _status_page(request, reference=reference, status_code=429,
+                            error="Too many lookups. Please wait a few minutes or contact the office directly.")
+    result = store.public_status(reference, email)
+    if not result:
+        # Same message whether the reference or the email is wrong, so neither can be probed.
+        return _status_page(request, reference=reference, status_code=404,
+                            error="We could not match that reference and email. Check both and try again.")
+    return _status_page(request, result=result, reference=reference)
+
+
 # ---------------------------------------------------------------------------
 # Private office
 # ---------------------------------------------------------------------------
@@ -674,6 +1230,139 @@ def require_office_mutation(request: Request, submitted_csrf: str = "") -> None:
     token = submitted_csrf or request.headers.get("x-csrf-token", "")
     if not security.csrf_valid(request, token):
         raise HTTPException(403, "Invalid or missing CSRF token.")
+
+
+# ---------------------------------------------------------------------------
+# Office: destination management and waitlist
+# ---------------------------------------------------------------------------
+NODE_TYPES_CREATABLE = ("country", "region", "city", "zone", "area")
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
+def refresh_registry() -> None:
+    """Re-apply office configuration on top of the reviewed JSON registry."""
+    REGISTRY.reload(store.destination_settings(), store.custom_destinations())
+
+
+def _office_page(request: Request, view: str, **context):
+    if not security.admin_configured() or not security.request_authenticated(request):
+        return RedirectResponse("/office", status_code=303)
+    return render(request, view, active="office", logged_in=True,
+                  csrf_token=security.issue_csrf(request.cookies.get(security.SESSION_COOKIE, "")),
+                  canonical=f"{base_url()}/office", **context)
+
+
+@app.get("/office/destinations", response_class=HTMLResponse)
+def office_destinations(request: Request):
+    params = request.query_params
+    selected = REGISTRY.nodes.get(params.get("id", ""))
+    status_filter = params.get("status", "")
+    counts = store.waitlist_counts()
+    rows = []
+    for node in REGISTRY.nodes.values():
+        if node.type not in ("country", "region", "city", "zone"):
+            continue
+        status = REGISTRY.status(node)
+        if status_filter and status != status_filter:
+            continue
+        rows.append({"node": node, "status": status, "url": REGISTRY.url(node), "indexable": REGISTRY.indexable(node),
+                     "items": len(REGISTRY.items_for(node)), "waitlist": counts.get(node.id, 0),
+                     "depth": len(REGISTRY.ancestors(node)), "override": node.id in REGISTRY.settings,
+                     "custom": any(row["id"] == node.id for row in REGISTRY.custom)})
+    totals = Counter(REGISTRY.status(n) for n in REGISTRY.nodes.values() if n.type in ("country", "region", "city", "zone"))
+    seo = {"indexable": sum(1 for r in rows if r["indexable"]),
+           "noindex_live": sum(1 for r in rows if r["status"] == "live" and not r["indexable"]),
+           "missing_meta": sum(1 for r in rows if r["indexable"] and not r["node"].get("seo_description")),
+           "drafts": sum(1 for r in rows if r["node"].get("content_status") == "draft")}
+    trail = breadcrumbs(("Office", "/office"), ("Destinations", ""))
+    return _office_page(request, "office_destinations.html", rows=rows, selected=selected, totals=totals, seo=seo,
+                        status_filter=status_filter, statuses=REGISTRY_STATUSES, settings=REGISTRY.settings,
+                        content_statuses=CONTENT_STATUSES, node_types=NODE_TYPES_CREATABLE,
+                        notice=params.get("notice", ""), audit=store.admin_audit(20), registry=REGISTRY,
+                        title=f"Destinations | Office | {SITE_NAME}", breadcrumbs=trail)
+
+
+async def _form(request: Request) -> dict:
+    form = parse_qs((await request.body()).decode("utf-8", "replace"))
+    return {key: values[0] for key, values in form.items()}
+
+
+@app.post("/office/destinations/{node_id}")
+async def office_save_destination(request: Request, node_id: str):
+    data = await _form(request)
+    require_office_mutation(request, data.get("csrf", ""))
+    node = REGISTRY.nodes.get(node_id)
+    if not node:
+        raise HTTPException(404)
+    if data.get("status") and data["status"] not in REGISTRY_STATUSES:
+        raise HTTPException(422, "Unknown status.")
+    if data.get("content_status") and data["content_status"] not in CONTENT_STATUSES:
+        raise HTTPException(422, "Unknown content status.")
+    image = (data.get("image") or "").strip()
+    if image and not re.fullmatch(r"/(static|media)/[A-Za-z0-9_./-]+\.(jpg|jpeg|png|webp|avif)", image):
+        raise HTTPException(422, "Images must be a local /static or /media path.")
+    values = {"status": data.get("status", ""), "seo_title": data.get("seo_title", "")[:70],
+              "seo_description": data.get("seo_description", "")[:170], "intro": data.get("intro", "")[:1200],
+              "content_status": data.get("content_status", ""), "image": image}
+    previous = dict(REGISTRY.settings)
+    store.save_destination_settings(node_id, values)
+    try:
+        refresh_registry()
+    except RegistryError as exc:
+        store.save_destination_settings(node_id, previous.get(node_id, {}))
+        refresh_registry()
+        raise HTTPException(422, str(exc)) from exc
+    return RedirectResponse(f"/office/destinations?id={node_id}&notice=saved", status_code=303)
+
+
+@app.post("/office/destinations")
+async def office_add_destination(request: Request):
+    data = await _form(request)
+    require_office_mutation(request, data.get("csrf", ""))
+    node_type = data.get("type", "")
+    parent = (data.get("parent") or "").strip() or None
+    slug = (data.get("slug") or "").strip().lower()
+    name = (data.get("name") or "").strip()[:120]
+    status = data.get("status") or "planned"
+    if node_type not in NODE_TYPES_CREATABLE or not SLUG_RE.match(slug) or not name or status not in REGISTRY_STATUSES:
+        raise HTTPException(422, "Type, name, a lower-case slug and a valid status are required.")
+    if node_type == "country" and parent:
+        raise HTTPException(422, "Countries have no parent.")
+    if node_type != "country" and parent not in REGISTRY.nodes:
+        raise HTTPException(422, "Choose an existing parent destination.")
+    node_id = slug if node_type == "country" else f"{parent}-{slug}"
+    row = {"id": node_id, "type": node_type, "parent": parent, "slug": slug, "name": name, "status": status,
+           "continent": (data.get("continent") or "")[:40], "summary": (data.get("summary") or "")[:400]}
+    if node_id in REGISTRY.nodes:
+        raise HTTPException(409, "That destination already exists.")
+    store.add_custom_destination(row)
+    try:
+        refresh_registry()
+    except RegistryError as exc:
+        store.remove_custom_destination(node_id)
+        refresh_registry()
+        raise HTTPException(422, str(exc)) from exc
+    return RedirectResponse(f"/office/destinations?id={node_id}&notice=created", status_code=303)
+
+
+@app.get("/office/waitlist", response_class=HTMLResponse)
+def office_waitlist(request: Request):
+    destination = request.query_params.get("destination", "")
+    entries = store.waitlist(destination) if destination in REGISTRY.nodes or not destination else []
+    counts = store.waitlist_counts()
+    summary = sorted(((REGISTRY.nodes[k].name if k in REGISTRY.nodes else k, k, v) for k, v in counts.items()),
+                     key=lambda row: -row[2])
+    trail = breadcrumbs(("Office", "/office"), ("Waitlist", ""))
+    return _office_page(request, "office_waitlist.html", entries=entries, summary=summary, destination=destination,
+                        registry=REGISTRY, title=f"Waitlist | Office | {SITE_NAME}", breadcrumbs=trail)
+
+
+@app.get("/api/office/waitlist.csv")
+def office_waitlist_csv(request: Request):
+    require_office(request)
+    return Response(store.waitlist_csv(), media_type="text/csv",
+                    headers={"Content-Disposition": "attachment; filename=privilege-waitlist.csv",
+                             "Cache-Control": "no-store"})
 
 
 class StatusUpdate(BaseModel):
@@ -839,6 +1528,7 @@ def health():
         "datasets": reference_data.summary(),
         "catalogue": COUNTS,
         "concierge": concierge.provider_status(),
+        "integrations": {"travelpayouts": travelpayouts.client().status()},
     }
     return payload if ok else JSONResponse(payload, status_code=503)
 
@@ -857,6 +1547,12 @@ for _path, _target in REDIRECTS.items():
     app.add_api_route(_path, _redirect_endpoint(_target), methods=["GET"], include_in_schema=False)
 
 
+try:
+    refresh_registry()
+except (sqlite3.Error, RegistryError) as _exc:  # configuration must never stop the public site booting
+    print(f"Registry overrides not applied: {_exc}")
+
+
 @app.get("/robots.txt")
 def robots():
     return Response(
@@ -865,15 +1561,22 @@ def robots():
         media_type="text/plain")
 
 
-@app.get("/sitemap.xml")
-def sitemap():
-    paths = ["/", "/travel", "/experiences", "/nightlife", "/business", "/destinations",
-             "/destinations/dubai", "/destinations/sri-lanka", "/destinations/morocco",
-             "/explore", "/flights", "/private-jets", "/visas", "/passport-atlas", "/concierge",
-             "/membership", "/about", "/journal", "/request", "/privacy", "/terms"]
-    paths += [f"/collections/{slug}" for slug in CATEGORY_LABELS]
-    paths += [f"/experience/{item.id}" for item in ALL if item.country == "Dubai"]
-    paths += [f"/journal/{entry['slug']}" for entry in content.JOURNAL]
+def _sitemap_sets() -> dict[str, list[str]]:
+    core = ["/", "/travel", "/stays", "/transport", "/experiences", "/nightlife", "/business", "/destinations",
+            "/explore", "/flights", "/private-jets", "/visas", "/passport-atlas", "/concierge",
+            "/membership", "/about", "/journal", "/request", "/privacy", "/terms",
+            "/contact", "/how-it-works", "/faq", "/partners", "/services",
+            "/cookies", "/accessibility", "/cancellation-policy"]
+    core += [f"/collections/{slug}" for slug in CATEGORY_LABELS]
+    core += [f"/journal/{entry['slug']}" for entry in content.JOURNAL]
+    places = [REGISTRY.url(node) for node in REGISTRY.nodes.values()
+              if node.type in ("country", *PLACE_PAGE_TYPES) and REGISTRY.url(node) and REGISTRY.indexable(node)
+              and not REGISTRY.merged_into_parent(node)]
+    return {"core": core, "destinations": sorted(set(places)),
+            "experiences": [f"/experience/{item.id}" for item in ALL if item_indexable(item)]}
+
+
+def _urlset(paths: list[str]) -> Response:
     xml = ('<?xml version="1.0" encoding="UTF-8"?>'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
            + "".join(f"<url><loc>{xml_escape(base_url() + path)}</loc></url>" for path in paths)
@@ -881,11 +1584,38 @@ def sitemap():
     return Response(xml, media_type="application/xml")
 
 
+@app.get("/sitemap.xml")
+def sitemap():
+    """Sitemap index; one child sitemap per content type, each listing indexable URLs only."""
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>'
+           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+           + "".join(f"<sitemap><loc>{xml_escape(base_url())}/sitemaps/{name}.xml</loc></sitemap>"
+                     for name in _sitemap_sets())
+           + "</sitemapindex>")
+    return Response(xml, media_type="application/xml")
+
+
+@app.get("/sitemaps/{name}.xml")
+def sitemap_child(name: str):
+    sets = _sitemap_sets()
+    if name not in sets:
+        raise HTTPException(404)
+    return _urlset(sets[name])
+
+
 @app.exception_handler(404)
 async def not_found(request: Request, exc):
     response = render(request, "404.html", title=f"Page not found | {SITE_NAME}",
-                      canonical=base_url(), active="")
+                      canonical=base_url(), active="", robots="noindex, follow")
     response.status_code = 404
+    return response
+
+
+@app.exception_handler(500)
+async def server_error(request: Request, exc):
+    response = render(request, "error.html", title=f"Something went wrong | {SITE_NAME}",
+                      canonical=base_url(), active="", robots="noindex, follow")
+    response.status_code = 500
     return response
 
 

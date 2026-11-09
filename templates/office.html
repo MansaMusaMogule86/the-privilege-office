@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import breadcrumb_trail with context %}
+{% from '_macros.html' import breadcrumb_trail, office_tabs with context %}
 {% block content %}
 <section class="simple-hero page-wrap admin-hero">
  {{ breadcrumb_trail(breadcrumbs) }}
@@ -45,6 +45,7 @@ TPO_SECURE_COOKIES=true    # only when serving over HTTPS</pre>
 </section>
 {% else %}
 <section class="page-wrap section admin">
+ {{ office_tabs('requests') }}
  <dl class="admin__stats">
   <div><dt>Total requests</dt><dd>{{ stats.total }}</dd></div>
   <div><dt>Last 7 days</dt><dd>{{ stats.last_seven_days }}</dd></div>
@@ -69,7 +70,7 @@ TPO_SECURE_COOKIES=true    # only when serving over HTTPS</pre>
    <label class="field"><span>Destination</span>
     <select name="destination">
      <option value="">All destinations</option>
-     {% for country in countries %}<option value="{{ country.name }}"{{ ' selected' if filters.destination == country.name }}>{{ country.name }}</option>{% endfor %}
+     {% for option in request_destinations %}<option value="{{ option }}"{{ ' selected' if filters.destination == option }}>{{ option }}</option>{% endfor %}
     </select></label>
    <label class="field"><span>Search</span>
     <input name="q" value="{{ filters.search }}" placeholder="Reference, name, email, message"></label>

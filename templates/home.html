@@ -12,7 +12,7 @@
   <div class="hero__top">
    <span class="eyebrow eyebrow--plain">{{ brand|upper }}</span>
    <span class="hero__rule" aria-hidden="true"></span>
-   <span class="eyebrow eyebrow--plain">DUBAI · SRI LANKA · BEYOND</span>
+   <span class="eyebrow eyebrow--plain">UAE · MOROCCO · SRI LANKA</span>
   </div>
   <h1 class="hero__title">A world of access.<br><em>One private office.</em></h1>
   <p class="hero__copy">Extraordinary places and considered arrangements, coordinated by people who answer for
@@ -25,15 +25,15 @@
    <p class="eyebrow">Choose your destination</p>
    <div class="chip-row">
     {% for country in countries %}
-    <a class="chip{{ ' is-active' if loop.first }}" href="/destinations/{{ country.slug }}">{{ country.name }}</a>
+    <a class="chip{{ ' is-active' if loop.first }}" href="{{ country.url }}">{{ country.name }}</a>
     {% endfor %}
-    <a class="chip" href="/destinations">Everywhere else</a>
+    <a class="chip" href="/destinations#coming-soon">Coming soon · {{ coming_soon_count }}</a>
    </div>
   </div>
   <dl class="hero__stats">
    <div><dt>Directory entries</dt><dd>{{ counts.total }}</dd></div>
    <div><dt>Service categories</dt><dd>{{ counts.categories }}</dd></div>
-   <div><dt>Destinations live</dt><dd>{{ counts.destinations }}</dd></div>
+   <div><dt>Live markets</dt><dd>{{ countries|length }}</dd></div>
    <div><dt>Booking mode</dt><dd>Enquiry-led</dd></div>
   </dl>
  </div>
@@ -178,7 +178,7 @@
  </div>
  <div class="story-grid">
   {% for country in countries %}
-  <a class="story" href="/destinations/{{ country.slug }}" style="--delay:{{ loop.index0 * 90 }}ms">
+  <a class="story" href="{{ country.url }}" style="--delay:{{ loop.index0 * 90 }}ms">
    <img src="{{ country.image }}" alt="{{ country.name }}" loading="lazy" decoding="async">
    <span class="story__scrim"></span>
    <span class="story__index">0{{ loop.index }}</span>
@@ -294,7 +294,7 @@
   <article class="pillar" style="--delay:{{ loop.index0 * 70 }}ms">
    <span class="pillar__index">0{{ loop.index }}</span>
    <h3>{{ pillar.title }}</h3>
-   <p>{{ pillar.copy }}</p>
+   <p>{{ pillar["copy"] }}</p>
   </article>
   {% endfor %}
  </div>
@@ -308,12 +308,13 @@
     <span class="eyebrow">How we work</span>
     <h2>Calm, precise, <em>accountable.</em></h2>
    </div>
+   <a class="underlined-link" href="/how-it-works">How it works <span aria-hidden="true">↗</span></a>
   </div>
   <div class="trust-grid">
    {% for entry in trust %}
    <article class="trust" style="--delay:{{ loop.index0 * 60 }}ms">
     <h3>{{ entry.title }}</h3>
-    <p>{{ entry.copy }}</p>
+    <p>{{ entry["copy"] }}</p>
    </article>
    {% endfor %}
   </div>
@@ -325,6 +326,7 @@
     <p>{{ answer }}</p>
    </details>
    {% endfor %}
+   <a class="underlined-link" href="/faq">All questions <span aria-hidden="true">↗</span></a>
   </div>
  </div>
 </section>

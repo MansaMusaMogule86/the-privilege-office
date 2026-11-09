@@ -129,10 +129,22 @@ def rate_limit(bucket_key: str, limit: int = 7, window: int = 900) -> bool:
     return True
 
 
+def _trust_proxy() -> bool:
+    return os.environ.get("TPO_TRUST_PROXY", "").strip().lower() in {"1", "true", "yes"}
+
+
 def client_ip(request) -> str:
-    forwarded = request.headers.get("x-forwarded-for", "")
-    if forwarded:
-        return forwarded.split(",")[0].strip()[:64]
+    """Client address used for rate limiting.
+
+    X-Forwarded-For is only honoured when TPO_TRUST_PROXY is set, i.e. when the app runs behind a reverse
+    proxy that overwrites the header. Trusting it unconditionally would let any client pick a fresh address
+    per request and walk straight past the login and enquiry limits.
+    """
+    if _trust_proxy():
+        forwarded = request.headers.get("x-forwarded-for", "")
+        if forwarded:
+            # The right-most entry is the one appended by our own proxy; earlier entries are client-supplied.
+            return forwarded.split(",")[-1].strip()[:64]
     return (request.client.host if request.client else "unknown")[:64]
 
 

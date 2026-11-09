@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">Questions we are asked</p>
+ <h1>Clear answers,<br><em>before you ask.</em></h1>
+ <p>How requests, quotations and confirmations work, what we can and cannot do, and how your information is
+  handled.</p>
+ <nav class="chip-row" aria-label="Question topics">
+  {% for group in faq_groups %}<a class="chip" href="#{{ group.slug }}">{{ group.title }}</a>{% endfor %}
+ </nav>
+</section>
+
+{% for group in faq_groups %}
+<section class="page-wrap section faq-section" id="{{ group.slug }}">
+ <div class="section-head"><div><span class="eyebrow">0{{ loop.index }}</span><h2>{{ group.title }}</h2></div></div>
+ <div class="faq faq--flush" data-accordion>
+  {% for question, answer in group["items"] %}
+  <details{{ ' open' if loop.first }}>
+   <summary>{{ question }}<span aria-hidden="true">+</span></summary>
+   <p>{{ answer }}</p>
+  </details>
+  {% endfor %}
+ </div>
+</section>
+{% endfor %}
+
+<section class="listing-cta">
+ <p class="eyebrow">Still wondering?</p>
+ <h2>Ask the office<br><em>directly.</em></h2>
+ <div class="closing__actions">
+  <a class="btn btn-gold" href="/contact">Contact the office <span aria-hidden="true">↗</span></a>
+  <a class="btn btn-outline" href="/how-it-works">How it works</a>
+ </div>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail, office_tabs with context %}
+{% block content %}
+<section class="simple-hero page-wrap admin-hero">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">The Privilege Office / operations</p>
+ <h1>Waitlist <em>registrations.</em></h1>
+ <p>Guests who asked to hear when a coming-soon destination opens. They consented to one message about that
+  destination; do not add them to other mailings.</p>
+</section>
+
+<section class="page-wrap section admin">
+ {{ office_tabs('waitlist') }}
+ <div class="admin__bar">
+  <form class="admin__filters" method="get" action="/office/waitlist">
+   <label class="field"><span>Destination</span>
+    <select name="destination"><option value="">All destinations</option>
+     {% for name, node_id, count in summary %}<option value="{{ node_id }}"{{ ' selected' if destination == node_id }}>{{ name }} ({{ count }})</option>{% endfor %}
+    </select></label>
+   <button class="btn btn-gold" type="submit">Filter <span aria-hidden="true">→</span></button>
+  </form>
+  <div class="admin__tools"><a class="text-action" href="/api/office/waitlist.csv">Export CSV <span aria-hidden="true">↗</span></a></div>
+ </div>
+ <h2>{{ entries|length }} registration{{ '' if entries|length == 1 else 's' }}</h2>
+ {% if entries %}
+ <table class="admin-table">
+  <caption class="sr-only">Waitlist registrations</caption>
+  <thead><tr><th scope="col">Destination</th><th scope="col">Email</th><th scope="col">Name</th><th scope="col">Interests</th><th scope="col">Joined</th></tr></thead>
+  <tbody>
+   {% for entry in entries %}
+   <tr>
+    <th scope="row">{{ registry.nodes[entry.destination_id].name if entry.destination_id in registry.nodes else entry.destination_id }}</th>
+    <td><a href="mailto:{{ entry.email }}">{{ entry.email }}</a></td>
+    <td>{{ entry.name }}</td>
+    <td>{{ entry.interests|replace('[', '')|replace(']', '')|replace('"', '') }}</td>
+    <td>{{ entry.created_at[:16]|replace('T', ' ') }}</td>
+   </tr>
+   {% endfor %}
+  </tbody>
+ </table>
+ {% else %}
+ <p class="fine-print">No registrations yet.</p>
+ {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail, office_tabs with context %}
+{% block content %}
+<section class="simple-hero page-wrap admin-hero">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">The Privilege Office / operations</p>
+ <h1>Destination <em>management.</em></h1>
+ <p>Status, search metadata and approved copy for every destination. Changes apply immediately, are recorded in
+  the audit trail, and never alter the reviewed registry files.</p>
+</section>
+
+<section class="page-wrap section admin">
+ {{ office_tabs('destinations') }}
+ {% if notice %}<p class="form-status" role="status">{{ 'Saved.' if notice == 'saved' else 'Destination created.' }}</p>{% endif %}
+ <dl class="admin__stats">
+  <div><dt>Live</dt><dd>{{ totals.get('live', 0) }}</dd></div>
+  <div><dt>Coming soon</dt><dd>{{ totals.get('coming_soon', 0) }}</dd></div>
+  <div><dt>Planned</dt><dd>{{ totals.get('planned', 0) }}</dd></div>
+  <div><dt>Indexable</dt><dd>{{ seo.indexable }}</dd></div>
+  <div><dt>Live but noindex</dt><dd>{{ seo.noindex_live }}</dd></div>
+  <div><dt>Indexable, no SEO description</dt><dd>{{ seo.missing_meta }}</dd></div>
+ </dl>
+
+ <div class="admin__bar">
+  <form class="admin__filters" method="get" action="/office/destinations">
+   <label class="field"><span>Status</span>
+    <select name="status"><option value="">All</option>
+     {% for key, label in statuses.items() %}<option value="{{ key }}"{{ ' selected' if status_filter == key }}>{{ label.split(' — ')[0] }}</option>{% endfor %}
+    </select></label>
+   <button class="btn btn-gold" type="submit">Filter <span aria-hidden="true">→</span></button>
+  </form>
+ </div>
+
+ <div class="admin__layout">
+  <div class="admin__list">
+   <h2>{{ rows|length }} destinations</h2>
+   <table class="admin-table">
+    <caption class="sr-only">Destinations</caption>
+    <thead><tr><th scope="col">Destination</th><th scope="col">Type</th><th scope="col">Status</th>
+     <th scope="col">Index</th><th scope="col">Entries</th><th scope="col">Waitlist</th></tr></thead>
+    <tbody>
+     {% for row in rows %}
+     <tr class="{{ 'is-active' if selected and selected.id == row.node.id }}">
+      <th scope="row" style="padding-left: {{ 8 + row.depth * 14 }}px"><a href="/office/destinations?id={{ row.node.id }}{% if status_filter %}&status={{ status_filter }}{% endif %}">{{ row.node.name }}</a>
+       {% if row.override %}<span class="admin-table__sub">configured</span>{% endif %}{% if row.custom %}<span class="admin-table__sub">added in office</span>{% endif %}</th>
+      <td>{{ row.node.type }}</td>
+      <td><span class="status-pill status-pill--{{ row.status }}">{{ row.status|replace('_', ' ') }}</span></td>
+      <td>{{ 'index' if row.indexable else 'noindex' }}</td>
+      <td>{{ row['items'] }}</td>
+      <td>{{ row.waitlist or '' }}</td>
+     </tr>
+     {% endfor %}
+    </tbody>
+   </table>
+  </div>
+
+  <aside class="admin__detail">
+   {% if selected %}
+   {% set current = settings.get(selected.id, {}) %}
+   <div class="admin-detail">
+    <div class="admin-detail__head">
+     <p class="eyebrow">{{ selected.type }} · {{ selected.id }}</p>
+     <h2>{{ selected.name }}</h2>
+     <p class="admin-detail__contact">{% if registry.url(selected) %}<a href="{{ registry.url(selected) }}">{{ registry.url(selected) }}</a>{% else %}Not public (planned){% endif %}</p>
+    </div>
+    <form class="enquiry-form" method="post" action="/office/destinations/{{ selected.id }}">
+     <input type="hidden" name="csrf" value="{{ csrf_token }}">
+     <label class="field"><span>Status (blank = inherit: {{ registry.status(selected)|replace('_', ' ') }})</span>
+      <select name="status"><option value="">Inherit / registry default</option>
+       {% for key, label in statuses.items() %}<option value="{{ key }}"{{ ' selected' if current.get('status') == key }}>{{ label }}</option>{% endfor %}
+      </select></label>
+     <label class="field"><span>Content review</span>
+      <select name="content_status"><option value="">Registry default</option>
+       {% for key in content_statuses %}<option value="{{ key }}"{{ ' selected' if current.get('content_status') == key }}>{{ key }}</option>{% endfor %}
+      </select></label>
+     <label class="field"><span>SEO title (≤ 70)</span><input name="seo_title" maxlength="70" value="{{ current.get('seo_title', '') }}"></label>
+     <label class="field"><span>SEO description (≤ 170)</span><input name="seo_description" maxlength="170" value="{{ current.get('seo_description', '') }}"></label>
+     <label class="field"><span>Approved introduction</span><textarea name="intro" rows="5" maxlength="1200">{{ current.get('intro', '') }}</textarea></label>
+     <label class="field"><span>Hero image (local /static or /media path with confirmed rights)</span><input name="image" value="{{ current.get('image', '') }}" placeholder="/media/destinations/example.jpg"></label>
+     <p class="fine-print">Marking content “reviewed” makes the page indexable. Only do so once a person has checked
+      every fact on it.</p>
+     <button class="btn btn-gold btn-block" type="submit">Save destination <span aria-hidden="true">→</span></button>
+    </form>
+   </div>
+   {% endif %}
+
+   <div class="admin-detail">
+    <div class="admin-detail__head"><p class="eyebrow">Configuration</p><h2>Add a destination</h2></div>
+    <form class="enquiry-form" method="post" action="/office/destinations">
+     <input type="hidden" name="csrf" value="{{ csrf_token }}">
+     <div class="field-row">
+      <label class="field"><span>Type</span><select name="type">{% for t in node_types %}<option>{{ t }}</option>{% endfor %}</select></label>
+      <label class="field"><span>Status</span><select name="status">{% for key, label in statuses.items() %}<option value="{{ key }}"{{ ' selected' if key == 'planned' }}>{{ label.split(' — ')[0] }}</option>{% endfor %}</select></label>
+     </div>
+     <label class="field"><span>Parent (registry id; blank for a country)</span><input name="parent" value="{{ selected.id if selected else '' }}"></label>
+     <div class="field-row">
+      <label class="field"><span>Name</span><input name="name" required maxlength="120"></label>
+      <label class="field"><span>Slug</span><input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="60"></label>
+     </div>
+     <label class="field"><span>Continent (for previews)</span><input name="continent" maxlength="40"></label>
+     <label class="field"><span>Factual summary (shown on previews)</span><textarea name="summary" rows="3" maxlength="400"></textarea></label>
+     <button class="btn btn-outline btn-block" type="submit">Add destination</button>
+    </form>
+   </div>
+
+   {% if audit %}
+   <div class="admin-detail">
+    <div class="admin-detail__head"><p class="eyebrow">Audit trail</p><h2>Recent changes</h2></div>
+    <ul class="admin-timeline">
+     {% for entry in audit %}<li><strong>{{ entry.entity_id }}</strong> · {{ entry.entity|replace('_', ' ') }} · {{ entry.created_at[:16]|replace('T', ' ') }}</li>{% endfor %}
+    </ul>
+   </div>
+   {% endif %}
+  </aside>
+ </div>
+</section>
+{% endblock %}

@@ -235,3 +235,12 @@
  </div>
 </form>
 {%- endmacro %}
+
+{# ---------- Office navigation ---------------------------------------------- #}
+{% macro office_tabs(current) -%}
+<nav class="office-tabs" aria-label="Office sections">
+ {% for key, label, url in [('requests', 'Requests', '/office'), ('destinations', 'Destinations', '/office/destinations'), ('waitlist', 'Waitlist', '/office/waitlist')] %}
+ <a href="{{ url }}"{% if key == current %} aria-current="page" class="is-current"{% endif %}>{{ label }}</a>
+ {% endfor %}
+</nav>
+{%- endmacro %}

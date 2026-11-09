@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ <p class="eyebrow">Something went wrong · 500</p>
+ <h1>A moment, <em>please.</em></h1>
+ <p>Our website could not complete that action. Please try again shortly. If you were
+  sending a request, contact the office directly and we will make sure it reaches an advisor.</p>
+ <div class="hero__actions">
+  <a class="btn btn-gold" href="/">Return home <span aria-hidden="true">↗</span></a>
+  <a class="btn btn-outline" href="mailto:{{ contact_email }}">Email the office</a>
+ </div>
+</section>
+{% endblock %}

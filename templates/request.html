@@ -40,8 +40,7 @@
    <label class="field"><span>Phone / WhatsApp</span><input name="phone" autocomplete="tel" placeholder="+971 50 000 0000"></label>
    <label class="field"><span>Destination</span>
     <select name="destination">
-     {% for country in countries %}<option{{ ' selected' if destination == country.name }}>{{ country.name }}</option>{% endfor %}
-     <option{{ ' selected' if destination == 'Other destination' }}>Other destination</option>
+     {% for option in request_destinations %}<option{{ ' selected' if destination == option }}>{{ option }}</option>{% endfor %}
     </select></label>
   </div>
   <div class="field-row">
@@ -53,6 +52,7 @@
      {% endfor %}
      <option value="visas"{{ ' selected' if category == 'visas' }}>Visa or mobility support</option>
      <option value="membership"{{ ' selected' if category == 'membership' }}>Membership enquiry</option>
+     <option value="partnership"{{ ' selected' if category == 'partnership' }}>Supplier or partnership enquiry</option>
     </select></label>
    <label class="field"><span>Desired date</span><input name="date" type="date"></label>
   </div>
@@ -77,7 +77,8 @@
   <div class="form-success" data-form-success hidden>
    <h3>Received. Your reference is <span data-reference>—</span></h3>
    <p>Nothing is confirmed yet: an advisor reviews your request, approaches the relevant suppliers and returns with
-    a written quotation. Keep the reference for your records.</p>
+    a written quotation. Keep the reference for your records — you can check its stage at any time on the
+    <a class="underlined-link" href="/request-status">request status page</a>.</p>
    <ol class="tick-list">
     <li>We confirm receipt and clarify anything missing</li>
     <li>We source availability and terms</li>

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">Contact the office</p>
+ <h1>One office.<br><em>Every route leads here.</em></h1>
+ <p>{{ contact.intro }}</p>
+ <div class="hero__actions">
+  <a class="btn btn-gold" href="/request">Make a private request <span aria-hidden="true">↗</span></a>
+  <a class="btn btn-outline" href="mailto:{{ details.email }}">Email the office</a>
+ </div>
+</section>
+
+<section class="page-wrap section">
+ <div class="section-head">
+  <div><span class="eyebrow">Choose a route</span><h2>Start where it <em>fits best.</em></h2></div>
+ </div>
+ <div class="channel-grid">
+  {% for channel in contact.channels %}
+  <a class="channel" href="{{ channel.route }}" style="--delay:{{ loop.index0 * 60 }}ms">
+   <span class="channel__index">0{{ loop.index }}</span>
+   <h3>{{ channel.title }}</h3>
+   <p>{{ channel["copy"] }}</p>
+   <span class="underlined-link">{{ channel.action }} <span aria-hidden="true">↗</span></span>
+  </a>
+  {% endfor %}
+ </div>
+</section>
+
+<section class="section section--panel">
+ <div class="page-wrap contact-split">
+  <div>
+   <span class="eyebrow">Direct lines</span>
+   <h2>Reach us <em>directly.</em></h2>
+   <dl class="request-page__facts">
+    <div><dt>Email</dt><dd><a class="underlined-link" href="mailto:{{ details.email }}">{{ details.email }}</a></dd></div>
+    {% if details.phone %}<div><dt>Telephone</dt><dd><a class="underlined-link" href="{{ details.phone_href }}">{{ details.phone }}</a></dd></div>{% endif %}
+    {% if details.whatsapp %}<div><dt>WhatsApp</dt><dd><a class="underlined-link" href="{{ details.whatsapp_href }}" rel="noopener" target="_blank">{{ details.whatsapp }}</a></dd></div>{% endif %}
+    {% if details.address %}<div><dt>Address</dt><dd>{{ details.address }}</dd></div>{% endif %}
+    {% for label, value in contact.hours %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+   </dl>
+  </div>
+  <div>
+   <span class="eyebrow">Already in touch?</span>
+   <h2>Follow an <em>existing request.</em></h2>
+   <p class="muted-copy">Use your <code>TPO-</code> reference and the email address you submitted with to see which stage
+    your request has reached.</p>
+   <a class="btn btn-outline" href="/request-status">Check request status</a>
+   <div class="scope-note"><strong>A note on safety</strong><p>{{ contact.note }}</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="listing-cta">
+ <p class="eyebrow">Before you write</p>
+ <h2>Most answers are<br><em>already here.</em></h2>
+ <div class="closing__actions">
+  <a class="btn btn-gold" href="/faq">Read the questions <span aria-hidden="true">↗</span></a>
+  <a class="btn btn-outline" href="/how-it-works">How it works</a>
+ </div>
+</section>
+{% endblock %}

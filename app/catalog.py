@@ -1,4 +1,4 @@
-﻿"""The Privilege Office catalogue.
+"""The Privilege Office catalogue.
 
 Built from the imported venue/service reference lists, enriched with the imported
 source datasets (public/datasets/*.json) for specifications, indicative pricing and filter
@@ -136,7 +136,7 @@ def slug(text: str) -> str:
 
 def humanize(value: str) -> str:
     replace = {
-        "Ce_La_Vi": "CÃ‰ LA VI", "La_Ni_a": "La NiÃ±a", "Ram___Roll": "Ram & Roll",
+        "Ce_La_Vi": "CÉ LA VI", "La_Ni_a": "La Niña", "Ram___Roll": "Ram & Roll",
         "Nobu_by_the_beach": "Nobu by the Beach", "Gallery_7_40": "Gallery 7/40",
     }
     return replace.get(value, value.replace("_", " "))
@@ -415,9 +415,9 @@ def _length_bucket(feet: float | None) -> str:
     if feet < 60:
         return "Under 60 ft"
     if feet < 90:
-        return "60 â€“ 90 ft"
+        return "60 – 90 ft"
     if feet < 120:
-        return "90 â€“ 120 ft"
+        return "90 – 120 ft"
     return "120 ft and above"
 
 
@@ -427,9 +427,9 @@ def _guest_bucket(capacity: int | None) -> str:
     if capacity <= 10:
         return "Up to 10 guests"
     if capacity <= 20:
-        return "11 â€“ 20 guests"
+        return "11 – 20 guests"
     if capacity <= 40:
-        return "21 â€“ 40 guests"
+        return "21 – 40 guests"
     return "40+ guests"
 
 
@@ -454,12 +454,12 @@ def _yacht_items() -> list[Item]:
             source="Imported yacht reference" if data else "Privilege Office reference",
             tier=data.get("band", "Charter").title() if data.get("band") else "Charter",
             capacity=f"{capacity} guests" if capacity else "",
-            duration="Minimum 2 hours Â· half-day (4h) Â· full-day (8h)",
+            duration="Minimum 2 hours · half-day (4h) · full-day (8h)",
             price_from=price_from,
             price_note="Indicative hourly rate from the reference catalogue; the operator confirms the final "
                        "charter rate, fuel and marina fees." if price_from else "",
             tags=[f"length:{_length_bucket(feet)}", f"guests:{_guest_bucket(capacity)}",
-                  "charter_length:Sunset cruise (2â€“3 hours)", "charter_length:Half-day (4 hours)",
+                  "charter_length:Sunset cruise (2–3 hours)", "charter_length:Half-day (4 hours)",
                   "charter_length:Full day (8 hours)", "departure:Dubai Marina",
                   "departure:Palm Jumeirah", "departure:Jumeirah"],
             specs=specs,
@@ -530,7 +530,7 @@ ACTIVITY_META = {
                              "Photography and video on request"],
               "notes": ["Swimming ability and age limits are confirmed before booking.",
                         "Waterborne activities are rescheduled by the operator in poor conditions."]},
-    "desert": {"label": "Desert experience", "duration": "Evening (4â€“6 hours) or sunrise",
+    "desert": {"label": "Desert experience", "duration": "Evening (4–6 hours) or sunrise",
                "inclusions": ["Private 4x4 or quad with guide", "Refreshments in the desert",
                               "Photography points and a dune briefing"],
                "notes": ["Age and medical restrictions apply to dune driving and quad biking.",
@@ -845,7 +845,7 @@ def menu_hint(item: Item) -> str:
     """Compact meta line used on cards, derived from real item data only."""
     parts = [part for part in (item.capacity, item.spec("Length"), item.spec("Seats"),
                               item.spec("Aircraft class"), item.duration) if part]
-    return " Â· ".join(parts[:2])
+    return " · ".join(parts[:2])
 
 
 

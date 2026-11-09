@@ -1,0 +1,2023 @@
+{
+ "version": "2026.11.1",
+ "source_note": "Administrative divisions follow ISO 3166-2 (AE, MA as of the 2015 regional division, LK provinces and districts). Cities, areas and tourism zones are an editorial selection. Coordinates are intentionally omitted until taken from a verified geographic source. Non-English names are drafts pending native review and are not published. Statuses: 'live' = market open (concierge operating; says nothing about supplier coverage), 'coming_soon' = public preview with waitlist, 'planned' = internal only. Coming-soon summaries are general, widely documented facts; no supplier, price, availability or launch date is stated.",
+ "nodes": [
+  {
+   "id": "ae",
+   "type": "country",
+   "parent": null,
+   "slug": "uae",
+   "name": "United Arab Emirates",
+   "names": {
+    "ar": "الإمارات العربية المتحدة",
+    "fr": "Émirats arabes unis"
+   },
+   "iso_3166_1": "AE",
+   "currency": "AED",
+   "region_label": "Emirate",
+   "market_status": "active",
+   "status": "live"
+  },
+  {
+   "id": "ma",
+   "type": "country",
+   "parent": null,
+   "slug": "morocco",
+   "name": "Morocco",
+   "names": {
+    "ar": "المغرب",
+    "fr": "Maroc"
+   },
+   "iso_3166_1": "MA",
+   "currency": "MAD",
+   "region_label": "Region",
+   "market_status": "expansion",
+   "status": "live"
+  },
+  {
+   "id": "lk",
+   "type": "country",
+   "parent": null,
+   "slug": "sri-lanka",
+   "name": "Sri Lanka",
+   "names": {
+    "ar": "سريلانكا",
+    "fr": "Sri Lanka"
+   },
+   "iso_3166_1": "LK",
+   "currency": "LKR",
+   "region_label": "Province",
+   "market_status": "concierge",
+   "status": "live"
+  },
+  {
+   "id": "ae-abu-dhabi",
+   "type": "region",
+   "parent": "ae",
+   "slug": "abu-dhabi",
+   "name": "Abu Dhabi",
+   "names": {
+    "ar": "أبوظبي",
+    "fr": "Abou Dabi"
+   },
+   "iso_3166_2": "AE-AZ"
+  },
+  {
+   "id": "ae-dubai",
+   "type": "region",
+   "parent": "ae",
+   "slug": "dubai",
+   "name": "Dubai",
+   "names": {
+    "ar": "دبي",
+    "fr": "Dubaï"
+   },
+   "iso_3166_2": "AE-DU"
+  },
+  {
+   "id": "ae-sharjah",
+   "type": "region",
+   "parent": "ae",
+   "slug": "sharjah",
+   "name": "Sharjah",
+   "names": {
+    "ar": "الشارقة",
+    "fr": "Charjah"
+   },
+   "iso_3166_2": "AE-SH"
+  },
+  {
+   "id": "ae-ajman",
+   "type": "region",
+   "parent": "ae",
+   "slug": "ajman",
+   "name": "Ajman",
+   "names": {
+    "ar": "عجمان",
+    "fr": "Ajman"
+   },
+   "iso_3166_2": "AE-AJ"
+  },
+  {
+   "id": "ae-umm-al-quwain",
+   "type": "region",
+   "parent": "ae",
+   "slug": "umm-al-quwain",
+   "name": "Umm Al Quwain",
+   "names": {
+    "ar": "أم القيوين",
+    "fr": "Oumm al Qaïwaïn"
+   },
+   "iso_3166_2": "AE-UQ"
+  },
+  {
+   "id": "ae-ras-al-khaimah",
+   "type": "region",
+   "parent": "ae",
+   "slug": "ras-al-khaimah",
+   "name": "Ras Al Khaimah",
+   "names": {
+    "ar": "رأس الخيمة",
+    "fr": "Ras el Khaïmah"
+   },
+   "iso_3166_2": "AE-RK",
+   "aliases": [
+    "RAK"
+   ]
+  },
+  {
+   "id": "ae-fujairah",
+   "type": "region",
+   "parent": "ae",
+   "slug": "fujairah",
+   "name": "Fujairah",
+   "names": {
+    "ar": "الفجيرة",
+    "fr": "Fujaïrah"
+   },
+   "iso_3166_2": "AE-FU"
+  },
+  {
+   "id": "ae-abu-dhabi-abu-dhabi-city",
+   "type": "city",
+   "parent": "ae-abu-dhabi",
+   "slug": "abu-dhabi",
+   "name": "Abu Dhabi City"
+  },
+  {
+   "id": "ae-abu-dhabi-al-ain",
+   "type": "city",
+   "parent": "ae-abu-dhabi",
+   "slug": "al-ain",
+   "name": "Al Ain"
+  },
+  {
+   "id": "ae-abu-dhabi-al-dhafra",
+   "type": "city",
+   "parent": "ae-abu-dhabi",
+   "slug": "al-dhafra",
+   "name": "Al Dhafra",
+   "kind": "municipal region"
+  },
+  {
+   "id": "ae-dubai-dubai-city",
+   "type": "city",
+   "parent": "ae-dubai",
+   "slug": "dubai",
+   "name": "Dubai"
+  },
+  {
+   "id": "ae-dubai-hatta",
+   "type": "city",
+   "parent": "ae-dubai",
+   "slug": "hatta",
+   "name": "Hatta"
+  },
+  {
+   "id": "ae-sharjah-sharjah-city",
+   "type": "city",
+   "parent": "ae-sharjah",
+   "slug": "sharjah",
+   "name": "Sharjah City"
+  },
+  {
+   "id": "ae-sharjah-khor-fakkan",
+   "type": "city",
+   "parent": "ae-sharjah",
+   "slug": "khor-fakkan",
+   "name": "Khor Fakkan"
+  },
+  {
+   "id": "ae-sharjah-kalba",
+   "type": "city",
+   "parent": "ae-sharjah",
+   "slug": "kalba",
+   "name": "Kalba"
+  },
+  {
+   "id": "ae-sharjah-dibba-al-hisn",
+   "type": "city",
+   "parent": "ae-sharjah",
+   "slug": "dibba-al-hisn",
+   "name": "Dibba Al Hisn"
+  },
+  {
+   "id": "ae-ajman-ajman-city",
+   "type": "city",
+   "parent": "ae-ajman",
+   "slug": "ajman",
+   "name": "Ajman City"
+  },
+  {
+   "id": "ae-ajman-masfout",
+   "type": "city",
+   "parent": "ae-ajman",
+   "slug": "masfout",
+   "name": "Masfout"
+  },
+  {
+   "id": "ae-umm-al-quwain-umm-al-quwain-city",
+   "type": "city",
+   "parent": "ae-umm-al-quwain",
+   "slug": "umm-al-quwain",
+   "name": "Umm Al Quwain City"
+  },
+  {
+   "id": "ae-ras-al-khaimah-ras-al-khaimah-city",
+   "type": "city",
+   "parent": "ae-ras-al-khaimah",
+   "slug": "ras-al-khaimah",
+   "name": "Ras Al Khaimah City"
+  },
+  {
+   "id": "ae-fujairah-fujairah-city",
+   "type": "city",
+   "parent": "ae-fujairah",
+   "slug": "fujairah",
+   "name": "Fujairah City"
+  },
+  {
+   "id": "ae-fujairah-dibba-al-fujairah",
+   "type": "city",
+   "parent": "ae-fujairah",
+   "slug": "dibba-al-fujairah",
+   "name": "Dibba Al Fujairah"
+  },
+  {
+   "id": "ae-dubai-dubai-city-downtown-dubai",
+   "type": "area",
+   "parent": "ae-dubai-dubai-city",
+   "slug": "downtown-dubai",
+   "name": "Downtown Dubai"
+  },
+  {
+   "id": "ae-dubai-dubai-city-difc",
+   "type": "area",
+   "parent": "ae-dubai-dubai-city",
+   "slug": "difc",
+   "name": "DIFC"
+  },
+  {
+   "id": "ae-dubai-dubai-city-business-bay",
+   "type": "area",
+   "parent": "ae-dubai-dubai-city",
+   "slug": "business-bay",
+   "name": "Business Bay"
+  },
+  {
+   "id": "ae-dubai-dubai-city-dubai-marina",
+   "type": "area",
+   "parent": "ae-dubai-dubai-city",
+   "slug": "dubai-marina",
+   "name": "Dubai Marina"
+  },
+  {
+   "id": "ae-dubai-dubai-city-jbr",
+   "type": "area",
+   "parent": "ae-dubai-dubai-city",
+   "slug": "jbr",
+   "name": "Jumeirah Beach Residence"
+  },
+  {
+   "id": "ae-dubai-dubai-city-palm-jumeirah",
+   "type": "area",
+   "parent": "ae-dubai-dubai-city",
+   "slug": "palm-jumeirah",
+   "name": "Palm Jumeirah"
+  },
+  {
+   "id": "ae-dubai-dubai-city-jumeirah",
+   "type": "area",
+   "parent": "ae-dubai-dubai-city",
+   "slug": "jumeirah",
+   "name": "Jumeirah"
+  },
+  {
+   "id": "ae-dubai-dubai-city-bur-dubai",
+   "type": "area",
+   "parent": "ae-dubai-dubai-city",
+   "slug": "bur-dubai",
+   "name": "Bur Dubai"
+  },
+  {
+   "id": "ae-dubai-dubai-city-deira",
+   "type": "area",
+   "parent": "ae-dubai-dubai-city",
+   "slug": "deira",
+   "name": "Deira"
+  },
+  {
+   "id": "ae-dubai-dubai-city-al-barsha",
+   "type": "area",
+   "parent": "ae-dubai-dubai-city",
+   "slug": "al-barsha",
+   "name": "Al Barsha"
+  },
+  {
+   "id": "ae-dubai-dubai-city-dubai-hills",
+   "type": "area",
+   "parent": "ae-dubai-dubai-city",
+   "slug": "dubai-hills",
+   "name": "Dubai Hills"
+  },
+  {
+   "id": "ae-dubai-dubai-city-dubai-creek",
+   "type": "area",
+   "parent": "ae-dubai-dubai-city",
+   "slug": "dubai-creek",
+   "name": "Dubai Creek"
+  },
+  {
+   "id": "ae-dubai-dubai-city-al-seef",
+   "type": "area",
+   "parent": "ae-dubai-dubai-city",
+   "slug": "al-seef",
+   "name": "Al Seef"
+  },
+  {
+   "id": "ae-dubai-dubai-city-bluewaters",
+   "type": "area",
+   "parent": "ae-dubai-dubai-city",
+   "slug": "bluewaters",
+   "name": "Bluewaters Island"
+  },
+  {
+   "id": "ae-abu-dhabi-abu-dhabi-city-saadiyat-island",
+   "type": "area",
+   "parent": "ae-abu-dhabi-abu-dhabi-city",
+   "slug": "saadiyat-island",
+   "name": "Saadiyat Island"
+  },
+  {
+   "id": "ae-abu-dhabi-abu-dhabi-city-yas-island",
+   "type": "area",
+   "parent": "ae-abu-dhabi-abu-dhabi-city",
+   "slug": "yas-island",
+   "name": "Yas Island"
+  },
+  {
+   "id": "ae-abu-dhabi-abu-dhabi-city-corniche",
+   "type": "area",
+   "parent": "ae-abu-dhabi-abu-dhabi-city",
+   "slug": "corniche",
+   "name": "Corniche"
+  },
+  {
+   "id": "ae-ras-al-khaimah-ras-al-khaimah-city-al-marjan-island",
+   "type": "area",
+   "parent": "ae-ras-al-khaimah-ras-al-khaimah-city",
+   "slug": "al-marjan-island",
+   "name": "Al Marjan Island"
+  },
+  {
+   "id": "ae-dubai-dubai-desert-conservation-reserve",
+   "type": "zone",
+   "parent": "ae-dubai",
+   "slug": "dubai-desert-conservation-reserve",
+   "name": "Dubai Desert Conservation Reserve",
+   "tags": [
+    "desert"
+   ]
+  },
+  {
+   "id": "ae-abu-dhabi-liwa-oasis",
+   "type": "zone",
+   "parent": "ae-abu-dhabi",
+   "slug": "liwa-oasis",
+   "name": "Liwa Oasis",
+   "tags": [
+    "desert"
+   ]
+  },
+  {
+   "id": "ae-ras-al-khaimah-jebel-jais",
+   "type": "zone",
+   "parent": "ae-ras-al-khaimah",
+   "slug": "jebel-jais",
+   "name": "Jebel Jais",
+   "tags": [
+    "mountain",
+    "adventure"
+   ]
+  },
+  {
+   "id": "ae-fujairah-east-coast",
+   "type": "zone",
+   "parent": "ae-fujairah",
+   "slug": "east-coast",
+   "name": "East Coast beaches",
+   "tags": [
+    "marine"
+   ]
+  },
+  {
+   "id": "ma-tanger-tetouan-al-hoceima",
+   "type": "region",
+   "parent": "ma",
+   "slug": "tanger-tetouan-al-hoceima",
+   "name": "Tanger-Tétouan-Al Hoceïma",
+   "names": {
+    "ar": "طنجة تطوان الحسيمة",
+    "fr": "Tanger-Tétouan-Al Hoceïma"
+   },
+   "iso_3166_2": "MA-01"
+  },
+  {
+   "id": "ma-oriental",
+   "type": "region",
+   "parent": "ma",
+   "slug": "oriental",
+   "name": "L'Oriental",
+   "names": {
+    "ar": "الشرق",
+    "fr": "L'Oriental"
+   },
+   "iso_3166_2": "MA-02"
+  },
+  {
+   "id": "ma-fes-meknes",
+   "type": "region",
+   "parent": "ma",
+   "slug": "fes-meknes",
+   "name": "Fès-Meknès",
+   "names": {
+    "ar": "فاس مكناس",
+    "fr": "Fès-Meknès"
+   },
+   "iso_3166_2": "MA-03"
+  },
+  {
+   "id": "ma-rabat-sale-kenitra",
+   "type": "region",
+   "parent": "ma",
+   "slug": "rabat-sale-kenitra",
+   "name": "Rabat-Salé-Kénitra",
+   "names": {
+    "ar": "الرباط سلا القنيطرة",
+    "fr": "Rabat-Salé-Kénitra"
+   },
+   "iso_3166_2": "MA-04"
+  },
+  {
+   "id": "ma-beni-mellal-khenifra",
+   "type": "region",
+   "parent": "ma",
+   "slug": "beni-mellal-khenifra",
+   "name": "Béni Mellal-Khénifra",
+   "names": {
+    "ar": "بني ملال خنيفرة",
+    "fr": "Béni Mellal-Khénifra"
+   },
+   "iso_3166_2": "MA-05"
+  },
+  {
+   "id": "ma-casablanca-settat",
+   "type": "region",
+   "parent": "ma",
+   "slug": "casablanca-settat",
+   "name": "Casablanca-Settat",
+   "names": {
+    "ar": "الدار البيضاء سطات",
+    "fr": "Casablanca-Settat"
+   },
+   "iso_3166_2": "MA-06"
+  },
+  {
+   "id": "ma-marrakech-safi",
+   "type": "region",
+   "parent": "ma",
+   "slug": "marrakech-safi",
+   "name": "Marrakech-Safi",
+   "names": {
+    "ar": "مراكش آسفي",
+    "fr": "Marrakech-Safi"
+   },
+   "iso_3166_2": "MA-07"
+  },
+  {
+   "id": "ma-draa-tafilalet",
+   "type": "region",
+   "parent": "ma",
+   "slug": "draa-tafilalet",
+   "name": "Drâa-Tafilalet",
+   "names": {
+    "ar": "درعة تافيلالت",
+    "fr": "Drâa-Tafilalet"
+   },
+   "iso_3166_2": "MA-08"
+  },
+  {
+   "id": "ma-souss-massa",
+   "type": "region",
+   "parent": "ma",
+   "slug": "souss-massa",
+   "name": "Souss-Massa",
+   "names": {
+    "ar": "سوس ماسة",
+    "fr": "Souss-Massa"
+   },
+   "iso_3166_2": "MA-09"
+  },
+  {
+   "id": "ma-guelmim-oued-noun",
+   "type": "region",
+   "parent": "ma",
+   "slug": "guelmim-oued-noun",
+   "name": "Guelmim-Oued Noun",
+   "names": {
+    "ar": "كلميم واد نون",
+    "fr": "Guelmim-Oued Noun"
+   },
+   "iso_3166_2": "MA-10"
+  },
+  {
+   "id": "ma-laayoune-sakia-el-hamra",
+   "type": "region",
+   "parent": "ma",
+   "slug": "laayoune-sakia-el-hamra",
+   "name": "Laâyoune-Sakia El Hamra",
+   "names": {
+    "ar": "العيون الساقية الحمراء",
+    "fr": "Laâyoune-Sakia El Hamra"
+   },
+   "iso_3166_2": "MA-11",
+   "sensitivity_note": "Administered by Morocco; the territory's international status is disputed. Opened at the owner's direction; review marketing copy and supplier contracts with counsel for each target jurisdiction."
+  },
+  {
+   "id": "ma-dakhla-oued-ed-dahab",
+   "type": "region",
+   "parent": "ma",
+   "slug": "dakhla-oued-ed-dahab",
+   "name": "Dakhla-Oued Ed-Dahab",
+   "names": {
+    "ar": "الداخلة وادي الذهب",
+    "fr": "Dakhla-Oued Ed-Dahab"
+   },
+   "iso_3166_2": "MA-12",
+   "sensitivity_note": "Administered by Morocco; the territory's international status is disputed. Opened at the owner's direction; review marketing copy and supplier contracts with counsel for each target jurisdiction."
+  },
+  {
+   "id": "ma-tanger-tetouan-al-hoceima-tangier",
+   "type": "city",
+   "parent": "ma-tanger-tetouan-al-hoceima",
+   "slug": "tangier",
+   "name": "Tangier",
+   "aliases": [
+    "Tanger"
+   ]
+  },
+  {
+   "id": "ma-tanger-tetouan-al-hoceima-tetouan",
+   "type": "city",
+   "parent": "ma-tanger-tetouan-al-hoceima",
+   "slug": "tetouan",
+   "name": "Tétouan"
+  },
+  {
+   "id": "ma-tanger-tetouan-al-hoceima-chefchaouen",
+   "type": "city",
+   "parent": "ma-tanger-tetouan-al-hoceima",
+   "slug": "chefchaouen",
+   "name": "Chefchaouen"
+  },
+  {
+   "id": "ma-tanger-tetouan-al-hoceima-asilah",
+   "type": "city",
+   "parent": "ma-tanger-tetouan-al-hoceima",
+   "slug": "asilah",
+   "name": "Asilah"
+  },
+  {
+   "id": "ma-tanger-tetouan-al-hoceima-al-hoceima",
+   "type": "city",
+   "parent": "ma-tanger-tetouan-al-hoceima",
+   "slug": "al-hoceima",
+   "name": "Al Hoceïma"
+  },
+  {
+   "id": "ma-oriental-oujda",
+   "type": "city",
+   "parent": "ma-oriental",
+   "slug": "oujda",
+   "name": "Oujda"
+  },
+  {
+   "id": "ma-oriental-nador",
+   "type": "city",
+   "parent": "ma-oriental",
+   "slug": "nador",
+   "name": "Nador"
+  },
+  {
+   "id": "ma-oriental-saidia",
+   "type": "city",
+   "parent": "ma-oriental",
+   "slug": "saidia",
+   "name": "Saïdia"
+  },
+  {
+   "id": "ma-fes-meknes-fes",
+   "type": "city",
+   "parent": "ma-fes-meknes",
+   "slug": "fes",
+   "name": "Fès",
+   "aliases": [
+    "Fes",
+    "Fez"
+   ]
+  },
+  {
+   "id": "ma-fes-meknes-meknes",
+   "type": "city",
+   "parent": "ma-fes-meknes",
+   "slug": "meknes",
+   "name": "Meknès"
+  },
+  {
+   "id": "ma-fes-meknes-ifrane",
+   "type": "city",
+   "parent": "ma-fes-meknes",
+   "slug": "ifrane",
+   "name": "Ifrane"
+  },
+  {
+   "id": "ma-rabat-sale-kenitra-rabat",
+   "type": "city",
+   "parent": "ma-rabat-sale-kenitra",
+   "slug": "rabat",
+   "name": "Rabat"
+  },
+  {
+   "id": "ma-rabat-sale-kenitra-sale",
+   "type": "city",
+   "parent": "ma-rabat-sale-kenitra",
+   "slug": "sale",
+   "name": "Salé"
+  },
+  {
+   "id": "ma-rabat-sale-kenitra-kenitra",
+   "type": "city",
+   "parent": "ma-rabat-sale-kenitra",
+   "slug": "kenitra",
+   "name": "Kénitra"
+  },
+  {
+   "id": "ma-beni-mellal-khenifra-beni-mellal",
+   "type": "city",
+   "parent": "ma-beni-mellal-khenifra",
+   "slug": "beni-mellal",
+   "name": "Béni Mellal"
+  },
+  {
+   "id": "ma-beni-mellal-khenifra-khenifra",
+   "type": "city",
+   "parent": "ma-beni-mellal-khenifra",
+   "slug": "khenifra",
+   "name": "Khénifra"
+  },
+  {
+   "id": "ma-beni-mellal-khenifra-azilal",
+   "type": "city",
+   "parent": "ma-beni-mellal-khenifra",
+   "slug": "azilal",
+   "name": "Azilal"
+  },
+  {
+   "id": "ma-casablanca-settat-casablanca",
+   "type": "city",
+   "parent": "ma-casablanca-settat",
+   "slug": "casablanca",
+   "name": "Casablanca"
+  },
+  {
+   "id": "ma-casablanca-settat-mohammedia",
+   "type": "city",
+   "parent": "ma-casablanca-settat",
+   "slug": "mohammedia",
+   "name": "Mohammedia"
+  },
+  {
+   "id": "ma-casablanca-settat-el-jadida",
+   "type": "city",
+   "parent": "ma-casablanca-settat",
+   "slug": "el-jadida",
+   "name": "El Jadida"
+  },
+  {
+   "id": "ma-marrakech-safi-marrakech",
+   "type": "city",
+   "parent": "ma-marrakech-safi",
+   "slug": "marrakech",
+   "name": "Marrakech",
+   "aliases": [
+    "Marrakesh"
+   ]
+  },
+  {
+   "id": "ma-marrakech-safi-essaouira",
+   "type": "city",
+   "parent": "ma-marrakech-safi",
+   "slug": "essaouira",
+   "name": "Essaouira"
+  },
+  {
+   "id": "ma-marrakech-safi-safi",
+   "type": "city",
+   "parent": "ma-marrakech-safi",
+   "slug": "safi",
+   "name": "Safi"
+  },
+  {
+   "id": "ma-marrakech-safi-imlil",
+   "type": "city",
+   "parent": "ma-marrakech-safi",
+   "slug": "imlil",
+   "name": "Imlil"
+  },
+  {
+   "id": "ma-draa-tafilalet-ouarzazate",
+   "type": "city",
+   "parent": "ma-draa-tafilalet",
+   "slug": "ouarzazate",
+   "name": "Ouarzazate"
+  },
+  {
+   "id": "ma-draa-tafilalet-errachidia",
+   "type": "city",
+   "parent": "ma-draa-tafilalet",
+   "slug": "errachidia",
+   "name": "Errachidia"
+  },
+  {
+   "id": "ma-draa-tafilalet-merzouga",
+   "type": "city",
+   "parent": "ma-draa-tafilalet",
+   "slug": "merzouga",
+   "name": "Merzouga"
+  },
+  {
+   "id": "ma-draa-tafilalet-zagora",
+   "type": "city",
+   "parent": "ma-draa-tafilalet",
+   "slug": "zagora",
+   "name": "Zagora"
+  },
+  {
+   "id": "ma-draa-tafilalet-tinghir",
+   "type": "city",
+   "parent": "ma-draa-tafilalet",
+   "slug": "tinghir",
+   "name": "Tinghir"
+  },
+  {
+   "id": "ma-souss-massa-agadir",
+   "type": "city",
+   "parent": "ma-souss-massa",
+   "slug": "agadir",
+   "name": "Agadir"
+  },
+  {
+   "id": "ma-souss-massa-taghazout",
+   "type": "city",
+   "parent": "ma-souss-massa",
+   "slug": "taghazout",
+   "name": "Taghazout"
+  },
+  {
+   "id": "ma-souss-massa-taroudant",
+   "type": "city",
+   "parent": "ma-souss-massa",
+   "slug": "taroudant",
+   "name": "Taroudant"
+  },
+  {
+   "id": "ma-souss-massa-tiznit",
+   "type": "city",
+   "parent": "ma-souss-massa",
+   "slug": "tiznit",
+   "name": "Tiznit"
+  },
+  {
+   "id": "ma-guelmim-oued-noun-guelmim",
+   "type": "city",
+   "parent": "ma-guelmim-oued-noun",
+   "slug": "guelmim",
+   "name": "Guelmim"
+  },
+  {
+   "id": "ma-guelmim-oued-noun-sidi-ifni",
+   "type": "city",
+   "parent": "ma-guelmim-oued-noun",
+   "slug": "sidi-ifni",
+   "name": "Sidi Ifni"
+  },
+  {
+   "id": "ma-laayoune-sakia-el-hamra-laayoune",
+   "type": "city",
+   "parent": "ma-laayoune-sakia-el-hamra",
+   "slug": "laayoune",
+   "name": "Laâyoune"
+  },
+  {
+   "id": "ma-dakhla-oued-ed-dahab-dakhla",
+   "type": "city",
+   "parent": "ma-dakhla-oued-ed-dahab",
+   "slug": "dakhla",
+   "name": "Dakhla"
+  },
+  {
+   "id": "ma-marrakech-safi-marrakech-medina",
+   "type": "area",
+   "parent": "ma-marrakech-safi-marrakech",
+   "slug": "medina",
+   "name": "Medina"
+  },
+  {
+   "id": "ma-marrakech-safi-marrakech-gueliz",
+   "type": "area",
+   "parent": "ma-marrakech-safi-marrakech",
+   "slug": "gueliz",
+   "name": "Guéliz"
+  },
+  {
+   "id": "ma-marrakech-safi-marrakech-hivernage",
+   "type": "area",
+   "parent": "ma-marrakech-safi-marrakech",
+   "slug": "hivernage",
+   "name": "Hivernage"
+  },
+  {
+   "id": "ma-marrakech-safi-marrakech-palmeraie",
+   "type": "area",
+   "parent": "ma-marrakech-safi-marrakech",
+   "slug": "palmeraie",
+   "name": "Palmeraie"
+  },
+  {
+   "id": "ma-fes-meknes-fes-fes-el-bali",
+   "type": "area",
+   "parent": "ma-fes-meknes-fes",
+   "slug": "fes-el-bali",
+   "name": "Fès el-Bali"
+  },
+  {
+   "id": "ma-casablanca-settat-casablanca-ain-diab",
+   "type": "area",
+   "parent": "ma-casablanca-settat-casablanca",
+   "slug": "ain-diab",
+   "name": "Aïn Diab"
+  },
+  {
+   "id": "ma-casablanca-settat-casablanca-anfa",
+   "type": "area",
+   "parent": "ma-casablanca-settat-casablanca",
+   "slug": "anfa",
+   "name": "Anfa"
+  },
+  {
+   "id": "ma-marrakech-safi-agafay-desert",
+   "type": "zone",
+   "parent": "ma-marrakech-safi",
+   "slug": "agafay-desert",
+   "name": "Agafay Desert",
+   "tags": [
+    "desert"
+   ],
+   "aliases": [
+    "Agafay"
+   ]
+  },
+  {
+   "id": "ma-marrakech-safi-toubkal-national-park",
+   "type": "zone",
+   "parent": "ma-marrakech-safi",
+   "slug": "toubkal-national-park",
+   "name": "Toubkal National Park (High Atlas)",
+   "tags": [
+    "mountain",
+    "adventure"
+   ]
+  },
+  {
+   "id": "ma-draa-tafilalet-erg-chebbi",
+   "type": "zone",
+   "parent": "ma-draa-tafilalet",
+   "slug": "erg-chebbi",
+   "name": "Erg Chebbi dunes",
+   "tags": [
+    "desert",
+    "sahara"
+   ],
+   "aliases": [
+    "Merzouga dunes"
+   ]
+  },
+  {
+   "id": "ma-draa-tafilalet-dades-valley",
+   "type": "zone",
+   "parent": "ma-draa-tafilalet",
+   "slug": "dades-valley",
+   "name": "Dadès Valley",
+   "tags": [
+    "mountain"
+   ]
+  },
+  {
+   "id": "ma-beni-mellal-khenifra-ouzoud-falls",
+   "type": "zone",
+   "parent": "ma-beni-mellal-khenifra",
+   "slug": "ouzoud-falls",
+   "name": "Ouzoud Falls",
+   "tags": [
+    "adventure",
+    "waterfall"
+   ]
+  },
+  {
+   "id": "ma-fes-meknes-volubilis",
+   "type": "zone",
+   "parent": "ma-fes-meknes",
+   "slug": "volubilis",
+   "name": "Volubilis archaeological site",
+   "tags": [
+    "culture",
+    "heritage"
+   ]
+  },
+  {
+   "id": "lk-western",
+   "type": "region",
+   "parent": "lk",
+   "slug": "western",
+   "name": "Western Province",
+   "iso_3166_2": "LK-1"
+  },
+  {
+   "id": "lk-western-d-colombo",
+   "type": "district",
+   "parent": "lk-western",
+   "slug": "colombo-district",
+   "name": "Colombo District",
+   "iso_3166_2": "LK-11"
+  },
+  {
+   "id": "lk-western-d-gampaha",
+   "type": "district",
+   "parent": "lk-western",
+   "slug": "gampaha-district",
+   "name": "Gampaha District",
+   "iso_3166_2": "LK-12"
+  },
+  {
+   "id": "lk-western-d-kalutara",
+   "type": "district",
+   "parent": "lk-western",
+   "slug": "kalutara-district",
+   "name": "Kalutara District",
+   "iso_3166_2": "LK-13"
+  },
+  {
+   "id": "lk-central",
+   "type": "region",
+   "parent": "lk",
+   "slug": "central",
+   "name": "Central Province",
+   "iso_3166_2": "LK-2"
+  },
+  {
+   "id": "lk-central-d-kandy",
+   "type": "district",
+   "parent": "lk-central",
+   "slug": "kandy-district",
+   "name": "Kandy District",
+   "iso_3166_2": "LK-21"
+  },
+  {
+   "id": "lk-central-d-matale",
+   "type": "district",
+   "parent": "lk-central",
+   "slug": "matale-district",
+   "name": "Matale District",
+   "iso_3166_2": "LK-22"
+  },
+  {
+   "id": "lk-central-d-nuwara-eliya",
+   "type": "district",
+   "parent": "lk-central",
+   "slug": "nuwara-eliya-district",
+   "name": "Nuwara Eliya District",
+   "iso_3166_2": "LK-23"
+  },
+  {
+   "id": "lk-southern",
+   "type": "region",
+   "parent": "lk",
+   "slug": "southern",
+   "name": "Southern Province",
+   "iso_3166_2": "LK-3",
+   "aliases": [
+    "south coast",
+    "southern coast"
+   ]
+  },
+  {
+   "id": "lk-southern-d-galle",
+   "type": "district",
+   "parent": "lk-southern",
+   "slug": "galle-district",
+   "name": "Galle District",
+   "iso_3166_2": "LK-31"
+  },
+  {
+   "id": "lk-southern-d-matara",
+   "type": "district",
+   "parent": "lk-southern",
+   "slug": "matara-district",
+   "name": "Matara District",
+   "iso_3166_2": "LK-32"
+  },
+  {
+   "id": "lk-southern-d-hambantota",
+   "type": "district",
+   "parent": "lk-southern",
+   "slug": "hambantota-district",
+   "name": "Hambantota District",
+   "iso_3166_2": "LK-33"
+  },
+  {
+   "id": "lk-northern",
+   "type": "region",
+   "parent": "lk",
+   "slug": "northern",
+   "name": "Northern Province",
+   "iso_3166_2": "LK-4"
+  },
+  {
+   "id": "lk-northern-d-jaffna",
+   "type": "district",
+   "parent": "lk-northern",
+   "slug": "jaffna-district",
+   "name": "Jaffna District",
+   "iso_3166_2": "LK-41"
+  },
+  {
+   "id": "lk-northern-d-kilinochchi",
+   "type": "district",
+   "parent": "lk-northern",
+   "slug": "kilinochchi-district",
+   "name": "Kilinochchi District",
+   "iso_3166_2": "LK-42"
+  },
+  {
+   "id": "lk-northern-d-mannar",
+   "type": "district",
+   "parent": "lk-northern",
+   "slug": "mannar-district",
+   "name": "Mannar District",
+   "iso_3166_2": "LK-43"
+  },
+  {
+   "id": "lk-northern-d-vavuniya",
+   "type": "district",
+   "parent": "lk-northern",
+   "slug": "vavuniya-district",
+   "name": "Vavuniya District",
+   "iso_3166_2": "LK-44"
+  },
+  {
+   "id": "lk-northern-d-mullaitivu",
+   "type": "district",
+   "parent": "lk-northern",
+   "slug": "mullaitivu-district",
+   "name": "Mullaitivu District",
+   "iso_3166_2": "LK-45"
+  },
+  {
+   "id": "lk-eastern",
+   "type": "region",
+   "parent": "lk",
+   "slug": "eastern",
+   "name": "Eastern Province",
+   "iso_3166_2": "LK-5"
+  },
+  {
+   "id": "lk-eastern-d-batticaloa",
+   "type": "district",
+   "parent": "lk-eastern",
+   "slug": "batticaloa-district",
+   "name": "Batticaloa District",
+   "iso_3166_2": "LK-51"
+  },
+  {
+   "id": "lk-eastern-d-ampara",
+   "type": "district",
+   "parent": "lk-eastern",
+   "slug": "ampara-district",
+   "name": "Ampara District",
+   "iso_3166_2": "LK-52"
+  },
+  {
+   "id": "lk-eastern-d-trincomalee",
+   "type": "district",
+   "parent": "lk-eastern",
+   "slug": "trincomalee-district",
+   "name": "Trincomalee District",
+   "iso_3166_2": "LK-53"
+  },
+  {
+   "id": "lk-north-western",
+   "type": "region",
+   "parent": "lk",
+   "slug": "north-western",
+   "name": "North Western Province",
+   "iso_3166_2": "LK-6"
+  },
+  {
+   "id": "lk-north-western-d-kurunegala",
+   "type": "district",
+   "parent": "lk-north-western",
+   "slug": "kurunegala-district",
+   "name": "Kurunegala District",
+   "iso_3166_2": "LK-61"
+  },
+  {
+   "id": "lk-north-western-d-puttalam",
+   "type": "district",
+   "parent": "lk-north-western",
+   "slug": "puttalam-district",
+   "name": "Puttalam District",
+   "iso_3166_2": "LK-62"
+  },
+  {
+   "id": "lk-north-central",
+   "type": "region",
+   "parent": "lk",
+   "slug": "north-central",
+   "name": "North Central Province",
+   "iso_3166_2": "LK-7"
+  },
+  {
+   "id": "lk-north-central-d-anuradhapura",
+   "type": "district",
+   "parent": "lk-north-central",
+   "slug": "anuradhapura-district",
+   "name": "Anuradhapura District",
+   "iso_3166_2": "LK-71"
+  },
+  {
+   "id": "lk-north-central-d-polonnaruwa",
+   "type": "district",
+   "parent": "lk-north-central",
+   "slug": "polonnaruwa-district",
+   "name": "Polonnaruwa District",
+   "iso_3166_2": "LK-72"
+  },
+  {
+   "id": "lk-uva",
+   "type": "region",
+   "parent": "lk",
+   "slug": "uva",
+   "name": "Uva Province",
+   "iso_3166_2": "LK-8"
+  },
+  {
+   "id": "lk-uva-d-badulla",
+   "type": "district",
+   "parent": "lk-uva",
+   "slug": "badulla-district",
+   "name": "Badulla District",
+   "iso_3166_2": "LK-81"
+  },
+  {
+   "id": "lk-uva-d-monaragala",
+   "type": "district",
+   "parent": "lk-uva",
+   "slug": "monaragala-district",
+   "name": "Monaragala District",
+   "iso_3166_2": "LK-82"
+  },
+  {
+   "id": "lk-sabaragamuwa",
+   "type": "region",
+   "parent": "lk",
+   "slug": "sabaragamuwa",
+   "name": "Sabaragamuwa Province",
+   "iso_3166_2": "LK-9"
+  },
+  {
+   "id": "lk-sabaragamuwa-d-ratnapura",
+   "type": "district",
+   "parent": "lk-sabaragamuwa",
+   "slug": "ratnapura-district",
+   "name": "Ratnapura District",
+   "iso_3166_2": "LK-91"
+  },
+  {
+   "id": "lk-sabaragamuwa-d-kegalle",
+   "type": "district",
+   "parent": "lk-sabaragamuwa",
+   "slug": "kegalle-district",
+   "name": "Kegalle District",
+   "iso_3166_2": "LK-92"
+  },
+  {
+   "id": "lk-western-colombo",
+   "type": "city",
+   "parent": "lk-western",
+   "slug": "colombo",
+   "name": "Colombo",
+   "district": "lk-western-d-colombo",
+   "aliases": [
+    "Colombo"
+   ]
+  },
+  {
+   "id": "lk-western-negombo",
+   "type": "city",
+   "parent": "lk-western",
+   "slug": "negombo",
+   "name": "Negombo",
+   "district": "lk-western-d-gampaha"
+  },
+  {
+   "id": "lk-western-kalutara",
+   "type": "city",
+   "parent": "lk-western",
+   "slug": "kalutara",
+   "name": "Kalutara",
+   "district": "lk-western-d-kalutara"
+  },
+  {
+   "id": "lk-western-beruwala",
+   "type": "city",
+   "parent": "lk-western",
+   "slug": "beruwala",
+   "name": "Beruwala",
+   "district": "lk-western-d-kalutara"
+  },
+  {
+   "id": "lk-central-kandy",
+   "type": "city",
+   "parent": "lk-central",
+   "slug": "kandy",
+   "name": "Kandy",
+   "district": "lk-central-d-kandy"
+  },
+  {
+   "id": "lk-central-sigiriya",
+   "type": "city",
+   "parent": "lk-central",
+   "slug": "sigiriya",
+   "name": "Sigiriya",
+   "district": "lk-central-d-matale"
+  },
+  {
+   "id": "lk-central-dambulla",
+   "type": "city",
+   "parent": "lk-central",
+   "slug": "dambulla",
+   "name": "Dambulla",
+   "district": "lk-central-d-matale"
+  },
+  {
+   "id": "lk-central-nuwara-eliya",
+   "type": "city",
+   "parent": "lk-central",
+   "slug": "nuwara-eliya",
+   "name": "Nuwara Eliya",
+   "district": "lk-central-d-nuwara-eliya"
+  },
+  {
+   "id": "lk-southern-galle",
+   "type": "city",
+   "parent": "lk-southern",
+   "slug": "galle",
+   "name": "Galle",
+   "district": "lk-southern-d-galle"
+  },
+  {
+   "id": "lk-southern-bentota",
+   "type": "city",
+   "parent": "lk-southern",
+   "slug": "bentota",
+   "name": "Bentota",
+   "district": "lk-southern-d-galle"
+  },
+  {
+   "id": "lk-southern-hikkaduwa",
+   "type": "city",
+   "parent": "lk-southern",
+   "slug": "hikkaduwa",
+   "name": "Hikkaduwa",
+   "district": "lk-southern-d-galle"
+  },
+  {
+   "id": "lk-southern-unawatuna",
+   "type": "city",
+   "parent": "lk-southern",
+   "slug": "unawatuna",
+   "name": "Unawatuna",
+   "district": "lk-southern-d-galle"
+  },
+  {
+   "id": "lk-southern-ahangama",
+   "type": "city",
+   "parent": "lk-southern",
+   "slug": "ahangama",
+   "name": "Ahangama",
+   "district": "lk-southern-d-galle"
+  },
+  {
+   "id": "lk-southern-mirissa",
+   "type": "city",
+   "parent": "lk-southern",
+   "slug": "mirissa",
+   "name": "Mirissa",
+   "district": "lk-southern-d-matara"
+  },
+  {
+   "id": "lk-southern-weligama",
+   "type": "city",
+   "parent": "lk-southern",
+   "slug": "weligama",
+   "name": "Weligama",
+   "district": "lk-southern-d-matara"
+  },
+  {
+   "id": "lk-southern-tangalle",
+   "type": "city",
+   "parent": "lk-southern",
+   "slug": "tangalle",
+   "name": "Tangalle",
+   "district": "lk-southern-d-hambantota"
+  },
+  {
+   "id": "lk-northern-jaffna",
+   "type": "city",
+   "parent": "lk-northern",
+   "slug": "jaffna",
+   "name": "Jaffna",
+   "district": "lk-northern-d-jaffna"
+  },
+  {
+   "id": "lk-eastern-trincomalee",
+   "type": "city",
+   "parent": "lk-eastern",
+   "slug": "trincomalee",
+   "name": "Trincomalee",
+   "district": "lk-eastern-d-trincomalee"
+  },
+  {
+   "id": "lk-eastern-nilaveli",
+   "type": "city",
+   "parent": "lk-eastern",
+   "slug": "nilaveli",
+   "name": "Nilaveli",
+   "district": "lk-eastern-d-trincomalee"
+  },
+  {
+   "id": "lk-eastern-pasikudah",
+   "type": "city",
+   "parent": "lk-eastern",
+   "slug": "pasikudah",
+   "name": "Pasikudah",
+   "district": "lk-eastern-d-batticaloa"
+  },
+  {
+   "id": "lk-eastern-arugam-bay",
+   "type": "city",
+   "parent": "lk-eastern",
+   "slug": "arugam-bay",
+   "name": "Arugam Bay",
+   "district": "lk-eastern-d-ampara"
+  },
+  {
+   "id": "lk-north-western-kalpitiya",
+   "type": "city",
+   "parent": "lk-north-western",
+   "slug": "kalpitiya",
+   "name": "Kalpitiya",
+   "district": "lk-north-western-d-puttalam"
+  },
+  {
+   "id": "lk-north-central-anuradhapura",
+   "type": "city",
+   "parent": "lk-north-central",
+   "slug": "anuradhapura",
+   "name": "Anuradhapura",
+   "district": "lk-north-central-d-anuradhapura"
+  },
+  {
+   "id": "lk-north-central-polonnaruwa",
+   "type": "city",
+   "parent": "lk-north-central",
+   "slug": "polonnaruwa",
+   "name": "Polonnaruwa",
+   "district": "lk-north-central-d-polonnaruwa"
+  },
+  {
+   "id": "lk-uva-ella",
+   "type": "city",
+   "parent": "lk-uva",
+   "slug": "ella",
+   "name": "Ella",
+   "district": "lk-uva-d-badulla"
+  },
+  {
+   "id": "lk-sabaragamuwa-ratnapura",
+   "type": "city",
+   "parent": "lk-sabaragamuwa",
+   "slug": "ratnapura",
+   "name": "Ratnapura",
+   "district": "lk-sabaragamuwa-d-ratnapura"
+  },
+  {
+   "id": "lk-sabaragamuwa-kitulgala",
+   "type": "city",
+   "parent": "lk-sabaragamuwa",
+   "slug": "kitulgala",
+   "name": "Kitulgala",
+   "district": "lk-sabaragamuwa-d-kegalle"
+  },
+  {
+   "id": "lk-southern-galle-galle-fort",
+   "type": "area",
+   "parent": "lk-southern-galle",
+   "slug": "galle-fort",
+   "name": "Galle Fort"
+  },
+  {
+   "id": "lk-southern-yala-national-park",
+   "type": "zone",
+   "parent": "lk-southern",
+   "slug": "yala-national-park",
+   "name": "Yala National Park",
+   "tags": [
+    "wildlife",
+    "safari"
+   ],
+   "note": "Extends into Uva Province."
+  },
+  {
+   "id": "lk-sabaragamuwa-udawalawe-national-park",
+   "type": "zone",
+   "parent": "lk-sabaragamuwa",
+   "slug": "udawalawe-national-park",
+   "name": "Udawalawe National Park",
+   "tags": [
+    "wildlife",
+    "safari"
+   ],
+   "note": "Straddles Sabaragamuwa and Uva provinces."
+  },
+  {
+   "id": "lk-sabaragamuwa-sinharaja-forest-reserve",
+   "type": "zone",
+   "parent": "lk-sabaragamuwa",
+   "slug": "sinharaja-forest-reserve",
+   "name": "Sinharaja Forest Reserve",
+   "tags": [
+    "nature",
+    "adventure"
+   ],
+   "note": "Extends into Southern Province."
+  },
+  {
+   "id": "lk-north-central-minneriya-national-park",
+   "type": "zone",
+   "parent": "lk-north-central",
+   "slug": "minneriya-national-park",
+   "name": "Minneriya National Park",
+   "tags": [
+    "wildlife"
+   ]
+  },
+  {
+   "id": "lk-central-hill-country-tea-estates",
+   "type": "zone",
+   "parent": "lk-central",
+   "slug": "hill-country-tea-estates",
+   "name": "Hill country tea estates",
+   "tags": [
+    "tea",
+    "culture"
+   ],
+   "aliases": [
+    "tea country",
+    "hill country"
+   ]
+  },
+  {
+   "id": "lk-central-knuckles-range",
+   "type": "zone",
+   "parent": "lk-central",
+   "slug": "knuckles-range",
+   "name": "Knuckles Mountain Range",
+   "tags": [
+    "mountain",
+    "adventure"
+   ]
+  },
+  {
+   "id": "es",
+   "type": "country",
+   "parent": null,
+   "slug": "spain",
+   "name": "Spain",
+   "iso_3166_1": "ES",
+   "status": "planned",
+   "continent": "Europe"
+  },
+  {
+   "id": "gr",
+   "type": "country",
+   "parent": null,
+   "slug": "greece",
+   "name": "Greece",
+   "iso_3166_1": "GR",
+   "status": "planned",
+   "continent": "Europe"
+  },
+  {
+   "id": "fr",
+   "type": "country",
+   "parent": null,
+   "slug": "france",
+   "name": "France",
+   "iso_3166_1": "FR",
+   "status": "planned",
+   "continent": "Europe"
+  },
+  {
+   "id": "mc",
+   "type": "country",
+   "parent": null,
+   "slug": "monaco",
+   "name": "Monaco",
+   "iso_3166_1": "MC",
+   "status": "coming_soon",
+   "continent": "Europe",
+   "summary": "The principality on the French Riviera, home to Monte-Carlo, Port Hercule and the Grand Prix street circuit.",
+   "anticipated": [
+    "marine",
+    "food",
+    "entertainment",
+    "transport",
+    "luxury",
+    "air"
+   ]
+  },
+  {
+   "id": "it",
+   "type": "country",
+   "parent": null,
+   "slug": "italy",
+   "name": "Italy",
+   "iso_3166_1": "IT",
+   "status": "planned",
+   "continent": "Europe"
+  },
+  {
+   "id": "tr",
+   "type": "country",
+   "parent": null,
+   "slug": "turkiye",
+   "name": "Türkiye",
+   "iso_3166_1": "TR",
+   "status": "planned",
+   "continent": "Europe"
+  },
+  {
+   "id": "id",
+   "type": "country",
+   "parent": null,
+   "slug": "indonesia",
+   "name": "Indonesia",
+   "iso_3166_1": "ID",
+   "status": "planned",
+   "continent": "Asia"
+  },
+  {
+   "id": "th",
+   "type": "country",
+   "parent": null,
+   "slug": "thailand",
+   "name": "Thailand",
+   "iso_3166_1": "TH",
+   "status": "planned",
+   "continent": "Asia"
+  },
+  {
+   "id": "mv",
+   "type": "country",
+   "parent": null,
+   "slug": "maldives",
+   "name": "Maldives",
+   "iso_3166_1": "MV",
+   "status": "coming_soon",
+   "continent": "Asia",
+   "summary": "An Indian Ocean archipelago of coral atolls, where resorts usually occupy their own island and are reached by seaplane or speedboat.",
+   "anticipated": [
+    "accommodation",
+    "marine",
+    "wellness",
+    "air",
+    "special"
+   ]
+  },
+  {
+   "id": "sg",
+   "type": "country",
+   "parent": null,
+   "slug": "singapore",
+   "name": "Singapore",
+   "iso_3166_1": "SG",
+   "status": "coming_soon",
+   "continent": "Asia",
+   "summary": "A city-state known for its dining, Marina Bay and its role as a regional aviation and business hub.",
+   "anticipated": [
+    "food",
+    "accommodation",
+    "transport",
+    "business",
+    "luxury"
+   ]
+  },
+  {
+   "id": "sc",
+   "type": "country",
+   "parent": null,
+   "slug": "seychelles",
+   "name": "Seychelles",
+   "iso_3166_1": "SC",
+   "status": "coming_soon",
+   "continent": "Indian Ocean & Africa",
+   "summary": "An Indian Ocean archipelago of granite and coral islands, including Mahé, Praslin and La Digue.",
+   "anticipated": [
+    "accommodation",
+    "marine",
+    "air",
+    "special"
+   ]
+  },
+  {
+   "id": "mu",
+   "type": "country",
+   "parent": null,
+   "slug": "mauritius",
+   "name": "Mauritius",
+   "iso_3166_1": "MU",
+   "status": "coming_soon",
+   "continent": "Indian Ocean & Africa",
+   "summary": "An Indian Ocean island known for its lagoons, resorts, golf and a volcanic, forested interior.",
+   "anticipated": [
+    "accommodation",
+    "marine",
+    "sports",
+    "wellness",
+    "special"
+   ]
+  },
+  {
+   "id": "tz",
+   "type": "country",
+   "parent": null,
+   "slug": "tanzania",
+   "name": "Tanzania",
+   "iso_3166_1": "TZ",
+   "status": "planned",
+   "continent": "Indian Ocean & Africa"
+  },
+  {
+   "id": "za",
+   "type": "country",
+   "parent": null,
+   "slug": "south-africa",
+   "name": "South Africa",
+   "iso_3166_1": "ZA",
+   "status": "planned",
+   "continent": "Indian Ocean & Africa"
+  },
+  {
+   "id": "us",
+   "type": "country",
+   "parent": null,
+   "slug": "united-states",
+   "name": "United States",
+   "iso_3166_1": "US",
+   "status": "planned",
+   "continent": "Americas"
+  },
+  {
+   "id": "mx",
+   "type": "country",
+   "parent": null,
+   "slug": "mexico",
+   "name": "Mexico",
+   "iso_3166_1": "MX",
+   "status": "planned",
+   "continent": "Americas"
+  },
+  {
+   "id": "do",
+   "type": "country",
+   "parent": null,
+   "slug": "dominican-republic",
+   "name": "Dominican Republic",
+   "iso_3166_1": "DO",
+   "status": "planned",
+   "continent": "Americas"
+  },
+  {
+   "id": "es-puerto-banus",
+   "type": "city",
+   "parent": "es",
+   "slug": "puerto-banus",
+   "name": "Puerto Banús & Marbella",
+   "status": "coming_soon",
+   "continent": "Europe",
+   "summary": "Marbella's marina district on the Costa del Sol, known for superyacht berths, beach clubs and the Golden Mile.",
+   "anticipated": [
+    "marine",
+    "food",
+    "entertainment",
+    "accommodation",
+    "transport",
+    "luxury"
+   ]
+  },
+  {
+   "id": "es-ibiza",
+   "type": "city",
+   "parent": "es",
+   "slug": "ibiza",
+   "name": "Ibiza",
+   "status": "coming_soon",
+   "continent": "Europe",
+   "summary": "The Balearic island of beach clubs, sunsets, the old town of Dalt Vila and quiet coves reached by boat.",
+   "anticipated": [
+    "marine",
+    "entertainment",
+    "accommodation",
+    "food",
+    "transport",
+    "wellness"
+   ]
+  },
+  {
+   "id": "gr-mykonos",
+   "type": "city",
+   "parent": "gr",
+   "slug": "mykonos",
+   "name": "Mykonos",
+   "status": "coming_soon",
+   "continent": "Europe",
+   "summary": "A Cycladic island known for the whitewashed lanes of Chora, its windmills, beach clubs and summer yachting.",
+   "anticipated": [
+    "marine",
+    "entertainment",
+    "accommodation",
+    "food",
+    "transport"
+   ]
+  },
+  {
+   "id": "gr-santorini",
+   "type": "city",
+   "parent": "gr",
+   "slug": "santorini",
+   "name": "Santorini",
+   "status": "coming_soon",
+   "continent": "Europe",
+   "summary": "The volcanic Cycladic island of caldera views, cliffside villages such as Oia and Fira, and sunset sailing.",
+   "anticipated": [
+    "marine",
+    "accommodation",
+    "food",
+    "culture",
+    "special"
+   ]
+  },
+  {
+   "id": "fr-saint-tropez",
+   "type": "city",
+   "parent": "fr",
+   "slug": "saint-tropez",
+   "name": "Saint-Tropez",
+   "status": "coming_soon",
+   "continent": "Europe",
+   "summary": "A harbour town on the Côte d'Azur, with the beach clubs of Pampelonne and a busy summer yachting season.",
+   "anticipated": [
+    "marine",
+    "food",
+    "entertainment",
+    "accommodation",
+    "transport"
+   ]
+  },
+  {
+   "id": "it-amalfi-coast",
+   "type": "zone",
+   "parent": "it",
+   "slug": "amalfi-coast",
+   "name": "Amalfi Coast",
+   "status": "coming_soon",
+   "continent": "Europe",
+   "summary": "A UNESCO-listed stretch of the Campania coastline — Positano, Amalfi and Ravello — best seen from the water.",
+   "anticipated": [
+    "marine",
+    "accommodation",
+    "food",
+    "culture",
+    "special",
+    "transport"
+   ]
+  },
+  {
+   "id": "it-lake-como",
+   "type": "zone",
+   "parent": "it",
+   "slug": "lake-como",
+   "name": "Lake Como",
+   "status": "coming_soon",
+   "continent": "Europe",
+   "summary": "An alpine lake in Lombardy known for its historic villas, Bellagio and private boat transfers between villages.",
+   "anticipated": [
+    "marine",
+    "accommodation",
+    "food",
+    "culture",
+    "special"
+   ]
+  },
+  {
+   "id": "tr-bodrum",
+   "type": "city",
+   "parent": "tr",
+   "slug": "bodrum",
+   "name": "Bodrum",
+   "status": "coming_soon",
+   "continent": "Europe",
+   "summary": "An Aegean peninsula of marinas, gulet cruises and beach clubs on Türkiye's south-west coast.",
+   "anticipated": [
+    "marine",
+    "entertainment",
+    "accommodation",
+    "food",
+    "transport"
+   ]
+  },
+  {
+   "id": "id-bali",
+   "type": "region",
+   "parent": "id",
+   "slug": "bali",
+   "name": "Bali",
+   "status": "coming_soon",
+   "continent": "Asia",
+   "summary": "An Indonesian island of Hindu temples, the rice terraces around Ubud, surf breaks and private villas.",
+   "anticipated": [
+    "accommodation",
+    "wellness",
+    "culture",
+    "marine",
+    "adventure",
+    "special"
+   ]
+  },
+  {
+   "id": "th-phuket",
+   "type": "region",
+   "parent": "th",
+   "slug": "phuket",
+   "name": "Phuket",
+   "status": "coming_soon",
+   "continent": "Asia",
+   "summary": "Thailand's largest island, on the Andaman Sea, with resorts, yacht charters and access to Phang Nga Bay.",
+   "anticipated": [
+    "marine",
+    "accommodation",
+    "wellness",
+    "food",
+    "transport"
+   ]
+  },
+  {
+   "id": "th-koh-samui",
+   "type": "city",
+   "parent": "th",
+   "slug": "koh-samui",
+   "name": "Koh Samui",
+   "status": "coming_soon",
+   "continent": "Asia",
+   "summary": "An island in the Gulf of Thailand known for palm-fringed beaches, resorts and wellness retreats.",
+   "anticipated": [
+    "accommodation",
+    "wellness",
+    "marine",
+    "food"
+   ]
+  },
+  {
+   "id": "tz-zanzibar",
+   "type": "region",
+   "parent": "tz",
+   "slug": "zanzibar",
+   "name": "Zanzibar",
+   "status": "coming_soon",
+   "continent": "Indian Ocean & Africa",
+   "summary": "An archipelago off the coast of Tanzania, known for Stone Town, a UNESCO World Heritage Site, and white-sand beaches.",
+   "anticipated": [
+    "accommodation",
+    "marine",
+    "culture",
+    "adventure"
+   ]
+  },
+  {
+   "id": "za-cape-town",
+   "type": "city",
+   "parent": "za",
+   "slug": "cape-town",
+   "name": "Cape Town",
+   "status": "coming_soon",
+   "continent": "Indian Ocean & Africa",
+   "summary": "A city between Table Mountain and the Atlantic, with the Cape Winelands and the Cape Peninsula close by.",
+   "anticipated": [
+    "food",
+    "adventure",
+    "accommodation",
+    "transport",
+    "air",
+    "culture"
+   ]
+  },
+  {
+   "id": "us-miami",
+   "type": "city",
+   "parent": "us",
+   "slug": "miami",
+   "name": "Miami",
+   "status": "coming_soon",
+   "continent": "Americas",
+   "summary": "A Florida city known for South Beach, its Art Deco district, yachting on Biscayne Bay and its dining scene.",
+   "anticipated": [
+    "marine",
+    "food",
+    "entertainment",
+    "accommodation",
+    "transport",
+    "air"
+   ]
+  },
+  {
+   "id": "mx-tulum",
+   "type": "city",
+   "parent": "mx",
+   "slug": "tulum",
+   "name": "Tulum",
+   "status": "coming_soon",
+   "continent": "Americas",
+   "summary": "A town on Mexico's Caribbean coast known for clifftop Maya ruins, cenotes and beach clubs.",
+   "anticipated": [
+    "accommodation",
+    "wellness",
+    "culture",
+    "marine",
+    "entertainment"
+   ]
+  },
+  {
+   "id": "mx-cancun",
+   "type": "city",
+   "parent": "mx",
+   "slug": "cancun",
+   "name": "Cancún",
+   "status": "coming_soon",
+   "continent": "Americas",
+   "summary": "A resort city on the Caribbean coast of the Yucatán Peninsula and the gateway to the Riviera Maya.",
+   "anticipated": [
+    "accommodation",
+    "marine",
+    "entertainment",
+    "transport"
+   ]
+  },
+  {
+   "id": "do-punta-cana",
+   "type": "region",
+   "parent": "do",
+   "slug": "punta-cana",
+   "name": "Punta Cana",
+   "status": "coming_soon",
+   "continent": "Americas",
+   "summary": "A resort area on the eastern tip of the Dominican Republic, known for its beaches and golf.",
+   "anticipated": [
+    "accommodation",
+    "marine",
+    "sports",
+    "special"
+   ]
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-﻿"""Local media resolution for the catalogue and editorial pages.
+"""Local media resolution for the catalogue and editorial pages.
 
 `public/images/**` holds the local preview library that ships with the project, so the site
 renders completely offline. `TPO_ASSET_MODE=remote` forwards venue imagery to a source archive the

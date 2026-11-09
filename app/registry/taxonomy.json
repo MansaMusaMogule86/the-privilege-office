@@ -1,0 +1,1375 @@
+{
+ "version": "2026.11.0",
+ "schema": 1,
+ "notes": "IDs are stable and never reused. Add categories by appending entries; routes and templates read this file, so no code change is needed. 'availability: conditional' means offered only where a licensed operator exists and local law permits. 'audience' entries are facets applied to listings, not categories. Translations are drafts until reviewed and are not published. The 'business' group preserves the existing Business & Relocation collection.",
+ "groups": [
+  {
+   "id": "desert",
+   "name": "Desert",
+   "names": {
+    "ar": "الصحراء",
+    "fr": "Désert"
+   },
+   "countries": [
+    "ae",
+    "ma"
+   ],
+   "children": [
+    {
+     "id": "desert.safari",
+     "name": "Desert safaris",
+     "aliases": [
+      "desert tour",
+      "safari"
+     ],
+     "countries": [
+      "ae",
+      "ma"
+     ]
+    },
+    {
+     "id": "desert.dune-bashing",
+     "name": "Dune bashing",
+     "aliases": [
+      "dune drive",
+      "4x4 dunes"
+     ],
+     "countries": [
+      "ae",
+      "ma"
+     ],
+     "safety_sensitive": true
+    },
+    {
+     "id": "desert.quad-bikes",
+     "name": "Quad bikes",
+     "aliases": [
+      "atv",
+      "quad"
+     ],
+     "countries": [
+      "ae",
+      "ma"
+     ],
+     "safety_sensitive": true,
+     "min_age_check": true
+    },
+    {
+     "id": "desert.dune-buggies",
+     "name": "Dune buggies",
+     "aliases": [
+      "buggy"
+     ],
+     "countries": [
+      "ae",
+      "ma"
+     ],
+     "safety_sensitive": true,
+     "min_age_check": true
+    },
+    {
+     "id": "desert.camel-rides",
+     "name": "Camel rides",
+     "aliases": [
+      "camel trek"
+     ],
+     "countries": [
+      "ae",
+      "ma"
+     ],
+     "animal_welfare_check": true
+    },
+    {
+     "id": "desert.sandboarding",
+     "name": "Sandboarding",
+     "countries": [
+      "ae",
+      "ma"
+     ]
+    },
+    {
+     "id": "desert.camping",
+     "name": "Desert camping",
+     "aliases": [
+      "desert camp",
+      "glamping"
+     ],
+     "countries": [
+      "ae",
+      "ma"
+     ]
+    },
+    {
+     "id": "desert.stargazing",
+     "name": "Stargazing",
+     "aliases": [
+      "astronomy"
+     ]
+    },
+    {
+     "id": "desert.balloon",
+     "name": "Desert balloon flights",
+     "aliases": [
+      "hot air balloon desert"
+     ],
+     "countries": [
+      "ae",
+      "ma"
+     ],
+     "availability": "conditional",
+     "licensed_operator": true
+    }
+   ]
+  },
+  {
+   "id": "marine",
+   "name": "Marine",
+   "names": {
+    "ar": "البحر",
+    "fr": "Mer et nautisme"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "marine.yachts",
+     "name": "Yacht charters",
+     "aliases": [
+      "yacht rental",
+      "superyacht"
+     ],
+     "licensed_operator": true
+    },
+    {
+     "id": "marine.boat-charters",
+     "name": "Boat charters",
+     "aliases": [
+      "speedboat",
+      "boat rental"
+     ],
+     "licensed_operator": true
+    },
+    {
+     "id": "marine.sailing",
+     "name": "Sailing",
+     "aliases": [
+      "catamaran"
+     ]
+    },
+    {
+     "id": "marine.cruises",
+     "name": "Cruises",
+     "aliases": [
+      "dhow cruise",
+      "dinner cruise"
+     ]
+    },
+    {
+     "id": "marine.jet-skis",
+     "name": "Jet skis",
+     "aliases": [
+      "jetski",
+      "personal watercraft"
+     ],
+     "safety_sensitive": true,
+     "licensed_operator": true
+    },
+    {
+     "id": "marine.parasailing",
+     "name": "Parasailing",
+     "safety_sensitive": true
+    },
+    {
+     "id": "marine.kayaking",
+     "name": "Kayaking",
+     "aliases": [
+      "canoe"
+     ]
+    },
+    {
+     "id": "marine.paddleboarding",
+     "name": "Paddleboarding",
+     "aliases": [
+      "sup",
+      "stand up paddle"
+     ]
+    },
+    {
+     "id": "marine.snorkeling",
+     "name": "Snorkelling",
+     "aliases": [
+      "snorkel"
+     ]
+    },
+    {
+     "id": "marine.scuba",
+     "name": "Scuba diving",
+     "aliases": [
+      "diving",
+      "padi"
+     ],
+     "safety_sensitive": true,
+     "certification_check": true
+    },
+    {
+     "id": "marine.freediving",
+     "name": "Freediving",
+     "safety_sensitive": true,
+     "certification_check": true
+    },
+    {
+     "id": "marine.surfing",
+     "name": "Surfing",
+     "aliases": [
+      "surf lessons",
+      "surf camp"
+     ]
+    },
+    {
+     "id": "marine.kitesurfing",
+     "name": "Kitesurfing",
+     "aliases": [
+      "kiteboarding"
+     ]
+    },
+    {
+     "id": "marine.wakeboarding",
+     "name": "Wakeboarding"
+    },
+    {
+     "id": "marine.fishing",
+     "name": "Fishing trips",
+     "aliases": [
+      "deep sea fishing"
+     ],
+     "licensed_operator": true
+    },
+    {
+     "id": "marine.dolphin-watching",
+     "name": "Dolphin and whale watching",
+     "aliases": [
+      "whale watching"
+     ],
+     "availability": "conditional",
+     "animal_welfare_check": true
+    }
+   ]
+  },
+  {
+   "id": "air",
+   "name": "Air",
+   "names": {
+    "ar": "الجو",
+    "fr": "Air"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "air.helicopter",
+     "name": "Helicopter tours",
+     "aliases": [
+      "heli tour"
+     ],
+     "licensed_operator": true
+    },
+    {
+     "id": "air.scenic-flights",
+     "name": "Scenic flights",
+     "aliases": [
+      "seaplane"
+     ],
+     "licensed_operator": true
+    },
+    {
+     "id": "air.skydiving",
+     "name": "Skydiving",
+     "aliases": [
+      "tandem skydive"
+     ],
+     "availability": "conditional",
+     "safety_sensitive": true
+    },
+    {
+     "id": "air.paragliding",
+     "name": "Paragliding",
+     "availability": "conditional",
+     "safety_sensitive": true
+    },
+    {
+     "id": "air.hot-air-balloon",
+     "name": "Hot air balloons",
+     "aliases": [
+      "balloon ride"
+     ],
+     "availability": "conditional",
+     "licensed_operator": true
+    },
+    {
+     "id": "air.private-aviation",
+     "name": "Private aviation",
+     "aliases": [
+      "private jet",
+      "jet charter"
+     ],
+     "licensed_operator": true
+    }
+   ]
+  },
+  {
+   "id": "adventure",
+   "name": "Adventure",
+   "names": {
+    "ar": "المغامرة",
+    "fr": "Aventure"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "adventure.hiking",
+     "name": "Hiking",
+     "aliases": [
+      "walk"
+     ]
+    },
+    {
+     "id": "adventure.trekking",
+     "name": "Trekking",
+     "aliases": [
+      "multi-day trek"
+     ]
+    },
+    {
+     "id": "adventure.climbing",
+     "name": "Climbing",
+     "aliases": [
+      "via ferrata",
+      "rock climbing"
+     ],
+     "safety_sensitive": true
+    },
+    {
+     "id": "adventure.ziplining",
+     "name": "Ziplining",
+     "aliases": [
+      "zipline",
+      "zip line"
+     ],
+     "safety_sensitive": true
+    },
+    {
+     "id": "adventure.canyoning",
+     "name": "Canyoning",
+     "availability": "conditional",
+     "safety_sensitive": true
+    },
+    {
+     "id": "adventure.rafting",
+     "name": "White-water rafting",
+     "aliases": [
+      "rafting"
+     ],
+     "availability": "conditional",
+     "safety_sensitive": true
+    },
+    {
+     "id": "adventure.waterfalls",
+     "name": "Waterfall excursions"
+    },
+    {
+     "id": "adventure.cycling",
+     "name": "Cycling",
+     "aliases": [
+      "bike tour"
+     ]
+    },
+    {
+     "id": "adventure.mountain-biking",
+     "name": "Mountain biking",
+     "aliases": [
+      "mtb"
+     ]
+    },
+    {
+     "id": "adventure.camping",
+     "name": "Camping"
+    },
+    {
+     "id": "adventure.wildlife-safari",
+     "name": "Wildlife safaris",
+     "aliases": [
+      "jeep safari",
+      "game drive"
+     ],
+     "availability": "conditional",
+     "animal_welfare_check": true
+    }
+   ]
+  },
+  {
+   "id": "culture",
+   "name": "Culture",
+   "names": {
+    "ar": "الثقافة",
+    "fr": "Culture"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "culture.museums",
+     "name": "Museums"
+    },
+    {
+     "id": "culture.galleries",
+     "name": "Galleries",
+     "aliases": [
+      "art"
+     ]
+    },
+    {
+     "id": "culture.heritage-sites",
+     "name": "Heritage sites",
+     "aliases": [
+      "unesco",
+      "historic site"
+     ]
+    },
+    {
+     "id": "culture.historical-tours",
+     "name": "Historical tours",
+     "aliases": [
+      "history tour"
+     ]
+    },
+    {
+     "id": "culture.architecture",
+     "name": "Architecture"
+    },
+    {
+     "id": "culture.markets",
+     "name": "Markets and souks",
+     "aliases": [
+      "souk",
+      "bazaar"
+     ]
+    },
+    {
+     "id": "culture.religious-heritage",
+     "name": "Religious heritage",
+     "aliases": [
+      "mosque visit",
+      "temple visit"
+     ],
+     "visitor_guidance_required": true
+    },
+    {
+     "id": "culture.crafts",
+     "name": "Local crafts and workshops",
+     "aliases": [
+      "workshop",
+      "artisan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "entertainment",
+   "name": "Entertainment",
+   "names": {
+    "ar": "الترفيه",
+    "fr": "Divertissement"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "entertainment.theme-parks",
+     "name": "Theme parks"
+    },
+    {
+     "id": "entertainment.waterparks",
+     "name": "Waterparks"
+    },
+    {
+     "id": "entertainment.cinemas",
+     "name": "Cinemas"
+    },
+    {
+     "id": "entertainment.concerts",
+     "name": "Concerts"
+    },
+    {
+     "id": "entertainment.festivals",
+     "name": "Festivals"
+    },
+    {
+     "id": "entertainment.shows",
+     "name": "Shows",
+     "aliases": [
+      "dinner show"
+     ],
+     "legacy": [
+      "dining_entertainment"
+     ]
+    },
+    {
+     "id": "entertainment.nightlife",
+     "name": "Nightlife",
+     "age_restricted": true,
+     "legacy": [
+      "nightclubs"
+     ]
+    },
+    {
+     "id": "entertainment.lounges",
+     "name": "Lounges",
+     "age_restricted": true
+    },
+    {
+     "id": "entertainment.clubs",
+     "name": "Clubs",
+     "aliases": [
+      "nightclub"
+     ],
+     "age_restricted": true
+    },
+    {
+     "id": "entertainment.beach-clubs",
+     "name": "Beach clubs",
+     "legacy": [
+      "beach_clubs"
+     ]
+    },
+    {
+     "id": "entertainment.family-attractions",
+     "name": "Family attractions",
+     "aliases": [
+      "kids"
+     ],
+     "family_friendly": true
+    }
+   ]
+  },
+  {
+   "id": "wellness",
+   "name": "Wellness",
+   "names": {
+    "ar": "العافية",
+    "fr": "Bien-être"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "wellness.spas",
+     "name": "Spas",
+     "aliases": [
+      "spa"
+     ]
+    },
+    {
+     "id": "wellness.hammams",
+     "name": "Hammams",
+     "aliases": [
+      "hammam",
+      "turkish bath"
+     ]
+    },
+    {
+     "id": "wellness.yoga",
+     "name": "Yoga"
+    },
+    {
+     "id": "wellness.retreats",
+     "name": "Retreats",
+     "aliases": [
+      "wellness retreat"
+     ]
+    },
+    {
+     "id": "wellness.fitness",
+     "name": "Fitness",
+     "aliases": [
+      "personal trainer"
+     ]
+    },
+    {
+     "id": "wellness.beauty",
+     "name": "Beauty",
+     "aliases": [
+      "salon"
+     ]
+    },
+    {
+     "id": "wellness.thermal",
+     "name": "Thermal experiences",
+     "aliases": [
+      "hot springs"
+     ],
+     "availability": "conditional"
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "name": "Food",
+   "names": {
+    "ar": "الطعام",
+    "fr": "Gastronomie"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "food.restaurants",
+     "name": "Restaurants",
+     "legacy": [
+      "restaurants"
+     ]
+    },
+    {
+     "id": "food.fine-dining",
+     "name": "Fine dining",
+     "aliases": [
+      "michelin"
+     ]
+    },
+    {
+     "id": "food.private-chefs",
+     "name": "Private chefs",
+     "aliases": [
+      "chef at home"
+     ]
+    },
+    {
+     "id": "food.food-tours",
+     "name": "Food tours",
+     "aliases": [
+      "street food"
+     ]
+    },
+    {
+     "id": "food.cooking-classes",
+     "name": "Cooking classes"
+    },
+    {
+     "id": "food.tastings",
+     "name": "Tastings",
+     "aliases": [
+      "tea tasting",
+      "coffee tasting"
+     ]
+    },
+    {
+     "id": "food.culinary-experiences",
+     "name": "Culinary experiences"
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "name": "Sports",
+   "names": {
+    "ar": "الرياضة",
+    "fr": "Sport"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "sports.golf",
+     "name": "Golf"
+    },
+    {
+     "id": "sports.tennis",
+     "name": "Tennis"
+    },
+    {
+     "id": "sports.padel",
+     "name": "Padel"
+    },
+    {
+     "id": "sports.football",
+     "name": "Football",
+     "aliases": [
+      "soccer"
+     ]
+    },
+    {
+     "id": "sports.motorsports",
+     "name": "Motorsports",
+     "aliases": [
+      "track day"
+     ],
+     "safety_sensitive": true
+    },
+    {
+     "id": "sports.karting",
+     "name": "Karting",
+     "aliases": [
+      "go kart"
+     ],
+     "safety_sensitive": true
+    },
+    {
+     "id": "sports.equestrian",
+     "name": "Equestrian",
+     "animal_welfare_check": true
+    },
+    {
+     "id": "sports.horse-riding",
+     "name": "Horse riding",
+     "aliases": [
+      "horseback"
+     ],
+     "animal_welfare_check": true
+    },
+    {
+     "id": "sports.diving",
+     "name": "Sport diving",
+     "certification_check": true
+    },
+    {
+     "id": "sports.events",
+     "name": "Sporting events",
+     "aliases": [
+      "tickets"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "luxury",
+   "name": "Luxury",
+   "names": {
+    "ar": "الفخامة",
+    "fr": "Luxe"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "luxury.vip",
+     "name": "VIP experiences"
+    },
+    {
+     "id": "luxury.personal-shopping",
+     "name": "Personal shopping",
+     "aliases": [
+      "stylist"
+     ]
+    },
+    {
+     "id": "luxury.concierge",
+     "name": "Concierge",
+     "aliases": [
+      "lifestyle manager"
+     ]
+    },
+    {
+     "id": "luxury.transport",
+     "name": "Luxury transport"
+    },
+    {
+     "id": "luxury.private-guides",
+     "name": "Private guides",
+     "aliases": [
+      "guide"
+     ],
+     "licensed_operator": true
+    },
+    {
+     "id": "luxury.venue-access",
+     "name": "Exclusive venue access",
+     "aliases": [
+      "private hire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "transport",
+   "name": "Transport",
+   "names": {
+    "ar": "النقل",
+    "fr": "Transport"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "transport.economy-cars",
+     "name": "Economy car rental",
+     "aliases": [
+      "car hire"
+     ],
+     "legacy": [
+      "cars"
+     ]
+    },
+    {
+     "id": "transport.luxury-cars",
+     "name": "Luxury car rental",
+     "legacy": [
+      "cars"
+     ]
+    },
+    {
+     "id": "transport.supercars",
+     "name": "Supercars",
+     "aliases": [
+      "exotic car"
+     ],
+     "legacy": [
+      "cars"
+     ],
+     "min_age_check": true
+    },
+    {
+     "id": "transport.suvs",
+     "name": "SUVs",
+     "aliases": [
+      "4x4 rental"
+     ],
+     "legacy": [
+      "cars"
+     ]
+    },
+    {
+     "id": "transport.chauffeur",
+     "name": "Chauffeur services",
+     "aliases": [
+      "driver"
+     ],
+     "legacy": [
+      "chauffeurs"
+     ],
+     "licensed_operator": true
+    },
+    {
+     "id": "transport.airport-transfers",
+     "name": "Airport transfers",
+     "aliases": [
+      "meet and greet"
+     ],
+     "legacy": [
+      "chauffeurs"
+     ],
+     "licensed_operator": true
+    },
+    {
+     "id": "transport.minibuses",
+     "name": "Minibuses",
+     "aliases": [
+      "van"
+     ],
+     "licensed_operator": true
+    },
+    {
+     "id": "transport.buses",
+     "name": "Coaches and buses",
+     "aliases": [
+      "coach"
+     ],
+     "licensed_operator": true
+    },
+    {
+     "id": "transport.motorcycles",
+     "name": "Motorcycle rental",
+     "aliases": [
+      "scooter",
+      "tuk tuk"
+     ],
+     "min_age_check": true
+    },
+    {
+     "id": "transport.yacht-transfers",
+     "name": "Yacht transfers",
+     "aliases": [
+      "water taxi"
+     ],
+     "licensed_operator": true
+    },
+    {
+     "id": "transport.helicopter-transfers",
+     "name": "Helicopter transfers",
+     "licensed_operator": true
+    },
+    {
+     "id": "transport.private-jets",
+     "name": "Private jets",
+     "aliases": [
+      "charter"
+     ],
+     "legacy": [
+      "jets"
+     ],
+     "licensed_operator": true
+    },
+    {
+     "id": "transport.flights",
+     "name": "Commercial flights",
+     "aliases": [
+      "airfare",
+      "plane tickets"
+     ],
+     "legacy": [
+      "flights"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "accommodation",
+   "name": "Accommodation",
+   "names": {
+    "ar": "الإقامة",
+    "fr": "Hébergement"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "accommodation.apartments",
+     "name": "Apartments",
+     "aliases": [
+      "flat"
+     ],
+     "short_term_rental": true
+    },
+    {
+     "id": "accommodation.villas",
+     "name": "Villas",
+     "legacy": [
+      "villas"
+     ],
+     "short_term_rental": true
+    },
+    {
+     "id": "accommodation.riads",
+     "name": "Riads",
+     "aliases": [
+      "riad"
+     ],
+     "countries": [
+      "ma"
+     ],
+     "short_term_rental": true
+    },
+    {
+     "id": "accommodation.holiday-homes",
+     "name": "Holiday homes",
+     "aliases": [
+      "vacation rental"
+     ],
+     "short_term_rental": true
+    },
+    {
+     "id": "accommodation.serviced-apartments",
+     "name": "Serviced apartments",
+     "short_term_rental": true
+    },
+    {
+     "id": "accommodation.chalets",
+     "name": "Chalets",
+     "short_term_rental": true
+    },
+    {
+     "id": "accommodation.guesthouses",
+     "name": "Guesthouses",
+     "aliases": [
+      "b&b"
+     ],
+     "short_term_rental": true
+    },
+    {
+     "id": "accommodation.resorts",
+     "name": "Resorts",
+     "legacy": [
+      "hotels"
+     ]
+    },
+    {
+     "id": "accommodation.hotels",
+     "name": "Hotels",
+     "legacy": [
+      "hotels"
+     ]
+    },
+    {
+     "id": "accommodation.boutique-hotels",
+     "name": "Boutique hotels"
+    },
+    {
+     "id": "accommodation.estates",
+     "name": "Luxury estates",
+     "aliases": [
+      "private estate"
+     ],
+     "short_term_rental": true
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "name": "Special experiences",
+   "names": {
+    "ar": "تجارب خاصة",
+    "fr": "Expériences sur mesure"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "special.weddings",
+     "name": "Weddings",
+     "legacy": [
+      "events"
+     ]
+    },
+    {
+     "id": "special.proposals",
+     "name": "Proposals"
+    },
+    {
+     "id": "special.birthdays",
+     "name": "Birthdays",
+     "legacy": [
+      "events"
+     ]
+    },
+    {
+     "id": "special.corporate-retreats",
+     "name": "Corporate retreats",
+     "aliases": [
+      "offsite"
+     ],
+     "legacy": [
+      "business"
+     ]
+    },
+    {
+     "id": "special.business-events",
+     "name": "Business events",
+     "aliases": [
+      "mice",
+      "conference"
+     ],
+     "legacy": [
+      "events",
+      "business"
+     ]
+    },
+    {
+     "id": "special.photography",
+     "name": "Photography",
+     "aliases": [
+      "photoshoot"
+     ]
+    },
+    {
+     "id": "special.film-production",
+     "name": "Film production",
+     "aliases": [
+      "location scouting"
+     ],
+     "permit_check": true
+    },
+    {
+     "id": "special.itineraries",
+     "name": "Customised itineraries",
+     "aliases": [
+      "tailor-made"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "local",
+   "name": "Local specialties",
+   "names": {
+    "ar": "تجارب محلية",
+    "fr": "Spécialités locales"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "local.ma-medina-tours",
+     "name": "Medina tours",
+     "aliases": [
+      "old city tour"
+     ],
+     "countries": [
+      "ma"
+     ]
+    },
+    {
+     "id": "local.ma-atlas",
+     "name": "Atlas Mountain experiences",
+     "aliases": [
+      "atlas trek"
+     ],
+     "countries": [
+      "ma"
+     ]
+    },
+    {
+     "id": "local.ma-sahara-camps",
+     "name": "Sahara camps",
+     "aliases": [
+      "merzouga camp"
+     ],
+     "countries": [
+      "ma"
+     ]
+    },
+    {
+     "id": "local.ma-surf",
+     "name": "Moroccan surf coast",
+     "aliases": [
+      "taghazout surf"
+     ],
+     "countries": [
+      "ma"
+     ]
+    },
+    {
+     "id": "local.ma-hammam",
+     "name": "Traditional hammam",
+     "countries": [
+      "ma"
+     ]
+    },
+    {
+     "id": "local.lk-tea-estates",
+     "name": "Tea estates",
+     "aliases": [
+      "tea plantation"
+     ],
+     "countries": [
+      "lk"
+     ]
+    },
+    {
+     "id": "local.lk-train-journeys",
+     "name": "Scenic train journeys",
+     "aliases": [
+      "kandy to ella train"
+     ],
+     "countries": [
+      "lk"
+     ]
+    },
+    {
+     "id": "local.lk-wildlife",
+     "name": "Wildlife safaris",
+     "aliases": [
+      "yala safari",
+      "leopard"
+     ],
+     "countries": [
+      "lk"
+     ],
+     "animal_welfare_check": true
+    },
+    {
+     "id": "local.lk-ayurveda",
+     "name": "Ayurveda",
+     "aliases": [
+      "ayurvedic"
+     ],
+     "countries": [
+      "lk"
+     ],
+     "health_claims_review": true
+    },
+    {
+     "id": "local.lk-surf",
+     "name": "Sri Lankan surf coast",
+     "aliases": [
+      "arugam bay surf"
+     ],
+     "countries": [
+      "lk"
+     ]
+    },
+    {
+     "id": "local.lk-heritage",
+     "name": "Cultural Triangle heritage",
+     "aliases": [
+      "sigiriya",
+      "dambulla"
+     ],
+     "countries": [
+      "lk"
+     ]
+    },
+    {
+     "id": "local.ae-emirate-attractions",
+     "name": "Emirate attractions",
+     "aliases": [
+      "landmarks"
+     ],
+     "countries": [
+      "ae"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "business",
+   "name": "Business services",
+   "names": {
+    "ar": "خدمات الأعمال",
+    "fr": "Services aux entreprises"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "business.company-formation",
+     "name": "Company formation",
+     "aliases": [
+      "business setup",
+      "free zone licence"
+     ],
+     "licensed_operator": true,
+     "legacy": [
+      "business"
+     ]
+    },
+    {
+     "id": "business.residency",
+     "name": "Residency administration",
+     "aliases": [
+      "golden visa",
+      "residence visa"
+     ],
+     "licensed_operator": true,
+     "legacy": [
+      "business"
+     ]
+    },
+    {
+     "id": "business.corporate-concierge",
+     "name": "Corporate concierge",
+     "legacy": [
+      "business"
+     ]
+    },
+    {
+     "id": "business.relocation",
+     "name": "Relocation support",
+     "aliases": [
+      "moving"
+     ],
+     "legacy": [
+      "business"
+     ]
+    },
+    {
+     "id": "business.mobility",
+     "name": "Visa and document preparation",
+     "aliases": [
+      "visa services"
+     ],
+     "licensed_operator": true
+    }
+   ]
+  },
+  {
+   "id": "audience",
+   "name": "Audience suitability",
+   "names": {
+    "ar": "ملاءمة الجمهور",
+    "fr": "Publics"
+   },
+   "countries": [
+    "ae",
+    "ma",
+    "lk"
+   ],
+   "children": [
+    {
+     "id": "audience.family",
+     "name": "Family-friendly",
+     "aliases": [
+      "kids"
+     ],
+     "facet": true
+    },
+    {
+     "id": "audience.accessible",
+     "name": "Accessible",
+     "aliases": [
+      "wheelchair"
+     ],
+     "facet": true
+    },
+    {
+     "id": "audience.senior",
+     "name": "Senior-friendly",
+     "facet": true
+    },
+    {
+     "id": "audience.pet",
+     "name": "Pet-friendly",
+     "aliases": [
+      "dogs allowed"
+     ],
+     "facet": true
+    },
+    {
+     "id": "audience.child",
+     "name": "Child-appropriate",
+     "facet": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import category_card, breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">All services</p>
+ <h1>Everything we<br><em>arrange.</em></h1>
+ <p>{{ counts.total }} reference entries across {{ counts.categories }} collections, grouped by world. Each one is
+  arranged by request and confirmed by the supplier in writing.</p>
+ <nav class="chip-row" aria-label="Service worlds">
+  {% for section in sections %}<a class="chip" href="#{{ section.key }}">{{ section.name }}</a>{% endfor %}
+  <a class="chip" href="/visas">Visas & passports</a>
+ </nav>
+</section>
+
+{% for section in sections %}
+<section class="section page-wrap" id="{{ section.key }}">
+ <div class="section-head">
+  <div><span class="eyebrow">{{ section.tagline }}</span><h2>{{ section.name }}</h2></div>
+  <a class="underlined-link" href="{{ section.route }}">Open {{ section.name }} <span aria-hidden="true">↗</span></a>
+ </div>
+ <div class="category-grid">
+  {% for group in section.groups %}{{ category_card(group, loop.index0) }}{% endfor %}
+ </div>
+</section>
+{% endfor %}
+
+<section class="section section--panel">
+ <div class="page-wrap">
+  <div class="section-head"><div><span class="eyebrow">Beyond the directory</span><h2>Mobility and <em>the unlisted.</em></h2></div></div>
+  <div class="mini-feature-grid mini-feature-grid--four">
+   <a class="mini-feature" href="/visas"><strong>Global mobility desk</strong><span>Visa and document preparation</span></a>
+   <a class="mini-feature" href="/passport-atlas"><strong>Passport atlas</strong><span>Context, not rankings</span></a>
+   <a class="mini-feature" href="/concierge"><strong>Private concierge</strong><span>Describe it in your own words</span></a>
+   <a class="mini-feature" href="/membership"><strong>Membership</strong><span>Registration of interest</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="listing-cta">
+ <p class="eyebrow">Not listed?</p>
+ <h2>If it can be arranged,<br><em>ask us.</em></h2>
+ <button type="button" class="btn btn-gold" data-open-request>Make a private request <span aria-hidden="true">↗</span></button>
+</section>
+{% endblock %}

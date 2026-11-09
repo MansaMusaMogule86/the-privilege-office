@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">Supplier partnerships</p>
+ <h1>Partners we can<br><em>stand behind.</em></h1>
+ <p>{{ partners.intro }}</p>
+ <div class="hero__actions">
+  <a class="btn btn-gold" href="/request?category=partnership">Introduce your business <span aria-hidden="true">↗</span></a>
+  <a class="btn btn-outline" href="/how-it-works">How we work with clients</a>
+ </div>
+</section>
+
+<section class="page-wrap section">
+ <div class="section-head">
+  <div><span class="eyebrow">Who we work with</span><h2>The services <em>we coordinate.</em></h2></div>
+ </div>
+ <div class="channel-grid channel-grid--three">
+  {% for title, copy in partners.categories %}
+  <article class="channel" style="--delay:{{ loop.index0 * 50 }}ms">
+   <span class="channel__index">0{{ loop.index }}</span>
+   <h3>{{ title }}</h3>
+   <p>{{ copy }}</p>
+  </article>
+  {% endfor %}
+ </div>
+</section>
+
+<section class="section section--panel">
+ <div class="page-wrap contact-split">
+  <div>
+   <span class="eyebrow">What we ask for</span>
+   <h2>Verification <em>comes first.</em></h2>
+   <ul class="tick-list">
+    {% for requirement in partners.requirements %}<li>{{ requirement }}</li>{% endfor %}
+   </ul>
+  </div>
+  <div>
+   <span class="eyebrow">How it proceeds</span>
+   <h2>From introduction <em>to listing.</em></h2>
+   <ol class="step-list">
+    {% for title, copy in partners.process %}
+    <li><span>0{{ loop.index }}</span><div><strong>{{ title }}</strong><p>{{ copy }}</p></div></li>
+    {% endfor %}
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="listing-cta">
+ <p class="eyebrow">Partnership enquiries</p>
+ <h2>Introduce your<br><em>business to us.</em></h2>
+ <a class="btn btn-gold" href="/request?category=partnership">Send a partnership enquiry <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}

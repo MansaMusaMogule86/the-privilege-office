@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import item_card, breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">{{ node.name }} · {{ country.name }}</p>
+ <h1>{{ title_text }} <em>in {{ node.name }}.</em></h1>
+ <p>{% if items %}{{ items|length }} reference {{ 'entry' if items|length == 1 else 'entries' }} recorded here. Each is
+  arranged by request: our office confirms availability, inclusions and terms with the supplier in writing before
+  anything is committed.{% else %}We do not yet hold supplier records for {{ title_text|lower }} in {{ node.name }}.
+  Tell us what you have in mind and we will say plainly what can be arranged.{% endif %}</p>
+ <div class="hero__actions">
+  <a class="btn btn-gold" href="/request?destination={{ request_destination|urlencode }}&message={{ (title_text ~ ' in ' ~ node.name ~ ': ')|urlencode }}">Request {{ title_text|lower }} <span aria-hidden="true">↗</span></a>
+  <a class="btn btn-outline" href="{{ registry.url(node) }}">All of {{ node.name }}</a>
+ </div>
+</section>
+
+{% if items %}
+<section class="section page-wrap">
+ <div class="section-head"><div><span class="eyebrow">Reference entries</span><h2>Recorded in <em>{{ node.name }}.</em></h2></div></div>
+ <div class="card-grid card-grid--3">
+  {% for item in items %}{{ item_card(item, loop.index0) }}{% endfor %}
+ </div>
+</section>
+{% endif %}
+
+<section class="section section--panel">
+ <div class="page-wrap">
+  <div class="section-head"><div><span class="eyebrow">Also arranged by request</span><h2>The wider <em>collection.</em></h2></div></div>
+  <div class="service-grid">
+   {% for group in group_entries %}
+   <article class="service">
+    <header><h3>{{ group.name }}</h3></header>
+    <p>{{ group.children[:6]|map(attribute='name')|join(', ') }}{% if group.children|length > 6 %} and more{% endif %}.</p>
+   </article>
+   {% endfor %}
+  </div>
+ </div>
+</section>
+
+<section class="listing-cta">
+ <p class="eyebrow">{{ node.name|upper }}</p>
+ <h2>Not listed?<br><em>Ask the office.</em></h2>
+ <button type="button" class="btn btn-gold" data-open-request>Make a private request <span aria-hidden="true">↗</span></button>
+</section>
+{% endblock %}

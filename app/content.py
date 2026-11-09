@@ -229,3 +229,192 @@ LEGAL = {
 }
 
 
+
+# ---------------------------------------------------------------------------
+# Contact, process, FAQ, partners and additional legal documents
+# ---------------------------------------------------------------------------
+CONTACT = {
+    "intro": "Every channel below reaches the same office. Whichever you choose, your request is logged, given a "
+             "reference and reviewed by a person.",
+    "channels": [
+        {"title": "Private request", "route": "/request",
+         "copy": "The most complete route: one form for any service, with a reference number issued the moment "
+                 "you submit.", "action": "Make a request"},
+        {"title": "Concierge desk", "route": "/concierge",
+         "copy": "Describe a trip or an evening in your own words. We structure it for you to review before "
+                 "anything is sent.", "action": "Open the desk"},
+        {"title": "Visa and mobility", "route": "/visas",
+         "copy": "Guided intake for visa, residency and document preparation, with checklists for each stage.",
+         "action": "Start with mobility"},
+        {"title": "Suppliers and partners", "route": "/partners",
+         "copy": "Hotels, operators, venues and advisers who would like to be considered for our client work.",
+         "action": "Partner with us"},
+    ],
+    "hours": [
+        ("Office hours", "Requests are reviewed during office hours, Gulf Standard Time (UTC+4)"),
+        ("Urgent travel", "Prioritised in the queue whenever the office is open"),
+        ("Acknowledgement", "A reference number is issued immediately on submission"),
+        ("Base", "Dubai, United Arab Emirates"),
+    ],
+    "note": "We never ask for card details, passwords or one-time codes by email, phone or message. If anyone "
+            "claiming to be our office does, do not respond and let us know.",
+}
+
+PROCESS = [
+    {"status": "new", "title": "Request",
+     "copy": "You describe what you need through the request form, the concierge desk or the mobility desk. A "
+             "reference number is issued immediately and your request enters our queue.",
+     "you": "Share dates, party size, preferences and any constraints that matter.",
+     "we": "Log the request, acknowledge it and check whether anything essential is missing."},
+    {"status": "in_review", "title": "Review",
+     "copy": "An advisor reads the request in full, clarifies anything ambiguous and identifies the suppliers "
+             "that could genuinely deliver it.",
+     "you": "Answer any clarifying questions so the brief is accurate.",
+     "we": "Verify supplier licences and insurance, and approach them for availability and terms."},
+    {"status": "quoted", "title": "Quotation",
+     "copy": "You receive a written quotation: what is included, what is not, the total cost, the payment "
+             "terms and the cancellation conditions set by the supplier.",
+     "you": "Compare options and ask for adjustments. Nothing is committed at this stage.",
+     "we": "Present like-for-like options and flag every exclusion and condition in plain language."},
+    {"status": "confirmed", "title": "Confirmation",
+     "copy": "Only when you accept the quotation in writing and the supplier confirms in writing does a booking "
+             "exist. You receive the confirmation details and the contacts for the day.",
+     "you": "Accept the quotation and settle payment directly as the written terms describe.",
+     "we": "Secure written confirmation from the supplier and hold the timings, transport and contacts."},
+    {"status": "closed", "title": "Delivery and close",
+     "copy": "We stay reachable while the service is delivered, handle changes with the supplier and close the "
+             "file once everything is complete.",
+     "you": "Tell us how it went, including anything that fell short.",
+     "we": "Record the outcome and feed it back into how we choose suppliers next time."},
+]
+
+FAQ_GROUPS = [
+    {"title": "Requests and bookings", "slug": "requests", "items": FAQ[:3] + [
+        ("What happens after I submit a request?",
+         "An advisor reviews it, clarifies anything missing and approaches the relevant suppliers. You then "
+         "receive a written quotation. See the How it works page for each stage."),
+        ("Can I change or cancel a request?",
+         "Yes. Before a booking is confirmed you can change or withdraw a request at any time at no cost. Once a "
+         "supplier has confirmed, that supplier's own cancellation terms apply, and they are stated in your "
+         "quotation before you accept it."),
+        ("How do I check on my request?",
+         "Use the request status page with your reference number and the email address you used. It shows the "
+         "stage your request has reached, without exposing its contents."),
+    ]},
+    {"title": "Prices and payment", "slug": "payment", "items": [
+        ("Are the prices on the site final?",
+         "No. Figures shown are indicative reference information. The only binding price is the one in a written "
+         "quotation, confirmed by the supplier."),
+        ("Do you take payment on this website?",
+         "No. No card details are collected anywhere on this site. Payment terms are set out in your written "
+         "quotation."),
+        ("Are there hidden fees?",
+         "Everything that will be charged is listed in the quotation, including items suppliers often quote "
+         "separately such as fuel, marina fees, service charges or minimum spends."),
+    ]},
+    {"title": "Visas and documents", "slug": "mobility", "items": [FAQ[3]] + [
+        ("Can you guarantee a visa?",
+         "No one can. Decisions are made only by the relevant authority. We prepare documents, coordinate "
+         "appointments and review applications with you for consistency."),
+        ("Which countries can you help with?",
+         "Tell us your nationality, residence and destination through the mobility desk and we will confirm "
+         "whether and how we can help before anything else."),
+    ]},
+    {"title": "Privacy and trust", "slug": "privacy", "items": [FAQ[4]] + [
+        ("Who sees my information?",
+         "Our office, and only the suppliers you ask us to approach, to the extent needed for your request. "
+         "We do not sell personal information."),
+        ("How do I ask for my data to be deleted?",
+         "Contact the office with your reference number. Requests are handled subject to legal and operational "
+         "retention obligations, which we will explain."),
+    ]},
+]
+
+PARTNERS = {
+    "intro": "We work with a small number of suppliers we can stand behind. If you operate a hotel, villa, venue, "
+             "charter, aviation, ground or advisory service and hold the licences to do so, we would like to "
+             "hear from you.",
+    "categories": [
+        ("Hotels, resorts and villas", "Properties with clear rate, cancellation and content terms."),
+        ("Restaurants, clubs and venues", "Rooms that can honour a confirmed table and a stated minimum spend."),
+        ("Yachts, cars and chauffeurs", "Licensed operators with insurance and transparent fee structures."),
+        ("Private aviation", "Certified operators and brokers able to quote with positioning and handling."),
+        ("Experiences and wellness", "Desert, water, sky, culture and wellbeing operators with safety records."),
+        ("Business and mobility advisers", "Licensed formation, PRO, legal and document specialists."),
+    ],
+    "requirements": [
+        "Valid trade licence and any activity-specific permits for the services you offer",
+        "Current insurance appropriate to the service, with certificates available on request",
+        "Written rates, inclusions, exclusions and cancellation terms we can show clients accurately",
+        "Photography and descriptions you own or are licensed to share",
+        "A named contact who can confirm availability in writing",
+    ],
+    "process": [
+        ("Introduce yourself", "Send your details through the partnership enquiry form."),
+        ("Verification", "We review licences, insurance, terms and references."),
+        ("Agreement", "Commercial terms and content rights are agreed in writing."),
+        ("Listing", "Only then do you appear in our directory and client quotations."),
+    ],
+}
+
+LEGAL.update({
+    "cookies": {
+        "title": "Cookie notice",
+        "status": "Working template pending legal review",
+        "body": [
+            "This notice explains the small number of cookies and similar technologies used by this website. It "
+            "is a working template and must be reviewed by qualified counsel before commercial launch.",
+            "Public pages: browsing the public website does not set advertising, analytics or tracking cookies. "
+            "No third-party analytics or advertising scripts are loaded.",
+            "Office access: two strictly necessary cookies are set only when an authorised member of our office "
+            "signs in to the restricted desk. 'tpo_session' keeps that signed-in session, and 'tpo_csrf' protects "
+            "it against forged requests. Both are HTTP-only where possible and expire with the session.",
+            "Fonts: typefaces are loaded from Google Fonts. Your browser requests them directly from Google, which "
+            "receives your IP address as part of that request. No cookie is set by this site for that purpose.",
+            "Your choices: you can block or delete cookies in your browser settings. Doing so does not affect the "
+            "public website; it only prevents office staff from staying signed in.",
+            "If analytics or any non-essential technology is introduced later, this notice will be updated and "
+            "your consent will be requested before it is used.",
+        ],
+    },
+    "accessibility": {
+        "title": "Accessibility statement",
+        "status": "Current statement",
+        "body": [
+            "We want this website to be usable by as many people as possible, including people who rely on a "
+            "keyboard, screen reader, magnification or reduced motion.",
+            "What we do: pages use semantic headings and landmarks, every form field has a visible label, images "
+            "carry descriptive alternative text, a skip link leads to the main content and animation respects the "
+            "reduced-motion preference set in your operating system.",
+            "How we check: each release runs an automated sweep of every public route for heading order, form "
+            "labels, alternative text and balanced markup, alongside browser journeys across the key flows.",
+            "Known limitations: some imported venue and supplier photography is decorative or illustrative, and a "
+            "small number of third-party images may not yet have ideal descriptions. Manual testing with Safari "
+            "and Firefox assistive technologies is still in progress.",
+            "Feedback: if anything on this site is difficult to use, tell us through the contact page with the "
+            "page address and what happened. We will respond and, where we can, arrange your request by another "
+            "route in the meantime.",
+        ],
+    },
+    "cancellation": {
+        "title": "Cancellation and refunds",
+        "status": "Working template pending legal review",
+        "body": [
+            "This page explains how changes and cancellations work. It is a working template and must be reviewed "
+            "by qualified counsel before commercial launch.",
+            "Before confirmation: a request or quotation can be changed or withdrawn at any time, at no cost. "
+            "Submitting a request or receiving a quotation creates no payment obligation.",
+            "After confirmation: once you accept a written quotation and the supplier confirms in writing, the "
+            "supplier's own cancellation, amendment and no-show terms apply. Those terms are stated in your "
+            "quotation before you accept it.",
+            "Refunds: where a refund is due under the supplier's terms, it is processed by whoever received the "
+            "payment, through the original payment method, according to the timelines stated in your quotation.",
+            "Government and third-party fees: visa, appointment, permit and similar fees are paid to the authority "
+            "or provider and are generally not refundable by this office.",
+            "Weather and safety: charters and outdoor activities may be cancelled or moved by the operator for "
+            "weather or safety reasons. The operator's policy determines whether a reschedule or refund applies.",
+            "To change or cancel: contact the office with your reference number. We will confirm in writing what "
+            "the applicable terms mean for your booking before acting on your instruction.",
+        ],
+    },
+})

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="preview-hero{{ ' preview-hero--image' if node.get('image') }}">
+ {% if node.get('image') %}<div class="preview-hero__media"><img src="{{ node.get('image') }}" alt="{{ node.name }}" fetchpriority="high" decoding="async"></div>{% endif %}
+ <div class="page-wrap preview-hero__inner">
+  {{ breadcrumb_trail(breadcrumbs) }}
+  <p class="preview-badge"><span aria-hidden="true"></span>Coming soon</p>
+  <h1>{{ node.name }}<em>.</em></h1>
+  <p class="preview-hero__place">{% if country is not sameas node %}{{ country.name }} · {% endif %}{{ node.get('continent', '') }}</p>
+  <p class="preview-hero__copy">{{ node.get('intro') or node.get('summary') }}</p>
+  <div class="hero__actions">
+   <a class="btn btn-gold" href="#waitlist">Join the waitlist <span aria-hidden="true">↗</span></a>
+   <a class="btn btn-outline" href="/request?destination=Coming-soon%20destination&message={{ ('Request for ' ~ node.name ~ ': ')|urlencode }}">Ask about {{ node.name }} today</a>
+  </div>
+ </div>
+</section>
+
+<section class="section page-wrap preview-split">
+ <div>
+  <span class="eyebrow">What this means</span>
+  <h2>Not yet <em>operational.</em></h2>
+  <p>We are preparing {{ node.name }} as a future destination. We have no confirmed suppliers, prices, availability or
+   launch date here yet, and we will not publish any until they are real. Our office can still research a specific
+   request for you today, with the same honesty about what can and cannot be arranged.</p>
+ </div>
+ {% if anticipated %}
+ <div>
+  <span class="eyebrow">Services we intend to offer</span>
+  <ul class="anticipated">
+   {% for group in anticipated %}<li><strong>{{ group.name }}</strong><span>{{ group.children[:3]|map(attribute='name')|join(' · ') }}</span></li>{% endfor %}
+  </ul>
+ </div>
+ {% endif %}
+</section>
+
+<section class="section section--panel" id="waitlist">
+ <div class="page-wrap preview-split">
+  <div>
+   <span class="eyebrow">The waitlist</span>
+   <h2>Hear first <em>when it opens.</em></h2>
+   <p>One message when {{ node.name }} opens, and nothing else. You can ask us to remove you at any time.</p>
+  </div>
+  <div>
+   {% if joined %}
+   <div class="status-card" role="status"><p class="eyebrow">You are on the list</p><h3>Thank you.</h3>
+    <p>We will write only when {{ node.name }} is ready.</p></div>
+   {% else %}
+   <form class="enquiry-form" method="post" action="{{ request.url.path }}/waitlist" data-waitlist-form data-destination="{{ node.slug }}">
+    {% if request.query_params.get('error') %}<p class="form-status form-status--error" role="alert">{{ 'Please confirm consent to be contacted.' if request.query_params.get('error') == 'consent' else 'Please enter a valid email address.' }}</p>{% endif %}
+    <div class="field-row">
+     <label class="field"><span>Email *</span><input type="email" name="email" required autocomplete="email"></label>
+     <label class="field"><span>Name</span><input name="name" maxlength="140" autocomplete="name"></label>
+    </div>
+    {% if anticipated %}
+    <fieldset class="interest-set"><legend>Most interested in (optional)</legend>
+     {% for group in anticipated %}<label class="interest"><input type="checkbox" name="interests" value="{{ group.id }}"><span>{{ group.name }}</span></label>{% endfor %}
+    </fieldset>
+    {% endif %}
+    <label class="consent"><input type="checkbox" name="consent" required>
+     <span>I agree to be emailed once when {{ node.name }} opens. See our <a class="underlined-link" href="/privacy">privacy notice</a>.</span></label>
+    <label class="hp-field" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="btn btn-gold btn-block" type="submit">Join the waitlist <span aria-hidden="true">↗</span></button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+   </form>
+   {% endif %}
+  </div>
+ </div>
+</section>
+
+{% if others %}
+<section class="section page-wrap">
+ <div class="section-head"><div><span class="eyebrow">Also coming soon</span><h2>The next <em>horizons.</em></h2></div>
+  <a class="underlined-link" href="/destinations#coming-soon">All destinations <span aria-hidden="true">↗</span></a></div>
+ <ul class="place-grid">
+  {% for card in others %}<li><a class="place" href="{{ card.url }}"><span class="place__name">{{ card.name }}</span><span class="place__meta">{{ card.country or card.continent }}</span></a></li>{% endfor %}
+ </ul>
+</section>
+{% endif %}
+{% endblock %}

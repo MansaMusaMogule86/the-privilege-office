@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import item_card, breadcrumb_trail with context %}
+{% block content %}
+{% if hero %}
+<section class="hub-hero hub-hero--destination">
+ <div class="hub-hero__media"><img src="{{ hero }}" alt="{{ node.name }}, {{ country.name if node.type != 'country' else type_label }}" fetchpriority="high" decoding="async"></div>
+ <div class="hub-hero__scrim"></div>
+ <div class="page-wrap hub-hero__inner">
+  {{ breadcrumb_trail(breadcrumbs) }}
+  <p class="eyebrow">{{ type_label|upper }}{% if node.type != 'country' %} · {{ country.name|upper }}{% endif %}</p>
+  <h1>{{ node.name }}<em>.</em></h1>
+  <p class="hub-hero__copy">{{ intro }}</p>
+  <div class="hub-hero__actions">
+   <a class="btn btn-gold" href="/request?destination={{ request_destination|urlencode }}">Enquire about {{ node.name }} <span aria-hidden="true">↗</span></a>
+   <a class="btn btn-outline" href="#services">Services in {{ node.name }}</a>
+  </div>
+ </div>
+</section>
+{% else %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">{{ type_label }}{% if node.type != 'country' %} · {{ country.name }}{% endif %}</p>
+ <h1>{{ node.name }}<em>.</em></h1>
+ {% if node.get('kind') %}<p class="muted-copy">{{ node.get('kind')|capitalize }}{% if node.get('note') %} · {{ node.get('note') }}{% endif %}</p>{% endif %}
+ {% if intro %}<p class="lede">{{ intro }}</p>{% endif %}
+ <p>{% if restricted %}This destination is listed for completeness of the administrative map. We do not publish or
+  arrange services here until a legal and policy review is complete.{% elif item_total %}Our office holds
+  {{ item_total }} reference {{ 'entry' if item_total == 1 else 'entries' }} here. None is yet a verified, bookable
+  supplier: every arrangement is requested, quoted and confirmed in writing first.{% else %}We do not yet hold
+  supplier records for {{ node.name }}. You can still ask: our office researches every request individually and tells
+  you plainly what can and cannot be arranged.{% endif %}</p>
+ {% if not restricted %}
+ <div class="hero__actions">
+  <a class="btn btn-gold" href="/request?destination={{ request_destination|urlencode }}&message={{ ('Request for ' ~ node.name ~ ', ' ~ country.name ~ ': ')|urlencode }}">Request an experience <span aria-hidden="true">↗</span></a>
+  <a class="btn btn-outline" href="#services">Services</a>
+ </div>
+ {% endif %}
+</section>
+{% endif %}
+
+{% if restricted %}
+<section class="page-wrap section">
+ <div class="scope-note"><strong>Restricted</strong><p>{{ node.get('restriction_note') or registry.nodes[node.parent].get('restriction_note') or 'Publication pending legal and policy review.' }}</p></div>
+</section>
+{% endif %}
+
+{% if editorial %}
+<section class="section page-wrap">
+ <div class="story-columns">
+  {% for block in editorial.sections %}
+  <article class="story-column" style="--delay:{{ loop.index0 * 70 }}ms">
+   <span class="story-column__index">0{{ loop.index }}</span>
+   <h2 class="fact__title">{{ block.title }}</h2>
+   <p>{{ block["copy"] }}</p>
+   <a class="underlined-link" href="{{ block.route }}">View options <span aria-hidden="true">↗</span></a>
+  </article>
+  {% endfor %}
+ </div>
+ <p class="fine-print">{{ editorial.notes }}</p>
+</section>
+{% endif %}
+
+{# ---- Places within this destination ---- #}
+{% set regions = children.get('regions', []) %}
+{% set cities = children.get('cities', []) %}
+{% set districts = children.get('districts', []) %}
+{% set zones = children.get('zones', []) %}
+{% set areas = children.get('areas', []) %}
+{% if regions or cities or zones or areas %}
+<section class="section {{ 'section--panel' if editorial else '' }}">
+ <div class="page-wrap">
+  <div class="section-head">
+   <div>
+    <span class="eyebrow">Within {{ node.name }}</span>
+    <h2>{% if regions %}{{ regions|length }} {{ country.get('region_label', 'Region')|lower }}{{ 's' if regions|length != 1 }}{% elif cities %}Cities and <em>places.</em>{% else %}Areas{% endif %}</h2>
+   </div>
+  </div>
+  {% if regions %}
+  <ul class="place-grid">
+   {% for child in regions %}
+   {% set n = registry.items_for(child)|length %}
+   <li><a class="place" href="{{ registry.url(child) }}">
+    <span class="place__name">{{ child.name }}</span>
+    <span class="place__meta">{{ registry.children_of(child, 'city')|length }} places{% if n %} · {{ n }} reference entries{% endif %}{% if registry.is_restricted(child) %} · restricted{% endif %}</span>
+   </a></li>
+   {% endfor %}
+  </ul>
+  {% endif %}
+  {% if cities %}
+  {% if districts %}
+  <div class="district-list">
+   {% for district in districts %}
+   {% set dcities = registry.cities_in_district(district) %}
+   <div class="district">
+    <h3 id="district-{{ district.slug }}">{{ district.name }}</h3>
+    {% if dcities %}
+    <ul class="chip-row">{% for city in dcities %}<li><a class="chip" href="{{ registry.url(city) }}">{{ city.name }}</a></li>{% endfor %}</ul>
+    {% else %}<p class="fine-print">No destination pages yet — requests welcome.</p>{% endif %}
+   </div>
+   {% endfor %}
+  </div>
+  {% else %}
+  <ul class="place-grid">
+   {% for city in cities %}
+   {% set n = registry.items_for(city)|length %}
+   <li><a class="place" href="{{ registry.url(city) }}">
+    <span class="place__name">{{ city.name }}</span>
+    <span class="place__meta">{% if n %}{{ n }} reference entries{% else %}By request{% endif %}</span>
+   </a></li>
+   {% endfor %}
+  </ul>
+  {% endif %}
+  {% endif %}
+  {% if zones %}
+  <h3 class="place-subhead">Landscapes and tourism zones</h3>
+  <ul class="place-grid">
+   {% for zone in zones %}
+   <li class="place place--static" id="zone-{{ zone.slug }}">
+    <span class="place__name">{{ zone.name }}</span>
+    <span class="place__meta">{{ zone.get('tags', [])|join(' · ') }}{% if zone.get('note') %} · {{ zone.get('note') }}{% endif %}</span>
+   </li>
+   {% endfor %}
+  </ul>
+  {% endif %}
+  {% if areas %}
+  <ul class="chip-row">
+   {% for area in areas %}<li class="chip chip--static" id="area-{{ area.slug }}">{{ area.name }}{% if registry.items_for(area) %} · {{ registry.items_for(area)|length }}{% endif %}</li>{% endfor %}
+  </ul>
+  {% endif %}
+ </div>
+</section>
+{% endif %}
+
+{% if landings %}
+<section class="section page-wrap">
+ <div class="section-head"><div><span class="eyebrow">Browse {{ node.name }}</span><h2>Where to <em>begin.</em></h2></div></div>
+ <ul class="chip-row chip-row--large">
+  {% for landing in landings %}<li><a class="chip" href="{{ landing.url }}">{{ landing.title }} · {{ landing['items']|length }}</a></li>{% endfor %}
+ </ul>
+</section>
+{% endif %}
+
+{# ---- Service coverage ---- #}
+{% if not restricted %}
+<section class="section page-wrap" id="services">
+ <div class="section-head">
+  <div>
+   <span class="eyebrow">Services in {{ node.name }}</span>
+   <h2>What we can <em>arrange.</em></h2>
+   <p>Every service family is shown with its honest status. “Reference entries” are researched options awaiting
+    supplier verification; nothing on this page is instantly bookable.</p>
+  </div>
+ </div>
+ <div class="service-grid">
+  {% for row in service_groups %}
+  {% set cov = row.coverage %}
+  <article class="service service--{{ cov.state }}">
+   <header>
+    <h3>{{ row.group.name }}</h3>
+    <span class="status-chip status-chip--{{ cov.state }}">{% if cov.state == 'supplier_pending' %}{{ cov.count }} reference {{ 'entry' if cov.count == 1 else 'entries' }}{% elif cov.state == 'unresearched' %}By request{% else %}{{ cov.label.split(' — ')[0] }}{% endif %}</span>
+   </header>
+   <p>{{ row.group.children[:5]|map(attribute='name')|join(', ') }}{% if row.group.children|length > 5 %} and {{ row.group.children|length - 5 }} more{% endif %}.</p>
+   {% if row.landing %}
+   <a class="underlined-link" href="{{ row.landing }}">Browse references <span aria-hidden="true">↗</span></a>
+   {% else %}
+   <a class="underlined-link" href="/request?destination={{ request_destination|urlencode }}&message={{ (row.group.name ~ ' in ' ~ node.name ~ ', ' ~ country.name ~ ': ')|urlencode }}">Request an experience <span aria-hidden="true">↗</span></a>
+   {% endif %}
+  </article>
+  {% endfor %}
+ </div>
+</section>
+{% endif %}
+
+{% if items %}
+<section class="section section--panel">
+ <div class="page-wrap">
+  <div class="section-head">
+   <div>
+    <span class="eyebrow">Reference entries</span>
+    <h2>Recorded in <em>{{ node.name }}.</em></h2>
+    <p>{{ item_total }} {{ 'entry' if item_total == 1 else 'entries' }}, shown for planning. Availability and terms are confirmed by each supplier.</p>
+   </div>
+  </div>
+  <div class="card-grid card-grid--3">
+   {% for item in items %}{{ item_card(item, loop.index0) }}{% endfor %}
+  </div>
+ </div>
+</section>
+{% endif %}
+
+{% if siblings %}
+<section class="section page-wrap">
+ <div class="section-head"><div><span class="eyebrow">Related destinations</span><h2>Nearby <em>and alike.</em></h2></div></div>
+ <ul class="chip-row chip-row--large">
+  {% for sibling in siblings %}<li><a class="chip" href="{{ registry.url(sibling) }}">{{ sibling.name }}</a></li>{% endfor %}
+ </ul>
+</section>
+{% endif %}
+
+<section class="listing-cta">
+ <p class="eyebrow">{{ node.name|upper }}</p>
+ <h2>One office.<br><em>Every detail in {{ node.name }}.</em></h2>
+ {% if not restricted %}
+ <a class="btn btn-gold" href="/request?destination={{ request_destination|urlencode }}">Start a request <span aria-hidden="true">↗</span></a>
+ {% else %}
+ <a class="btn btn-outline" href="/destinations/{{ country.slug }}">Back to {{ country.name }}</a>
+ {% endif %}
+</section>
+{% endblock %}

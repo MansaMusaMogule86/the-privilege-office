@@ -29,7 +29,7 @@
   </div>
   <div class="trust-grid">
    {% for entry in trust %}
-   <article class="trust" style="--delay:{{ loop.index0 * 60 }}ms"><h3>{{ entry.title }}</h3><p>{{ entry.copy }}</p></article>
+   <article class="trust" style="--delay:{{ loop.index0 * 60 }}ms"><h3>{{ entry.title }}</h3><p>{{ entry["copy"] }}</p></article>
    {% endfor %}
   </div>
  </div>

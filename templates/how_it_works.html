@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import breadcrumb_trail with context %}
+{% block content %}
+<section class="simple-hero page-wrap">
+ {{ breadcrumb_trail(breadcrumbs) }}
+ <p class="eyebrow">How it works</p>
+ <h1>Enquiry first.<br><em>Confirmation later.</em></h1>
+ <p>Five stages, the same for a dinner table, a villa or a charter. At every point you know whether something is a
+  request, a price or a booking — and who is responsible for the next step.</p>
+ <div class="hero__actions">
+  <a class="btn btn-gold" href="/request">Start a request <span aria-hidden="true">↗</span></a>
+  <a class="btn btn-outline" href="/request-status">Check an existing request</a>
+ </div>
+</section>
+
+<section class="page-wrap section">
+ <ol class="process">
+  {% for step in process %}
+  <li class="process__step" style="--delay:{{ loop.index0 * 60 }}ms">
+   <span class="process__index">0{{ loop.index }}</span>
+   <div class="process__body">
+    <h2>{{ step.title }}</h2>
+    <p>{{ step["copy"] }}</p>
+    <dl class="process__roles">
+     <div><dt>You</dt><dd>{{ step.you }}</dd></div>
+     <div><dt>Our office</dt><dd>{{ step.we }}</dd></div>
+    </dl>
+   </div>
+  </li>
+  {% endfor %}
+ </ol>
+</section>
+
+<section class="section section--panel">
+ <div class="page-wrap">
+  <div class="section-head">
+   <div><span class="eyebrow">Standards we hold</span><h2>What you can <em>rely on.</em></h2></div>
+   <a class="underlined-link" href="/about">Our philosophy <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="trust-grid">
+   {% for entry in trust %}
+   <article class="trust" style="--delay:{{ loop.index0 * 60 }}ms"><h3>{{ entry.title }}</h3><p>{{ entry["copy"] }}</p></article>
+   {% endfor %}
+  </div>
+ </div>
+</section>
+
+<section class="section page-wrap">
+ <div class="mini-feature-grid mini-feature-grid--four">
+  <a class="mini-feature" href="/faq"><strong>Questions</strong><span>Requests, prices, visas, privacy</span></a>
+  <a class="mini-feature" href="/cancellation-policy"><strong>Cancellations</strong><span>Before and after confirmation</span></a>
+  <a class="mini-feature" href="/services"><strong>All services</strong><span>Every collection we arrange</span></a>
+  <a class="mini-feature" href="/contact"><strong>Contact</strong><span>Every route to the office</span></a>
+ </div>
+</section>
+
+<section class="listing-cta">
+ <p class="eyebrow">Your private office is here</p>
+ <h2>Tell us what<br><em>you have in mind.</em></h2>
+ <button type="button" class="btn btn-gold" data-open-request>Make a private request <span aria-hidden="true">↗</span></button>
+</section>
+{% endblock %}
