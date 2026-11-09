@@ -91,3 +91,29 @@ considered column rather than squeezing.
 * Headings descend strictly (`h1` → `h2` → `h3`) per page; decorative glyphs are `aria-hidden`.
 * Dialogs use `role="dialog"`, `aria-modal`, focus return and Escape handling; the mobile drawer traps Tab.
 * `[hidden] { display: none !important }` so author `display` rules can never expose a hidden panel.
+
+## Global navigation (2026-11-10)
+
+`Home · Destinations · Experiences · Stays · Transport · Concierge · About · Contact`. Destinations, Experiences,
+Stays, Transport and Concierge open mega panels (live markets + coming soon; collection cards + direct routes).
+Dining & nightlife, Visas & passports, Business services and Membership remain as pages and are reached from the
+Experiences and Concierge panels, the footer and the mobile menu. The header CTA is "Make a request". The mobile
+menu lists the same eight items, the live markets and "Coming soon".
+
+Preview pages use `.preview-hero` (typographic by default; `--image` variant only with a licensed image),
+`.preview-badge` (dot + "Coming soon" — never colour alone), `.anticipated` list and `.interest-set` checkboxes.
+Office sections share `.office-tabs`.
+
+## Destination and status components (added 2026-11-10)
+
+| Component | Class | Use |
+| --- | --- | --- |
+| Place tile | `.place`, `.place__name`, `.place__meta` | Child destinations in a grid (`.place-grid`); `--static` variant for zones without a page |
+| District group | `.district-list > .district` | Sri Lankan districts with their city chips |
+| Service card | `.service` + `.status-chip--{state}` | One per taxonomy group on every destination page; state comes from computed coverage |
+| Status track | `.status-track` with `.is-done` / `.is-current` | Five-stage request progress on `/request-status` |
+| Channel card | `.channel` | Contact routes, partner categories |
+| Process step | `.process__step`, `.process__roles` | `/how-it-works` |
+
+Status chips never use colour alone: each carries its label ("3 reference entries", "By request", "Restricted").
+Empty states are explicit and actionable ("Request an experience") rather than blank grids.

@@ -212,3 +212,44 @@ suite still passed after restoring them.
   area/cuisine detail comes from the curated map in `app/catalog.py` (22 venues) with an honest
   "Confirmed on request" default elsewhere.
 
+
+## 8. Marketplace phase 1 verification (2026-11-10)
+
+Run in a clean workspace against commit `HEAD` of this phase. Real images were replaced by empty placeholders in
+that workspace, so visual checks cover layout and contrast, not photography.
+
+| Check | Result |
+| --- | --- |
+| `pytest -q` | **149 passed** (102 at baseline; +registry, taxonomy, indexing, redirects, status lookup, proxy trust, Travelpayouts adapter) |
+| `ruff check .` | clean |
+| `scripts/verify_links.py` | 2,371 pages, 458 assets, **0 problems** |
+| `scripts/audit_accessibility.py` | 40 routes, **0 problems** |
+| `scripts/template_syntax_report.py` | 0 unbalanced templates |
+| `scripts/seo_audit.py` | 464 URLs, 216 indexable = 216 in sitemap, **0 errors, 0 warnings**, 45 length notices |
+| `scripts/stress_api.py` | 20/20 concurrent writes stored; throttling 5×200 then 5×429; **0 problems** |
+| `scripts/verify_journeys.py` | **37/38**. The one failure is `fonts.googleapis.com` unreachable from the sandbox (no internet); confirmed by logging failed requests — the only failing host. Expected to pass in CI. |
+| PostgreSQL 16 | `0001_core.sql` + `0002_seed_registry.sql` apply cleanly (30 tables, 177 destinations, 145 categories); overlapping hold rejected by exclusion constraint; supplier-less publish rejected by check constraint |
+| Responsive | Destination pages at 1280 px and 390 px: no horizontal overflow, no console errors |
+
+Defects found and fixed in this phase are listed in `AUDIT_REPORT.md §2`.
+
+### Not verified
+
+* Travelpayouts live mode — no credentials supplied.
+* Safari, Firefox, screen readers — manual pass outstanding.
+* Core Web Vitals field data — no deployment.
+
+
+## 9. Global destination expansion verification (2026-11-10)
+
+| Check | Result |
+| --- | --- |
+| `pytest -q` | **190 passed** (+ status system, 30 priority destination URLs, merged emirate pages, legacy redirects, category landings, 22 previews, honest preview content, waitlist JSON + form, office launch/rollback, invalid settings, add destination, waitlist export, slug collisions) |
+| `ruff check .` | clean |
+| `scripts/verify_links.py` | 2,588 pages, 458 assets, **0 problems** |
+| `scripts/audit_accessibility.py` | 46 routes, **0 problems** |
+| `scripts/seo_audit.py` | 595 URLs, 218 indexable = 218 in sitemap index, **0 errors, 0 warnings** |
+| `scripts/stress_api.py` | **0 problems** |
+| `scripts/verify_journeys.py` | 37/38 — the single failure is Google Fonts being unreachable from the sandbox (only failing host) |
+| PostgreSQL 16 | 31 tables; seed loads 211 destinations (3 live markets, 22 coming soon, 12 planned); double-booking and supplier-less publish both rejected |
+| Responsive | Home, directory, preview, city, landing, Stays at 1440/1280/390 px: no horizontal overflow, no console errors |

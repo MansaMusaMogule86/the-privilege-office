@@ -31,13 +31,16 @@ Windows one-liner: `start-windows.bat`. macOS/Linux: `./start-unix.sh`.
 ```bash
 pip install -r requirements-dev.txt
 python -m playwright install chromium     # browser verification
-pytest -q                                 # 94 tests
+pytest -q                                 # 190 tests
 python scripts/verify_journeys.py          # 38 browser journeys
 python scripts/verify_links.py             # crawl 661 pages, 458 assets, edge-case URLs
 python scripts/audit_accessibility.py      # heading order, labels, alt text, markup balance
 python scripts/template_syntax_report.py   # Jinja-in-HTML report; fails on unbalanced tags
 python scripts/stress_api.py               # 20 concurrent writes + malformed payloads
 python scripts/asset_audit.py              # media inventory -> docs/ASSET_AUDIT.md
+python scripts/seo_audit.py                # technical SEO gate (fails on errors)
+python scripts/registry_report.py          # regenerate coverage matrix + taxonomy docs
+python scripts/export_registry_sql.py      # regenerate the Postgres registry seed
 ```
 
 Optional data and media imports (the site runs without them):
@@ -163,4 +166,14 @@ with the Jinja language association and the validator settings that remove those
 | `docs/EDITOR_SETUP.md` | Why VS Code shows errors on Jinja templates and how it is configured |
 | `docs/INTEGRATIONS_PENDING.md` | Every integration that still needs credentials or approval |
 | `docs/BUILD_SCOPE.md`, `docs/CATALOG_PROVENANCE.md`, `docs/GO_LIVE_CHECKLIST.md` | Original scope, provenance and launch gates |
+| `docs/AUDIT_REPORT.md`, `docs/IMPLEMENTATION_ROADMAP.md` | Marketplace gap analysis, phases and owner decisions (start here) |
+| `docs/DESTINATION_COVERAGE_MATRIX.md`, `docs/ACTIVITY_TAXONOMY.md` | Generated from `app/registry/` by `scripts/registry_report.py` |
+| `docs/DATABASE_SCHEMA.md`, `migrations/postgres/` | Marketplace schema (verified on PostgreSQL 16, not yet applied) |
+| `docs/TRAVELPAYOUTS_INTEGRATION.md`, `docs/SUPPLIER_INTEGRATIONS.md` | What each provider really offers; adapter in `app/integrations/` |
+| `docs/BOOKING_AND_PAYMENT_ARCHITECTURE.md`, `docs/SECURITY_AND_COMPLIANCE.md` | Booking states, payments, ledger, threat model, legal questions |
+| `docs/SEO_TECHNICAL_AUDIT.md`, `docs/SEO_KEYWORD_MAP.md`, `docs/INTERNATIONAL_SEO_PLAN.md`, `docs/COMPETITOR_GAP_ANALYSIS.md` | Search |
+| `docs/PRODUCT_REQUIREMENTS.md`, `docs/DEPLOYMENT_READINESS.md` | Requirements and launch gates |
+| `docs/DESTINATION_ARCHITECTURE.md`, `docs/COMING_SOON_SYSTEM.md` | Status system, URL scheme, launching destinations without code |
+| `docs/ACCOMMODATION_MARKETPLACE.md`, `docs/ADMIN_DASHBOARD.md` | Rental marketplace design and office desk capabilities |
+| `docs/BUSINESS_GAP_ANALYSIS.md`, `docs/CHANGELOG.md` | Ranked commercial gaps; implementation changelog |
 
