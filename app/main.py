@@ -6,6 +6,7 @@ confirmation distinct at every step.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import sqlite3
@@ -434,11 +435,11 @@ def _collection_destination(node) -> str:
 
 
 def destination_photo(node) -> str:
-    """Owner photography from public/images/destinations/<country>/<place>/hero.*, or ''."""
+    """Owner photography from public/images/destinations/<country>/<place>/hero.*, else the country's hero, or ''."""
     country = REGISTRY.country_of(node)
     if node is country:
         return resolver.destination_image(country.slug)
-    return resolver.destination_image(country.slug, node.slug)
+    return resolver.destination_image(country.slug, node.slug) or resolver.destination_image(country.slug)
 
 
 def _region_label(node) -> str:
@@ -1023,6 +1024,23 @@ def cookies(request: Request):
     return render(request, "legal.html", active="legal", document=content.LEGAL["cookies"],
                   title=f"Cookie notice | {SITE_NAME}", breadcrumbs=trail,
                   description="The cookies and similar technologies this website uses, and why.")
+
+
+@app.get("/image-credits", response_class=HTMLResponse)
+def image_credits(request: Request):
+    # CC BY / BY-SA photography must be credited: one line per file in public/images/source/MEDIA_SOURCES.json.
+    try:
+        sources = json.loads((MEDIA_ROOT / "source" / "MEDIA_SOURCES.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        sources = {}
+    body = ["Photographs below are used under the licence shown. Brand plates, flags and illustrative previews "
+            "are our own artwork; national flags are in the public domain."]
+    body += [f"{s.get('title', '').removeprefix('File:')} — {s.get('author') or 'Unknown author'} — "
+             f"{s.get('license', '')} — {s.get('source_page', '')}" for _, s in sorted(sources.items())]
+    document = {"title": "Image credits", "status": "Photography sources", "body": body}
+    return render(request, "legal.html", active="legal", document=document, title=f"Image credits | {SITE_NAME}",
+                  breadcrumbs=breadcrumbs(("Home", "/"), ("Image credits", "")),
+                  description="Sources, authors and licences for the photography used on this website.")
 
 
 @app.get("/accessibility", response_class=HTMLResponse)

@@ -1090,6 +1090,7 @@ a.place:hover { border-color: var(--gold); transform: translateY(-2px); }
 .destination-row--market .chip-row { margin: 4px 0 6px; padding: 0; list-style: none; }
 .destination-row--market .chip { padding: 6px 11px; font-size: .62rem; }
 .place--preview { border-style: dashed; }
+.place__media { display: block; width: calc(100% + 40px); max-width: none; margin: -18px -20px 8px; aspect-ratio: 4 / 3; object-fit: cover; object-position: 78% 42%; }
 .preview-hero { position: relative; overflow: hidden; padding: clamp(64px, 9vw, 130px) 0 clamp(44px, 5vw, 70px); border-bottom: 1px solid var(--line); background: var(--panel); }
 .preview-hero--image { min-height: min(78vh, 720px); display: flex; align-items: flex-end; }
 .preview-hero__media { position: absolute; inset: 0; }

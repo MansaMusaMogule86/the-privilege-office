@@ -50,6 +50,7 @@
   <ul class="place-grid">
    {% for card in cards %}
    <li><a class="place place--preview" href="{{ card.url }}">
+    {% if card.image %}<img class="place__media" src="{{ card.image }}" alt="" loading="lazy" decoding="async">{% endif %}
     <span class="place__name">{{ card.name }}</span>
     <span class="place__meta">{{ card.country or 'Coming soon' }}</span>
    </a></li>

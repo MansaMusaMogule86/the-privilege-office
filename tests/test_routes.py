@@ -359,3 +359,16 @@ def test_zoom_viewer_is_on_every_page_and_menus_open_it():
     page = client.get("/").text
     assert 'id="zoomer"' in page and "/static/js/zoom.js" in page
     assert client.get("/static/js/zoom.js").status_code == 200
+
+
+def test_image_credits_list_every_sourced_photo():
+    import json
+
+    from app.media import MEDIA_ROOT
+
+    sources = json.loads((MEDIA_ROOT / "source" / "MEDIA_SOURCES.json").read_text(encoding="utf-8"))
+    page = client.get("/image-credits").text
+    assert sources
+    for path, entry in sources.items():
+        assert (MEDIA_ROOT / path).exists(), path
+        assert entry["license"] and entry["source_page"] in page
