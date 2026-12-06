@@ -57,22 +57,24 @@ def flag(code: str) -> Image.Image:
 
 def plate(name: str, code: str, label: str) -> Image.Image:
     width, height = SIZE
-    # Plain obsidian-to-charcoal gradient: no brand geometry, so the flag is the only subject.
-    top, bottom = PALETTE["obsidian"], PALETTE["charcoal"]
-    base = Image.new("RGB", SIZE)
-    draw = ImageDraw.Draw(base)
-    for y in range(height):
-        ratio = y / (height - 1)
-        draw.line([(0, y), (width, y)], fill=tuple(int(top[c] * (1 - ratio) + bottom[c] * ratio) for c in range(3)))
+    # The flag fills the whole frame (cover crop), so the placeholder has no empty border.
     art = flag(code)
-    box_w = int(width * 0.42)
-    art = art.resize((box_w, int(art.height * box_w / art.width)), Image.LANCZOS)
-    x, y = int(width * 0.53), int(height * 0.47 - art.height / 2)
-    base.paste(art, (x, y))
-    draw.rectangle([x - 1, y - 1, x + art.width, y + art.height], outline=PALETTE["champagne"], width=2)
-    centre = x + art.width / 2
-    draw.text((centre, y + art.height + 50), name, font=font(64, serif=True), fill=PALETTE["silver"], anchor="ma")
-    draw.text((centre, y + art.height + 135), label.upper(), font=font(28), fill=PALETTE["champagne"], anchor="ma")
+    scale = max(width / art.width, height / art.height)
+    art = art.resize((round(art.width * scale), round(art.height * scale)), Image.LANCZOS)
+    left, top = (art.width - width) // 2, (art.height - height) // 2
+    base = art.crop((left, top, left + width, top + height)).convert("RGBA")
+    # Obsidian fade over the lower half keeps the caption legible on any flag colour.
+    shade = Image.new("RGBA", SIZE)
+    draw = ImageDraw.Draw(shade)
+    start = int(height * 0.35)
+    for y in range(start, height):
+        alpha = int(250 * min(1.0, (y - start) / (height * 0.35)) ** 0.8)
+        draw.line([(0, y), (width, y)], fill=(*PALETTE["obsidian"], alpha))
+    base = Image.alpha_composite(base, shade).convert("RGB")
+    draw = ImageDraw.Draw(base)
+    # Caption kept centred and above 85% height so cover crops in narrower cards keep it.
+    draw.text((width / 2, height * 0.70), name, font=font(72, serif=True), fill=PALETTE["silver"], anchor="ma")
+    draw.text((width / 2, height * 0.70 + 100), label.upper(), font=font(30), fill=PALETTE["champagne"], anchor="ma")
     return base
 
 
