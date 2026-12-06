@@ -12,11 +12,15 @@ import json
 import os
 import secrets
 import sqlite3
+import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = Path(os.environ.get("TPO_DB_PATH", str(ROOT / "data" / "privilege.sqlite3")))
+# Vercel's project filesystem is read-only; only the temp dir is writable.
+# shortcut: on Vercel the temp DB is wiped on every cold start, so enquiries are lost; move to a hosted DB before launch.
+_DEFAULT_DB_DIR = Path(tempfile.gettempdir()) if os.environ.get("VERCEL") else ROOT / "data"
+DB_PATH = Path(os.environ.get("TPO_DB_PATH", str(_DEFAULT_DB_DIR / "privilege.sqlite3")))
 
 STATUSES = ["new", "in_review", "quoted", "confirmed", "closed"]
 STATUS_LABELS = {
