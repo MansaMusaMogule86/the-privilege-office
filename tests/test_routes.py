@@ -86,6 +86,21 @@ def test_enquiry_persists_with_reference_and_honest_status():
     assert store.get_enquiry(payload["reference"])["name"] == "Route Test"
 
 
+def test_retried_enquiry_with_same_request_id_keeps_one_record():
+    body = {"name": "Retry Guest", "email": "retry@example.com", "category": "cars", "item": "Range Rover",
+            "message": "Pickup at the airport please.", "consent": True,
+            "request_id": "2f1c9a4e-7b1d-4c55-9e0a-1d2b3c4d5e6f"}
+    first = client.post("/api/enquiries", json=body).json()["reference"]
+    second = client.post("/api/enquiries", json=body).json()["reference"]
+    assert first == second
+    rows = [row for row in store.list_enquiries(search="retry@example.com") if row["request_key"] == body["request_id"]]
+    assert len(rows) == 1
+    other = client.post("/api/enquiries", json={**body, "request_id": "another-key"}).json()["reference"]
+    assert other != first
+    bad = client.post("/api/enquiries", json={**body, "request_id": "bad key; drop"})
+    assert bad.status_code == 422
+
+
 def test_consent_and_honeypot_behaviour():
     missing = client.post("/api/enquiries", json={
         "name": "No Consent", "email": "no@example.com", "message": "Enquiry without consent"})

@@ -339,7 +339,11 @@ def transport(request: Request):
                   page_title="Every journey, accounted for",
                   page_intro="From the airport kerb to the marina berth, one office holds the timings.",
                   cards=[group for group in GROUPS if group["slug"] in TRANSPORT_CATEGORIES],
-                  hero_image=resolver.hero("cars"),
+                  # Dubai road context, so the hero never repeats the first category card's photo.
+                  hero_image=resolver.category_image("transport") or resolver.hero("cars"),
+                  hero_alt="Sheikh Zayed Road, Dubai",
+                  offers=featured("yachts", 3) + featured("cars", 3),
+                  offers_title="Yachts and cars to request",
                   breadcrumbs=breadcrumbs(("Home", "/"), ("Transport", "")))
 
 
@@ -1540,6 +1544,8 @@ class Enquiry(BaseModel):
     website: str = Field(default="", max_length=200)
     route: str = Field(default="", max_length=200)
     structured: dict | None = None
+    # Client-generated retry key: the same key always maps to the same enquiry.
+    request_id: str = Field(default="", max_length=64, pattern=r"^[A-Za-z0-9-]*$")
 
     @field_validator("name", "category", "item", "destination", "date", "guests", "message", "budget")
     @classmethod

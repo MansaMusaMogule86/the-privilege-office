@@ -1151,3 +1151,28 @@ html.zoomer-open { overflow: hidden; }
 .card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
 .chip--action { padding: 7px 12px; font-size: .62rem; cursor: pointer; background: transparent; }
 .gallery__frame img[data-zoom-src] { cursor: zoom-in; }
+
+/* Hub category grids sized to their card count, so no row is left with an orphaned card. */
+.section--tight { padding: clamp(40px, 5vw, 72px) 0; }
+@media (min-width: 1081px) {
+  .category-grid--n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .category-grid--n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .category-grid--n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .category-grid--n5 .category-card { aspect-ratio: 3 / 4; }
+  .category-grid--n5 .category-card__body { left: 16px; right: 16px; bottom: 16px; }
+  .category-grid--n5 .category-card__name { font-size: 1.3rem; }
+  .category-grid--n5 .category-card__go { display: none; }
+}
+@media (min-width: 761px) and (max-width: 1080px) {
+  .category-grid > .category-card:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 7; }
+}
+@media (max-width: 760px) {
+  .category-card { aspect-ratio: 16 / 10; }
+}
+
+/* Card details legible at a glance: larger labels, contrast at or above 4.5:1 on the dark panel. */
+.card__meta { font-size: .68rem; letter-spacing: .14em; }
+.card__facts div { font-size: .82rem; }
+.card__facts dt { color: var(--silver-dim); font-size: .7rem; letter-spacing: .08em; }
+.card__status { color: var(--silver-dim); font-size: .7rem; letter-spacing: .08em; }
+.card__note { color: var(--silver-dim); font-size: .74rem; }
