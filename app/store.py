@@ -318,6 +318,12 @@ def stats() -> dict:
     }
 
 
+def _csv_cell(value) -> str:
+    """Text for one CSV cell, with spreadsheet formula injection neutralised."""
+    text = str(value if value is not None else "")
+    return "'" + text if text.startswith(("=", "+", "-", "@", "\t", "\r")) else text
+
+
 def export_csv(limit: int = 10000) -> str:
     fields = ["id", "created_at", "updated_at", "name", "email", "phone", "category", "item",
               "destination", "requested_date", "guests", "budget", "status", "priority",
@@ -330,14 +336,7 @@ def export_csv(limit: int = 10000) -> str:
         rows = db.execute(f"SELECT {','.join(fields)} FROM enquiries ORDER BY created_at DESC LIMIT ?",  # noqa: S608
                           (limit,)).fetchall()
     for row in rows:
-        values = []
-        for value in row:
-            text = str(value if value is not None else "")
-            # Guard against spreadsheet formula injection.
-            if text.startswith(("=", "+", "-", "@", "\t", "\r")):
-                text = "'" + text
-            values.append(text)
-        writer.writerow(values)
+        writer.writerow([_csv_cell(value) for value in row])
     return buffer.getvalue()
 
 
@@ -392,8 +391,9 @@ def waitlist_csv() -> str:
     writer = csv.writer(out)
     writer.writerow(["destination_id", "email", "name", "interests", "created_at"])
     for row in waitlist(limit=100000):
-        writer.writerow([row["destination_id"], row["email"], row["name"],
-                         ";".join(json.loads(row["interests"] or "[]")), row["created_at"]])
+        writer.writerow([_csv_cell(value) for value in (
+            row["destination_id"], row["email"], row["name"],
+            ";".join(json.loads(row["interests"] or "[]")), row["created_at"])])
     return out.getvalue()
 
 

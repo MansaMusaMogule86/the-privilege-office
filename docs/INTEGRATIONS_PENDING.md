@@ -47,7 +47,7 @@ regulatory approval that this workspace cannot obtain. Nothing in the interface 
 * **Not implemented on purpose:** eligibility scoring, approval probabilities, generated identity photographs.
 
 ## 7. Artificial intelligence for the concierge desk
-* **Status:** deterministic rule-based parsing only. `GET /concierge` states this in the interface, and
+* **Status:** deterministic rule-based parsing only. This is an operator detail, so guest pages do not show it;
   `GET /api/health` reports `concierge.provider = "not configured"`.
 * **Needed:** an approved provider, data-processing terms covering customer text, an evaluation set, a
   human-review gate and a documented fallback. The parser already returns a structured draft that an LLM
