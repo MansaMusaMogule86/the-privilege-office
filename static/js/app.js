@@ -200,9 +200,12 @@
   const fillDialog = (item, name, category, destination) => {
     if (!dialogForm) return;
     dialogForm.reset();
+    delete dialogForm.dataset.requestId;
     const status = $('.form-status', dialogForm);
     if (status) status.textContent = '';
-    if (dialogForm.elements.item) dialogForm.elements.item.value = item || '';
+    // elements.item is the collection's item() method, not the field, so look the field up by name.
+    const itemField = dialogForm.querySelector('[name="item"]');
+    if (itemField) itemField.value = item || '';
     if (dialogForm.elements.category && category) {
       const match = Array.from(dialogForm.elements.category.options)
         .find(option => option.value === category);
@@ -251,6 +254,9 @@
       website: values.website || '',
       consent: Boolean(values.consent),
       route: window.location.pathname,
+      // One key per request attempt, kept across retries so a double tap or lost response cannot duplicate it.
+      request_id: form.dataset.requestId ||= (crypto.randomUUID ? crypto.randomUUID()
+        : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`),
     };
   };
 
@@ -279,6 +285,7 @@
         success.removeAttribute('hidden');
       }
       form.reset();
+      delete form.dataset.requestId;
       form.classList.remove('was-validated');
     } catch (error) {
       if (status) status.textContent = `${error.message} You can also email bookings@theprivilegeoffice.com.`;

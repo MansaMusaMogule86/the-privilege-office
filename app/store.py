@@ -52,6 +52,7 @@ ENQUIRY_COLUMNS = {
     "source_route": "TEXT NOT NULL DEFAULT ''",
     "structured": "TEXT NOT NULL DEFAULT '{}'",
     "supplier": "TEXT NOT NULL DEFAULT ''",
+    "request_key": "TEXT NOT NULL DEFAULT ''",
 }
 
 
@@ -146,6 +147,8 @@ def init() -> None:
             "CREATE INDEX IF NOT EXISTS idx_enquiries_category ON enquiries(category)",
             "CREATE INDEX IF NOT EXISTS idx_notes_enquiry ON enquiry_notes(enquiry_id)",
             "CREATE INDEX IF NOT EXISTS idx_activity_enquiry ON enquiry_activity(enquiry_id)",
+            # One enquiry per client retry key; old rows carry '' and are excluded.
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_enquiries_request_key ON enquiries(request_key) WHERE request_key != ''",
         ):
             db.execute(statement)
         db.commit()
@@ -156,18 +159,33 @@ def reference() -> str:
 
 
 def create_enquiry(payload: dict, structured: dict | None = None, source_route: str = "") -> str:
+    """Store an enquiry and return its reference. A repeated request_key (double tap, retry after a lost
+    response) returns the reference already stored instead of creating a second record."""
+    key = str(payload.get("request_id", "") or "")
     ref = reference()
     with connect() as db:
-        db.execute(
-            """INSERT INTO enquiries (id, created_at, updated_at, name, email, phone, category, item,
-               destination, requested_date, guests, message, status, priority, budget, source_route, structured)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-            (ref, now_iso(), now_iso(), payload.get("name", ""), payload.get("email", ""),
-             payload.get("phone", ""), payload.get("category", "concierge"), payload.get("item", ""),
-             payload.get("destination", ""), payload.get("date", ""), str(payload.get("guests", "") or ""),
-             payload.get("message", ""), "new", payload.get("priority", "standard"),
-             payload.get("budget", ""), source_route, json.dumps(structured or {})),
-        )
+        if key:
+            existing = db.execute("SELECT id FROM enquiries WHERE request_key = ?", (key,)).fetchone()
+            if existing:
+                return existing["id"]
+        try:
+            db.execute(
+                """INSERT INTO enquiries (id, created_at, updated_at, name, email, phone, category, item,
+                   destination, requested_date, guests, message, status, priority, budget, source_route, structured,
+                   request_key)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (ref, now_iso(), now_iso(), payload.get("name", ""), payload.get("email", ""),
+                 payload.get("phone", ""), payload.get("category", "concierge"), payload.get("item", ""),
+                 payload.get("destination", ""), payload.get("date", ""), str(payload.get("guests", "") or ""),
+                 payload.get("message", ""), "new", payload.get("priority", "standard"),
+                 payload.get("budget", ""), source_route, json.dumps(structured or {}), key),
+            )
+        except sqlite3.IntegrityError:
+            if not key:
+                raise
+            # A parallel retry with the same key won the insert race.
+            db.rollback()
+            return db.execute("SELECT id FROM enquiries WHERE request_key = ?", (key,)).fetchone()["id"]
         db.execute("INSERT INTO enquiry_activity (enquiry_id, created_at, actor, action, detail) VALUES (?,?,?,?,?)",
                    (ref, now_iso(), "system", "enquiry_received", f"Source route {source_route or 'direct'}"))
         db.commit()

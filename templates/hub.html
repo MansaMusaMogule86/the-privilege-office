@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import category_card, breadcrumb_trail with context %}
+{% from '_macros.html' import category_card, item_card, breadcrumb_trail with context %}
 {% block content %}
 <section class="hub-hero">
- <div class="hub-hero__media"><img src="{{ hero_image }}" alt="" fetchpriority="high" decoding="async"></div>
+ <div class="hub-hero__media"><img src="{{ hero_image }}" alt="{{ hero_alt|default('') }}" fetchpriority="high" decoding="async"></div>
  <div class="hub-hero__scrim"></div>
  <div class="page-wrap hub-hero__inner">
   {{ breadcrumb_trail(breadcrumbs) }}
@@ -10,24 +10,38 @@
   <h1>{{ page_title }}<em>.</em></h1>
   <p class="hub-hero__copy">{{ page_intro }}</p>
   <div class="hub-hero__actions">
-   <button type="button" class="btn btn-gold" data-open-request>Plan something extraordinary <span aria-hidden="true">↗</span></button>
-   <a class="btn btn-outline" href="/explore">Search the directory</a>
+   <a class="btn btn-gold" href="#collection">Explore {{ page_key }} <span aria-hidden="true">↓</span></a>
+   <button type="button" class="btn btn-outline" data-open-request>Request a quote</button>
   </div>
  </div>
 </section>
 
-<section class="section page-wrap">
+<section class="section section--tight page-wrap" id="collection">
  <div class="section-head">
   <div>
-   <span class="eyebrow">Explore the collection</span>
+   <span class="eyebrow">Choose a service</span>
    <h2>Find your <em>own way.</em></h2>
   </div>
-  <span class="section-index">{{ cards|length }} worlds to discover</span>
  </div>
- <div class="category-grid">
+ <div class="category-grid category-grid--n{{ cards|length }}">
   {% for group in cards %}{{ category_card(group, loop.index0) }}{% endfor %}
  </div>
 </section>
+
+{% if offers %}
+<section class="section section--tight page-wrap">
+ <div class="section-head">
+  <div>
+   <span class="eyebrow">Available to request</span>
+   <h2>{{ offers_title }}</h2>
+  </div>
+  <a class="underlined-link" href="/explore">Browse every listing <span aria-hidden="true">↗</span></a>
+ </div>
+ <div class="card-grid card-grid--3">
+  {% for item in offers %}{{ item_card(item, loop.index0) }}{% endfor %}
+ </div>
+</section>
+{% endif %}
 
 <section class="section section--panel">
  <div class="page-wrap split">
@@ -50,9 +64,4 @@
  </div>
 </section>
 
-<section class="listing-cta">
- <p class="eyebrow">Your private office is here</p>
- <h2>No ordinary request.<br><em>No ordinary response.</em></h2>
- <button type="button" class="btn btn-gold" data-open-request>Let's arrange it <span aria-hidden="true">↗</span></button>
-</section>
 {% endblock %}
