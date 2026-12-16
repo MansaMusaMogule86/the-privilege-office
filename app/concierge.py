@@ -11,18 +11,29 @@ from __future__ import annotations
 
 import os
 import re
+import unicodedata
 from datetime import date, timedelta
 
 from .catalog import CATEGORY_LABELS
 
+# Keys must match REQUEST_DESTINATIONS in app/main.py so the review form can select them. Aliases are lower case
+# and unaccented, and only match whole words.
 DESTINATION_SYNONYMS: dict[str, list[str]] = {
-    "Dubai": ["dubai", "dxb", "emirates", "uae", "abu dhabi", "sharjah", "jumeirah", "palm jumeirah",
-              "difc", "downtown dubai", "dubai marina"],
+    "Dubai": ["dubai", "dxb", "emirates", "uae", "jumeirah", "palm jumeirah", "difc", "downtown dubai",
+              "dubai marina", "hatta"],
+    "Other UAE Emirates": ["abu dhabi", "sharjah", "ajman", "umm al quwain", "ras al khaimah", "fujairah",
+                           "al ain", "khor fakkan", "liwa", "jebel jais"],
     "Sri Lanka": ["sri lanka", "colombo", "galle", "cmb", "kandy", "bentota", "mirissa", "ahangama",
-                  "sigiriya", "trincomalee", "tea country"],
+                  "sigiriya", "trincomalee", "tea country", "negombo", "dambulla", "nuwara eliya", "hikkaduwa",
+                  "unawatuna", "weligama", "tangalle", "jaffna", "arugam bay", "kalpitiya", "anuradhapura",
+                  "polonnaruwa", "yala", "udawalawe"],
     "Morocco": ["morocco", "marrakech", "marrakesh", "fes", "fez", "casablanca", "agafay", "sahara",
-                "atlas mountains"],
+                "atlas mountains", "dakhla", "tangier", "tanger", "tetouan", "chefchaouen", "asilah",
+                "al hoceima", "saidia", "meknes", "ifrane", "rabat", "el jadida", "essaouira", "imlil",
+                "ouarzazate", "merzouga", "zagora", "agadir", "taghazout", "taroudant", "laayoune"],
 }
+# Ella is also a common first name, so it only counts as a place after a word that introduces one.
+ELLA_RE = re.compile(r"\b(?:in|to|near|around|visit|visiting|via)\s+(ella)\b(?!\s+(?:and|is|has|will|would)\b)")
 
 CATEGORY_SYNONYMS: dict[str, list[str]] = {
     "restaurants": ["restaurant", "dinner", "lunch", "table", "dining", "michelin", "brunch", "sushi",
@@ -104,6 +115,44 @@ def _next_weekday(target: int, today: date) -> date:
     return today + timedelta(days=ahead or 7)
 
 
+_MONTH = "|".join(MONTHS)
+_FIRST, _LAST = (rf"(?P<{name}>\d{{1,2}})(?:st|nd|rd|th)?" for name in ("d1", "d2"))
+_TO = r"\s*(?:-|\u2013|\u2014|to|until|till|through)\s*"
+DATE_RANGES = [re.compile(pattern) for pattern in (
+    # 28 December to 3 January / 10-15 January / between 10 and 15 January
+    rf"\b{_FIRST}(?:\s+(?P<m1>{_MONTH}))?{_TO}"
+    rf"{_LAST}\s+(?P<m2>{_MONTH})\b(?:,?\s+(?P<year>20\d\d)\b)?",
+    rf"\bbetween\s+(?:the\s+)?{_FIRST}(?:\s+(?P<m1>{_MONTH}))?\s+and\s+(?:the\s+)?"
+    rf"{_LAST}\s+(?P<m2>{_MONTH})\b(?:,?\s+(?P<year>20\d\d)\b)?",
+    # January 10-15 / December 28 to January 3
+    rf"\b(?P<m1>{_MONTH})\s+{_FIRST}{_TO}(?:(?P<m2>{_MONTH})\s+)?"
+    rf"{_LAST}\b(?:,?\s+(?P<year>20\d\d)\b)?",
+)]
+
+
+def _date_range(lowered: str, today: date) -> tuple[date, date, str] | None:
+    """A stay written as a range, e.g. "10-15 January" or "28 December to 3 January"."""
+    for pattern in DATE_RANGES:
+        match = pattern.search(lowered)
+        if not match:
+            continue
+        first_month = MONTHS[match["m1"] or match["m2"]]
+        last_month = MONTHS[match["m2"] or match["m1"]]
+        first, last = (first_month, int(match["d1"])), (last_month, int(match["d2"]))
+        if first_month == last_month and first > last:
+            continue  # "20 to 5 January" is not a stay we can read safely
+        wraps = first > last
+        if match["year"]:
+            year = int(match["year"]) - wraps  # the written year belongs to the last date
+        else:
+            year = today.year if first >= (today.month, today.day) else today.year + 1
+        try:
+            return date(year, *first), date(year + wraps, *last), match.group(0)
+        except ValueError:
+            continue
+    return None
+
+
 def parse_dates(text: str, today: date | None = None) -> dict:
     """Extract travel dates from phrases such as '12 March', 'Saturday' or 'next week'."""
     today = today or date.today()
@@ -118,11 +167,16 @@ def parse_dates(text: str, today: date | None = None) -> dict:
             found["return"] = iso[1]
         return found
 
+    period = _date_range(lowered, today)
+    if period:
+        start, end, evidence = period
+        found.update({"departure": start.isoformat(), "return": end.isoformat(), "evidence": evidence})
+
     months = "|".join(MONTHS)
     day_month = re.search(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({months})\b", lowered)
     month_day = re.search(rf"\b({months})\s+(\d{{1,2}})(?:st|nd|rd|th)?\b", lowered)
     match = day_month or month_day
-    if match:
+    if match and not found["departure"]:
         day = int(match.group(1)) if day_month else int(match.group(2))
         month = MONTHS[match.group(2) if day_month else match.group(1)]
         year = today.year if (month, day) >= (today.month, today.day) else today.year + 1
@@ -202,6 +256,27 @@ def _collect(text: str, lexicon: dict[str, list[str]]) -> list[dict]:
     return hits
 
 
+def _fold(text: str) -> str:
+    """Lower-case and drop accents, so "Fès" and "fes" match the same alias."""
+    decomposed = unicodedata.normalize("NFKD", text.lower())
+    return "".join(char for char in decomposed if not unicodedata.combining(char))
+
+
+def parse_destinations(text: str) -> list[str]:
+    """Destinations named in the brief, in order of mention. A place introduced by "from" is where the journey
+    starts, so it is listed after the places the client is going to."""
+    folded = _fold(text)
+    ranked: list[tuple[bool, int, str]] = []
+    for name, aliases in DESTINATION_SYNONYMS.items():
+        starts = [match.start() for alias in aliases
+                  for match in re.finditer(rf"(?<![a-z]){re.escape(alias)}(?![a-z])", folded)]
+        if name == "Sri Lanka":
+            starts += [match.start(1) for match in ELLA_RE.finditer(folded)]
+        if starts:
+            ranked.append(min((bool(re.search(r"\bfrom\s+$", folded[:start])), start, name) for start in starts))
+    return [name for _, _, name in sorted(ranked)]
+
+
 def parse(text: str, today: date | None = None) -> dict:
     """Parse a free-text brief into a reviewable structured draft."""
     text = (text or "").strip()
@@ -224,13 +299,7 @@ def parse(text: str, today: date | None = None) -> dict:
         return structure
 
     lowered = text.lower()
-    matches: list[tuple[int, str]] = []
-    for name, aliases in DESTINATION_SYNONYMS.items():
-        positions = [lowered.find(alias) for alias in aliases]
-        positions = [position for position in positions if position >= 0]
-        if positions:
-            matches.append((min(positions), name))
-    destinations = [name for _, name in sorted(matches)]
+    destinations = parse_destinations(text)
     structure["destinations"] = destinations
     structure["destination"] = destinations[0] if destinations else ""
 

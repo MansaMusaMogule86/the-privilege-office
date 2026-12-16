@@ -1,9 +1,12 @@
 """Catalogue, media, concierge, security and store unit tests."""
 from __future__ import annotations
 
+import csv
+import io
 import os
 import sys
 import tempfile
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -92,6 +95,64 @@ def test_enrichment_from_imported_datasets():
 ])
 def test_concierge_destination_detection(text, expected):
     assert concierge.parse(text)["destination"] == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Professional photographer in London for two people", []),
+    ("Tickets for a music festival in Paris", []),
+    ("Private gallery visit in Doha", []),
+    ("A day in Fès", ["Morocco"]),
+    ("Kitesurfing in Dakhla for 4 people", ["Morocco"]),
+    ("Villa in Tangier", ["Morocco"]),
+    ("Riad in Agadir or Essaouira", ["Morocco"]),
+    ("Train to Ella", ["Sri Lanka"]),
+    ("Ella and I would like a villa in Dubai", ["Dubai"]),
+    ("Villa in Dubai for John and Ella", ["Dubai"]),
+    ("Hotel in Abu Dhabi for 2 guests", ["Other UAE Emirates"]),
+    ("Flights from Dubai to Dakhla", ["Morocco", "Dubai"]),
+    ("Yacht in Dubai, then transfers from Dubai to Galle", ["Dubai", "Sri Lanka"]),
+])
+def test_concierge_matches_whole_place_names(text, expected):
+    assert concierge.parse(text)["destinations"] == expected
+
+
+def test_concierge_destinations_are_options_on_the_enquiry_form():
+    source = (Path(__file__).resolve().parents[1] / "app" / "main.py").read_text(encoding="utf-8")
+    options = source.split("REQUEST_DESTINATIONS = [", 1)[1].split("]", 1)[0]
+    for name in concierge.DESTINATION_SYNONYMS:
+        assert f'"{name}"' in options
+
+
+@pytest.mark.parametrize("text,departure,back", [
+    ("10-15 January villa in Marrakech", "2027-01-10", "2027-01-15"),
+    ("10\u201315 January", "2027-01-10", "2027-01-15"),
+    ("Yacht charter 5 to 8 January", "2027-01-05", "2027-01-08"),
+    ("between 10 and 15 January", "2027-01-10", "2027-01-15"),
+    ("January 10-15", "2027-01-10", "2027-01-15"),
+    ("28 December to 3 January", "2026-12-28", "2027-01-03"),
+    ("10-15 January 2028", "2028-01-10", "2028-01-15"),
+    ("28 December to 3 January 2028", "2027-12-28", "2028-01-03"),
+    ("Villa on 12 March", "2027-03-12", ""),
+    ("12 March for 3 nights", "2027-03-12", "2027-03-15"),
+    ("30-31 February", "", ""),
+    ("2 to 4 people on 12 March", "2027-03-12", ""),
+])
+def test_concierge_date_ranges(text, departure, back):
+    dates = concierge.parse_dates(text, date(2026, 12, 17))
+    assert (dates["departure"], dates["return"]) == (departure, back)
+
+
+def test_waitlist_export_neutralises_formulas():
+    store.add_waitlist("csv-guard", "formula@example.com", '=HYPERLINK("http://example.com","x")')
+    rows = list(csv.DictReader(io.StringIO(store.waitlist_csv())))
+    row = next(entry for entry in rows if entry["email"] == "formula@example.com")
+    assert row["name"].startswith("'=")
+
+
+def test_guest_pages_do_not_show_ai_provider_status():
+    templates = Path(__file__).resolve().parents[1] / "templates"
+    for name in ("home.html", "concierge.html"):
+        assert "concierge_status" not in (templates / name).read_text(encoding="utf-8")
 
 
 def test_concierge_extracts_services_dates_travellers_budget():

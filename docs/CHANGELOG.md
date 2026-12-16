@@ -1,5 +1,14 @@
 # Implementation changelog
 
+## 2026-12-17 — Concierge parsing and waitlist export
+
+* Concierge desk matches whole place names only ("professional" no longer reads as Fes, "gallery" as Galle),
+  recognises more places including Dakhla, Tangier, Agadir, Essaouira and Ella, and files Abu Dhabi and the other
+  emirates under "Other UAE Emirates". In "from Dubai to Dakhla" the destination is Morocco.
+* Date ranges such as "10-15 January" and "28 December to 3 January" fill both dates.
+* Waitlist CSV neutralises spreadsheet formulas, as the enquiry export already did.
+* AI provider status removed from guest pages; it remains in `/api/health`.
+
 ## 2026-11-10 — Global destination expansion
 
 * **Destination status system**: `live`, `coming_soon`, `planned`, inherited down the hierarchy, configurable in the

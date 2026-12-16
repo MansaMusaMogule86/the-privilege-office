@@ -236,7 +236,6 @@ def render(request: Request, view: str, **context: Any):
             "transport": [group for group in GROUPS if group["slug"] in TRANSPORT_CATEGORIES],
             "concierge": world_groups("business"),
         },
-        "concierge_status": concierge.provider_status(),
         "counts": COUNTS,
         "robots": "index, follow, max-image-preview:large",
     }
