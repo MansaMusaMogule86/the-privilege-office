@@ -13,7 +13,8 @@ Slots (all under public/images/, served at /media/...):
   listings/<item-id>/image1.jpg … image6.jpg       a catalogue entry's own gallery (preferred over everything)
 
 Accepted extensions: jpg, jpeg, webp, png, avif. Only add files whose reuse rights are confirmed, and record them
-in docs/ASSET_AUDIT.md. Empty folders are not tracked by git; this script recreates them at any time.
+in docs/ASSET_AUDIT.md. Git does not track empty folders, so each empty slot holds a .gitkeep file; rerunning this
+script removes it once the slot has a photo.
 """
 from __future__ import annotations
 
@@ -62,6 +63,17 @@ def filled(folder: str) -> bool:
     return bool(resolver.first_image(folder, ("hero", "image1")))
 
 
+def sync_gitkeep(folders: list[str]) -> None:
+    """Keep empty slots in git with a .gitkeep, and drop it from slots that now hold something else."""
+    for folder in folders:
+        path = MEDIA_ROOT / folder
+        keep = path / ".gitkeep"
+        if any(entry != keep for entry in path.iterdir()):
+            keep.unlink(missing_ok=True)
+        else:
+            keep.touch()
+
+
 def main() -> int:
     check_only = "--check" in sys.argv
     sections = [("Destinations", destination_slots(), "hero.jpg"),
@@ -85,6 +97,7 @@ def main() -> int:
             lines.append(f"| `public/images/{folder}/` | {label} | {'✅ photo' if filled(folder) else 'empty'} |")
         lines.append("")
     if not check_only:
+        sync_gitkeep([folder for _, slots, _ in sections for folder, _ in slots])
         (MEDIA_ROOT / "MEDIA_SLOTS.md").write_text("\n".join(lines), encoding="utf-8")
     total = sum(len(slots) for _, slots, _ in sections)
     print(f"{total} slots; {created} folders created; report: public/images/MEDIA_SLOTS.md")
