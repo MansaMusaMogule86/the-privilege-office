@@ -439,11 +439,18 @@ def _collection_destination(node) -> str:
 
 
 def destination_photo(node) -> str:
-    """Owner photography from public/images/destinations/<country>/<place>/hero.*, else the country's hero, or ''."""
+    """Owner photography from public/images/destinations/<country>/<place>/hero.*, or ''.
+
+    Coming-soon places fall back to their country's image. A live place never does: a photo of the Atlas
+    mountains on the Dakhla page would present one place as another.
+    """
     country = REGISTRY.country_of(node)
     if node is country:
         return resolver.destination_image(country.slug)
-    return resolver.destination_image(country.slug, node.slug) or resolver.destination_image(country.slug)
+    own = resolver.destination_image(country.slug, node.slug)
+    if own or REGISTRY.status(node) == "live":
+        return own
+    return resolver.destination_image(country.slug)
 
 
 def _region_label(node) -> str:

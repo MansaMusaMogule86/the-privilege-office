@@ -45,8 +45,9 @@ images/listings/<item-id>/image1.jpg … image6.jpg         e.g. listings/yachts
 ```
 
 Drop a file in and the site uses it on the next request; listing folders take priority over imported and designed
-imagery. `images/MEDIA_SLOTS.md` lists every folder and whether it is filled. Empty folders are not tracked by git:
-run `python scripts/scaffold_media.py` to recreate them (and refresh the list) after adding destinations.
+imagery. `images/MEDIA_SLOTS.md` lists every folder and whether it is filled. Empty folders hold a
+`.gitkeep` file so git tracks them. Run `python scripts/scaffold_media.py` after adding photos, destinations or
+listings: it creates new folders, clears unneeded `.gitkeep` files and refreshes the list.
 
 ## Rights
 

@@ -1,6 +1,7 @@
 """Catalogue, media, concierge, security and store unit tests."""
 from __future__ import annotations
 
+import json
 import os
 import sys
 import tempfile
@@ -92,6 +93,15 @@ def test_enrichment_from_imported_datasets():
 ])
 def test_concierge_destination_detection(text, expected):
     assert concierge.parse(text)["destination"] == expected
+
+
+def test_destination_photos_are_credited_or_known_flag_plates():
+    folder = media.MEDIA_ROOT / "destinations"
+    sources = json.loads((media.MEDIA_ROOT / "source" / "MEDIA_SOURCES.json").read_text(encoding="utf-8"))
+    plates = json.loads((folder / "FLAG_PLATES.json").read_text(encoding="utf-8"))
+    for path in folder.rglob("hero.*"):
+        relative = path.relative_to(media.MEDIA_ROOT).as_posix()
+        assert relative in sources or relative in plates, f"{relative} has no recorded source"
 
 
 def test_concierge_extracts_services_dates_travellers_budget():
