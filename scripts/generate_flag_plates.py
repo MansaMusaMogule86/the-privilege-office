@@ -16,7 +16,9 @@ To regenerate one plate, delete its hero.jpg and run again (a real photo is neve
 from __future__ import annotations
 
 import argparse
+import hashlib
 import io
+import json
 import sys
 import urllib.request
 from pathlib import Path
@@ -78,6 +80,8 @@ def plate(name: str, code: str, label: str) -> Image.Image:
 
 def main() -> int:
     argparse.ArgumentParser(description=__doc__).parse_args()
+    record = DEST / "FLAG_PLATES.json"  # lets scaffold_media.py tell plates from photographs
+    plates = json.loads(record.read_text(encoding="utf-8")) if record.exists() else {}
     for country in REGISTRY.countries:
         if country.id in SKIP:
             continue
@@ -90,7 +94,9 @@ def main() -> int:
         image = plate(country.name, country.id, label)
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target, "JPEG", quality=84, optimize=True, progressive=True)
+        plates[f"destinations/{country.slug}/hero.jpg"] = hashlib.sha256(target.read_bytes()).hexdigest()
         print(f"[ok] {target.relative_to(ROOT)} ({label})")
+    record.write_text(json.dumps(plates, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print("Flag plates are brand artwork, not photography. Replace a hero.jpg with a real photo at any time.")
     return 0
 

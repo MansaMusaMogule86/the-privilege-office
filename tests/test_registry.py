@@ -256,6 +256,13 @@ def test_registry_rejects_colliding_custom_slugs():
 
 
 # --------------------------------------------------------------------------- photography slots
+def test_live_place_without_a_photo_does_not_borrow_the_country_photo():
+    page = client.get("/destinations/morocco/nador").text
+    assert "/media/destinations/morocco/hero.jpg\" alt=\"Nador" not in page
+    assert 'property="og:image" content="' in page and 'None"' not in page
+    assert "/media/destinations/morocco/fes/hero.jpg" in client.get("/destinations/morocco/fes").text
+
+
 def test_owner_photography_slots_are_picked_up_without_code_changes():
     from app.catalog import BY_ID
     from app.media import MEDIA_ROOT, resolver

@@ -239,6 +239,14 @@
     "source_page": "https://commons.wikimedia.org/wiki/File:Family_on_the_beach_(51891035790).jpg",
     "title": "File:Family on the beach (51891035790).jpg"
   },
+  "categories/audience/hero.jpg": {
+    "author": "Mike Finn from Worcester, United Kingdom",
+    "kind": "photograph",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Family_on_the_beach_(51891035790).jpg",
+    "title": "File:Family on the beach (51891035790).jpg"
+  },
   "categories/audience/pet/hero.jpg": {
     "author": "Rhododendrites",
     "kind": "photograph",
@@ -543,6 +551,14 @@
     "source_page": "https://commons.wikimedia.org/wiki/File:The_Athenaeum_Dining_Room.jpg",
     "title": "File:The Athenaeum Dining Room.jpg"
   },
+  "categories/food/hero.jpg": {
+    "author": "Michael D Beckwith",
+    "kind": "photograph",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:The_Athenaeum_Dining_Room.jpg",
+    "title": "File:The Athenaeum Dining Room.jpg"
+  },
   "categories/food/private-chefs/hero.jpg": {
     "author": "בר",
     "kind": "photograph",
@@ -630,6 +646,14 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "source_page": "https://commons.wikimedia.org/wiki/File:A_hotel_concierge_handing_room_keys,_Rome_-_3566.jpg",
     "title": "File:A hotel concierge handing room keys, Rome - 3566.jpg"
+  },
+  "categories/luxury/hero.jpg": {
+    "author": "M 93",
+    "kind": "photograph",
+    "license": "CC BY-SA 3.0 de",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bentley_Continental_GT_(II)_%E2%80%93_Frontansicht_(3),_30._August_2011,_D%C3%BCsseldorf.jpg",
+    "title": "File:Bentley Continental GT (II) – Frontansicht (3), 30. August 2011, Düsseldorf.jpg"
   },
   "categories/luxury/personal-shopping/hero.jpg": {
     "author": "Ank Kumar",
@@ -847,6 +871,14 @@
     "source_page": "https://commons.wikimedia.org/wiki/File:Dubai_%E2%80%93_Marina_-_%D8%AF%D8%A8%D9%8A_%E2%80%93_%D9%85%D8%A7%D8%B1%D9%8A%D9%86%D8%A7_-_Golf_-_Emirates_Hills_2_-_%D8%AC%D9%88%D9%84%D9%81_-_%D8%AA%D9%84%D8%A7%D9%84_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA_2_-_panoramio_(3).jpg",
     "title": "File:Dubai – Marina - دبي – مارينا - Golf - Emirates Hills 2 - جولف - تلال الإمارات 2 - panoramio (3).jpg"
   },
+  "categories/sports/hero.jpg": {
+    "author": "Florstein (Telegram:WikiPhoto.Space)",
+    "kind": "photograph",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Petrovskiy_football_stadium_in_SPB.jpg",
+    "title": "File:Petrovskiy football stadium in SPB.jpg"
+  },
   "categories/sports/horse-riding/hero.jpg": {
     "author": "Anna.Massini",
     "kind": "photograph",
@@ -1054,6 +1086,174 @@
     "license_url": "https://creativecommons.org/licenses/by/3.0",
     "source_page": "https://commons.wikimedia.org/wiki/File:Padmasana_-_Yoga_Class_-_Chamrail_-_Howrah_2013-08-24_2027.JPG",
     "title": "File:Padmasana - Yoga Class - Chamrail - Howrah 2013-08-24 2027.JPG"
+  },
+  "destinations/morocco/agafay-desert/hero.jpg": {
+    "author": "Jakub Hałun",
+    "kind": "photograph",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Agafay_Desert,_Morocco,_20250125_1802_7284.jpg",
+    "title": "File:Agafay Desert, Morocco, 20250125 1802 7284.jpg"
+  },
+  "destinations/morocco/fes/hero.jpg": {
+    "author": "Petar Milošević",
+    "kind": "photograph",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Medina_of_Fes,_Marocco.jpg",
+    "title": "File:Medina of Fes, Marocco.jpg"
+  },
+  "destinations/morocco/hero.jpg": {
+    "author": "Ralf Steinberger",
+    "kind": "photograph",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Crossing_the_High_Atlas_mountains_in_Morocco_-_45020232664.jpg",
+    "title": "File:Crossing the High Atlas mountains in Morocco - 45020232664.jpg"
+  },
+  "destinations/morocco/marrakech/hero.jpg": {
+    "author": "Petar Milošević",
+    "kind": "photograph",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Oriental_hanging_lanterns._Souk_Haddadine,_Marrakech_Medina_(%D8%B3%D9%88%D9%82_%D8%A7%D9%84%D8%AD%D8%AF%D8%A7%D8%AF%D9%8A%D9%86_%D9%85%D8%B1%D8%A7%D9%83%D8%B4).jpg",
+    "title": "File:Oriental hanging lanterns. Souk Haddadine, Marrakech Medina (سوق الحدادين مراكش).jpg"
+  },
+  "destinations/morocco/merzouga/hero.jpg": {
+    "author": "Isabeldianamadrid",
+    "kind": "photograph",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Merzouga_desert_camp.jpg",
+    "title": "File:Merzouga desert camp.jpg"
+  },
+  "destinations/sri-lanka/ahangama/hero.jpg": {
+    "author": "Sasith Lakshan wickramasinghe",
+    "kind": "photograph",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ahangama_view.jpg",
+    "title": "File:Ahangama view.jpg"
+  },
+  "destinations/sri-lanka/colombo/hero.jpg": {
+    "author": "Phil Whitehouse",
+    "kind": "photograph",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sunset_from_Kingsbury_Hotel,_Colombo.jpg",
+    "title": "File:Sunset from Kingsbury Hotel, Colombo.jpg"
+  },
+  "destinations/sri-lanka/ella/hero.jpg": {
+    "author": "Ishan shanuka",
+    "kind": "photograph",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Nine_arch_bridge,_Ella,_Sri_lanka.jpg",
+    "title": "File:Nine arch bridge, Ella, Sri lanka.jpg"
+  },
+  "destinations/sri-lanka/galle/hero.jpg": {
+    "author": "Samal Nadeeshan",
+    "kind": "photograph",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Lighthouse_Galle,_Sri_Lanka.jpg",
+    "title": "File:Lighthouse Galle, Sri Lanka.jpg"
+  },
+  "destinations/sri-lanka/hero.jpg": {
+    "author": "Satdeep Gill",
+    "kind": "photograph",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Goyambokka_Beach,_Tangalle,_Sri_Lanka.jpg",
+    "title": "File:Goyambokka Beach, Tangalle, Sri Lanka.jpg"
+  },
+  "destinations/sri-lanka/kandy/hero.jpg": {
+    "author": "Vyacheslav Argenberg",
+    "kind": "photograph",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sri_Lanka,_Kandy,_Temple_of_the_Tooth,_Sri_Dalada_Maligawa.jpg",
+    "title": "File:Sri Lanka, Kandy, Temple of the Tooth, Sri Dalada Maligawa.jpg"
+  },
+  "destinations/sri-lanka/mirissa/hero.jpg": {
+    "author": "tarosys",
+    "kind": "photograph",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mirissa,_evening_Coast._-_panoramio.jpg",
+    "title": "File:Mirissa, evening Coast. - panoramio.jpg"
+  },
+  "destinations/sri-lanka/negombo/hero.jpg": {
+    "author": "Deshan Ruhunage",
+    "kind": "photograph",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Negambo_Lagoon,_Sri_Lanka._Where_boats_come_to_rest.jpg",
+    "title": "File:Negambo Lagoon, Sri Lanka. Where boats come to rest.jpg"
+  },
+  "destinations/sri-lanka/nuwara-eliya/hero.jpg": {
+    "author": "Cherubino",
+    "kind": "photograph",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Nuwara_Eliya_2013_28.JPG",
+    "title": "File:Nuwara Eliya 2013 28.JPG"
+  },
+  "destinations/sri-lanka/sigiriya/hero.jpg": {
+    "author": "Gayomiw",
+    "kind": "photograph",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sigiriya_Rock_Fortress_View_from_Pidurangala_Rock.jpg",
+    "title": "File:Sigiriya Rock Fortress View from Pidurangala Rock.jpg"
+  },
+  "destinations/sri-lanka/tangalle/hero.jpg": {
+    "author": "Anjitha Senarath",
+    "kind": "photograph",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tangalle_Beach_Sri_Lanka_(50439798).jpeg",
+    "title": "File:Tangalle Beach Sri Lanka (50439798).jpeg"
+  },
+  "destinations/sri-lanka/trincomalee/hero.jpg": {
+    "author": "AntanO",
+    "kind": "photograph",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Pigeon_Island_National_Park,_Trincomalee.jpg",
+    "title": "File:Pigeon Island National Park, Trincomalee.jpg"
+  },
+  "destinations/sri-lanka/unawatuna/hero.jpg": {
+    "author": "Bernard Gagnon",
+    "kind": "photograph",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Unawatuna.jpg",
+    "title": "File:Unawatuna.jpg"
+  },
+  "destinations/uae/abu-dhabi/hero.jpg": {
+    "author": "Francesco Bini",
+    "kind": "photograph",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Louvre_abu_dhabi,_interno,_cortile_coperto_01.jpg",
+    "title": "File:Louvre abu dhabi, interno, cortile coperto 01.jpg"
+  },
+  "destinations/uae/dubai/hero.jpg": {
+    "author": "Tim Reckmann from Hamm, Deutschland",
+    "kind": "photograph",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dubai_Skyline_mit_Burj_Khalifa_(18241030269).jpg",
+    "title": "File:Dubai Skyline mit Burj Khalifa (18241030269).jpg"
+  },
+  "destinations/uae/hero.jpg": {
+    "author": "traveljunction",
+    "kind": "photograph",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sunset_over_the_sand_dunes_in_Dubai%27s_desert_(16407012747).jpg",
+    "title": "File:Sunset over the sand dunes in Dubai's desert (16407012747).jpg"
   },
   "listings/hotels-aman-tokyo/image1.jpg": {
     "author": "Samuele Schirò from Palermo, Italia",
@@ -2454,37 +2654,5 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "source_page": "https://commons.wikimedia.org/wiki/File:Stella-maris-luxury-yacht-gallery-10.jpg",
     "title": "File:Stella-maris-luxury-yacht-gallery-10.jpg"
-  },
-  "categories/food/hero.jpg": {
-    "author": "Michael D Beckwith",
-    "kind": "photograph",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source_page": "https://commons.wikimedia.org/wiki/File:The_Athenaeum_Dining_Room.jpg",
-    "title": "File:The Athenaeum Dining Room.jpg"
-  },
-  "categories/sports/hero.jpg": {
-    "author": "Florstein (Telegram:WikiPhoto.Space)",
-    "kind": "photograph",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_page": "https://commons.wikimedia.org/wiki/File:Petrovskiy_football_stadium_in_SPB.jpg",
-    "title": "File:Petrovskiy football stadium in SPB.jpg"
-  },
-  "categories/luxury/hero.jpg": {
-    "author": "M 93",
-    "kind": "photograph",
-    "license": "CC BY-SA 3.0 de",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-    "source_page": "https://commons.wikimedia.org/wiki/File:Bentley_Continental_GT_(II)_%E2%80%93_Frontansicht_(3),_30._August_2011,_D%C3%BCsseldorf.jpg",
-    "title": "File:Bentley Continental GT (II) – Frontansicht (3), 30. August 2011, Düsseldorf.jpg"
-  },
-  "categories/audience/hero.jpg": {
-    "author": "Mike Finn from Worcester, United Kingdom",
-    "kind": "photograph",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "source_page": "https://commons.wikimedia.org/wiki/File:Family_on_the_beach_(51891035790).jpg",
-    "title": "File:Family on the beach (51891035790).jpg"
   }
 }

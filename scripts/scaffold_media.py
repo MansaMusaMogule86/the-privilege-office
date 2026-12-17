@@ -18,6 +18,8 @@ script removes it once the slot has a photo.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -60,7 +62,13 @@ def listing_slots() -> list[tuple[str, str]]:
 
 
 def filled(folder: str) -> bool:
-    return bool(resolver.first_image(folder, ("hero", "image1")))
+    """True when the slot holds a photo. Generated flag plates (generate_flag_plates.py) do not count."""
+    image = resolver.first_image(folder, ("hero", "image1"))
+    if not image:
+        return False
+    plates = MEDIA_ROOT / "destinations" / "FLAG_PLATES.json"
+    known = json.loads(plates.read_text(encoding="utf-8")) if plates.exists() else {}
+    return image not in known or hashlib.sha256((MEDIA_ROOT / image).read_bytes()).hexdigest() != known[image]
 
 
 def sync_gitkeep(folders: list[str]) -> None:
